@@ -12,7 +12,8 @@ const afterSign = require("../../scripts/afterSign").default;
 const { buildPeImage } = require("../helpers/harness/peFixture");
 const { WINDOWS_MSVC_RUNTIME_LIBRARIES } = require("../../src/helpers/whisperCppRelease");
 
-const appPublisher = config.win.azureSignOptions.publisherName;
+const appPublisher = "CN=Example Publisher, O=Example Publisher, C=US";
+const signedWindowsOptions = { ...config.win, azureSignOptions: { publisherName: appPublisher } };
 const microsoft =
   "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US";
 
@@ -32,7 +33,7 @@ function buildContext(
     appOutDir,
     packager: {
       forceCodeSigning,
-      platformSpecificBuildOptions: config.win,
+      platformSpecificBuildOptions: signedWindowsOptions,
       vm: {
         value: Promise.resolve({
           powershellCommand: { value: Promise.resolve("powershell.exe") },
@@ -174,7 +175,7 @@ test("accepts verified release and approved vendor signatures", async () => {
   const { context } = buildContext([
     {
       file: "OpenWhispr.exe",
-      publisher: "C=US, ST=Delaware, L=Wilmington, O=Gizmo Labs Inc., CN=Gizmo Labs Inc.",
+      publisher: "C=US, O=Example Publisher, CN=Example Publisher",
     },
     { file: "resources\\bin\\DirectML.DLL", publisher: microsoft },
   ]);
