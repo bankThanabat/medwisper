@@ -533,6 +533,7 @@ function createUpdater() {
   const previousAppImage = process.env.APPIMAGE;
   try {
     process.env.NODE_ENV = "development";
+    process.env.MEDWISPER_ENABLE_AUTO_UPDATE = "1";
     if (process.platform === "linux") process.env.APPIMAGE = "/tmp/OpenWhispr.AppImage";
     const UpdateManager = require("../../src/updater");
     return new UpdateManager({ getPolicy: (options) => fakeThis.getUpdatePolicy(options) });
