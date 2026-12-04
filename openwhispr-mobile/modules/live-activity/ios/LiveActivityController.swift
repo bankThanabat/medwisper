@@ -16,11 +16,11 @@ import ActivityKit
 final class LiveActivityController {
   static let shared = LiveActivityController()
 
-  private let log = Logger(subsystem: "com.gizmolabs.openwhispr", category: "LiveActivity")
+  private let log = Logger(subsystem: "com.medwisper.app", category: "LiveActivity")
 
   private init() {}
 
-  private var bundleId: String { Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr" }
+  private var bundleId: String { Bundle.main.bundleIdentifier ?? "com.medwisper.app" }
   private var statusNotificationName: String { "\(bundleId).keyboardStatusChanged" }
   private var dictationModeNotificationName: String { "\(bundleId).dictationModeChanged" }
   private var endMeetingNotificationName: String { "\(bundleId).endMeetingRequested" }

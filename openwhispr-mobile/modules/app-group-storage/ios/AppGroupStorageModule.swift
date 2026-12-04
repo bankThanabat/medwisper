@@ -6,7 +6,7 @@ import Security
 
 public class AppGroupStorageModule: Module {
   private var appBundleId: String {
-    Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr"
+    Bundle.main.bundleIdentifier ?? "com.medwisper.app"
   }
   private var appGroupId: String {
     "group.\(appBundleId)"
@@ -28,7 +28,7 @@ public class AppGroupStorageModule: Module {
   private let agentActionKey = "keyboard_agent_action"
   private let agentActionAtMsKey = "keyboard_agent_action_at_ms"
   private static var notificationPrefix: String {
-    Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr"
+    Bundle.main.bundleIdentifier ?? "com.medwisper.app"
   }
   private static var darwinStopNotificationName: String {
     "\(notificationPrefix).stopRecording"

@@ -94,7 +94,7 @@ test(
       [
         "[Desktop Entry]",
         "Type=Application",
-        "Name=OpenWhispr",
+        "Name=Medwisper",
         "Exec=/home/user/Apps/OpenWhispr.AppImage %U",
         "Terminal=false",
         "NoDisplay=true",
@@ -132,7 +132,7 @@ test(
     const xdg = createXdg();
     const { registerLinuxUrlSchemeHandler } = loadHelper(xdg);
 
-    process.env.FLATPAK_ID = "com.gizmolabs.openwhispr";
+    process.env.FLATPAK_ID = "com.medwisper.app";
     assert.deepEqual(registerLinuxUrlSchemeHandler("openwhispr", []), { registered: false });
     setEnv("FLATPAK_ID", undefined);
 
@@ -149,7 +149,7 @@ test(
 test(
   "an AppImage writes its handler at the stable AppImage path and makes it the default",
   withInstall(async ({ applicationsDir }) => {
-    const xdg = createXdg({ defaultHandler: "open-whispr.desktop" });
+    const xdg = createXdg({ defaultHandler: "medwisper.desktop" });
     const { registerLinuxUrlSchemeHandler } = loadHelper(xdg);
     process.env.APPIMAGE = "/home/user/Applications/OpenWhispr.AppImage";
 
@@ -251,7 +251,7 @@ test(
 
     assert.deepEqual(registerLinuxUrlSchemeHandler("openwhispr", []), { registered: false });
 
-    assert.equal(xdg.defaultHandler, "open-whispr.desktop");
+    assert.equal(xdg.defaultHandler, "medwisper.desktop");
   })
 );
 

@@ -1,0 +1,41 @@
+Medwisper
+https://github.com/bankThanabat/medwisper
+
+Medwisper is a fork of OpenWhispr (https://github.com/OpenWhispr/openwhispr).
+OpenWhispr is licensed under the MIT License:
+
+    Copyright (c) 2024 OpenWhispr Team
+
+The full text of that license is in the LICENSE file that comes with this
+software. The MIT License applies to Medwisper too. Keep the LICENSE file and
+this NOTICE file in every copy or substantial portion of the software.
+
+"OpenWhispr" is the name of the upstream project. Medwisper is not affiliated
+with or endorsed by the OpenWhispr Team.
+
+
+Third-party model notices
+-------------------------
+
+TODO: Medwisper does not yet include, download or run the models below.
+Before a release integrates one, check the license of the exact model
+repository and checkpoint used, and replace the placeholder with the real
+notice.
+
+Thonburian Whisper (TODO: not yet integrated)
+  Thonburian Whisper is a set of Whisper models fine-tuned for Thai by the
+  Biomedical and Data Lab (biodatlab), Mahidol University.
+  Source: https://github.com/biodatlab/thonburian-whisper
+  Paper:  https://aclanthology.org/2024.icnlsp-1.17/
+  License: varies by model repository (MIT or Apache-2.0). Check each model
+  when it is integrated.
+
+MedGemma (TODO: not yet integrated)
+  MedGemma is part of Google Health AI Developer Foundations (HAI-DEF).
+  HAI-DEF is provided under and subject to the Health AI Developer Foundations
+  Terms of Use found at
+  https://developers.google.com/health-ai-developer-foundations/terms
+  Prohibited Use Policy:
+  https://developers.google.com/health-ai-developer-foundations/prohibited-use-policy
+  Model outputs are drafts for review by a qualified clinician. They are not
+  medical advice.

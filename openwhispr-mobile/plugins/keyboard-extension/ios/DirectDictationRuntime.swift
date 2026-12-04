@@ -130,7 +130,7 @@ final class DirectDictationRuntime {
     {
       return configured
     }
-    let bundleID = Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr.keyboard"
+    let bundleID = Bundle.main.bundleIdentifier ?? "com.medwisper.app.keyboard"
     let suffix = ".keyboard"
     return bundleID.hasSuffix(suffix) ? String(bundleID.dropLast(suffix.count)) : bundleID
   }

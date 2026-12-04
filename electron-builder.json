@@ -1,14 +1,14 @@
 {
-  "appId": "com.gizmolabs.openwhispr",
+  "appId": "com.medwisper.app",
   "afterPack": "scripts/afterPack.js",
   "afterSign": "scripts/afterSign.js",
   "extraMetadata": {
-    "windowsTrayIdentity": true
+    "windowsTrayIdentity": false
   },
-  "productName": "OpenWhispr",
+  "productName": "Medwisper",
   "protocols": {
-    "name": "OpenWhispr Protocol",
-    "schemes": ["openwhispr"]
+    "name": "Medwisper Protocol",
+    "schemes": ["medwisper"]
   },
   "directories": {
     "output": "dist"
@@ -102,6 +102,8 @@
   ],
   "extraResources": [
     ".env",
+    "LICENSE",
+    "NOTICE",
     {
       "from": "src/assets",
       "to": "src/assets",
@@ -163,8 +165,8 @@
     "hardenedRuntime": true,
     "entitlements": "resources/mac/entitlements.mac.plist",
     "entitlementsInherit": "resources/mac/entitlements.mac.plist",
-    "identity": "Gizmo Labs Inc. (T832773L2J)",
-    "notarize": true,
+    "identity": null,
+    "notarize": false,
     "extraResources": [
       {
         "from": "src/assets/Assets.car",
@@ -174,28 +176,23 @@
     "extendInfo": {
       "LSUIElement": false,
       "CFBundleIconName": "openwhispr",
-      "NSMicrophoneUsageDescription": "OpenWhispr uses the microphone to capture your voice for transcription.",
-      "NSAudioCaptureUsageDescription": "OpenWhispr uses system audio to capture other participants' audio from calls and meetings.",
-      "NSAccessibilityUsageDescription": "OpenWhispr needs accessibility permissions to paste transcribed text into other applications.",
-      "NSCalendarsUsageDescription": "OpenWhispr reads your calendar to detect upcoming meetings and link meeting notes to events.",
-      "NSCalendarsFullAccessUsageDescription": "OpenWhispr reads your calendar to detect upcoming meetings and link meeting notes to events."
+      "NSMicrophoneUsageDescription": "Medwisper uses the microphone to capture your voice for transcription.",
+      "NSAudioCaptureUsageDescription": "Medwisper uses system audio to capture other participants' audio from calls and meetings.",
+      "NSAccessibilityUsageDescription": "Medwisper needs accessibility permissions to paste transcribed text into other applications.",
+      "NSCalendarsUsageDescription": "Medwisper reads your calendar to detect upcoming meetings and link meeting notes to events.",
+      "NSCalendarsFullAccessUsageDescription": "Medwisper reads your calendar to detect upcoming meetings and link meeting notes to events."
     }
   },
   "win": {
     "target": ["nsis"],
     "icon": "src/assets/icon.ico",
-    "forceCodeSigning": true,
-    "azureSignOptions": {
-      "endpoint": "https://eus.codesigning.azure.net/",
-      "certificateProfileName": "openwhispr-release",
-      "codeSigningAccountName": "OpenWhispr",
-      "publisherName": "CN=Gizmo Labs Inc., O=Gizmo Labs Inc., L=Wilmington, S=Delaware, C=US"
-    }
+    "forceCodeSigning": false
   },
   "linux": {
     "target": ["AppImage", "deb", "rpm", "tar.gz"],
     "icon": "src/assets/icon.png",
     "category": "Utility",
+    "maintainer": "Medwisper",
     "artifactName": "${productName}-${version}-${os}-${arch}.${ext}"
   },
   "flatpak": {
@@ -266,7 +263,7 @@
     "include": "resources/nsis/installer.nsh"
   },
   "dmg": {
-    "title": "OpenWhispr",
+    "title": "Medwisper",
     "icon": "src/assets/icon.icns",
     "window": {
       "width": 540,
@@ -275,8 +272,8 @@
   },
   "publish": {
     "provider": "github",
-    "owner": "OpenWhispr",
-    "repo": "openwhispr",
+    "owner": "bankThanabat",
+    "repo": "medwisper",
     "private": false,
     "releaseType": "draft"
   }

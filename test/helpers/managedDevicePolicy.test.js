@@ -108,7 +108,7 @@ const policiesListing = (...subkeys) =>
     ...["Microsoft", ...subkeys].map((key) => `HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\${key}`),
   ].join("\r\n");
 
-// reg.exe without the OpenWhispr key or, `blocked`, unable to read any key.
+// reg.exe without the Medwisper key or, `blocked`, unable to read any key.
 function registryWithoutPolicy({ blocked = false } = {}) {
   return async () => {
     if (blocked)
@@ -125,11 +125,11 @@ function registryExport(lines) {
   return (run) =>
     readWindowsValues(async (command, args, options) => {
       run?.(command, args, options);
-      if (args[0] === "query") return { stdout: policiesListing("OpenWhispr") };
+      if (args[0] === "query") return { stdout: policiesListing("Medwisper") };
       const text = [
         "Windows Registry Editor Version 5.00",
         "",
-        "[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\OpenWhispr]",
+        "[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Medwisper]",
         ...lines,
         "",
       ].join("\r\n");
@@ -144,21 +144,21 @@ test("Windows reader exports the 64-bit machine key and keeps typed, Unicode val
   const values = await registryExport([
     `"Policy"="${policy}"`,
     '"RequireSignIn"=dword:00000000',
-    '"AuditLogPath"="C:\\\\ProgramData\\\\OpenWhispr\\\\Audit"',
+    '"AuditLogPath"="C:\\\\ProgramData\\\\Medwisper\\\\Audit"',
     '"Unrelated"=hex(2):43,00,00,00',
   ])((...args) => {
     command = args;
   });
   assert.deepEqual(JSON.parse(values.Policy), defaultDevicePolicy());
   assert.equal(values.RequireSignIn, false);
-  assert.equal(values.AuditLogPath, "C:\\ProgramData\\OpenWhispr\\Audit");
+  assert.equal(values.AuditLogPath, "C:\\ProgramData\\Medwisper\\Audit");
   assert.equal(
     command[0],
     path.win32.join(process.env.SystemRoot || "C:\\Windows", "System32", "reg.exe")
   );
   assert.deepEqual(
     command[1].filter((arg) => arg !== command[1][2]),
-    ["export", "HKLM\\SOFTWARE\\Policies\\OpenWhispr", "/y", "/reg:64"]
+    ["export", "HKLM\\SOFTWARE\\Policies\\Medwisper", "/y", "/reg:64"]
   );
   assert.equal(command[2].windowsHide, true);
   assert.equal(fs.existsSync(command[1][2]), false);
@@ -189,7 +189,7 @@ test("Windows reader exports the 64-bit machine key and keeps typed, Unicode val
     readWindowsValues(async (_command, args) => {
       if (args[0] === "export")
         throw Object.assign(new Error("ERROR: Access is denied."), { code: 1 });
-      return { stdout: policiesListing("openwhispr") };
+      return { stdout: policiesListing("medwisper") };
     }),
     /Access is denied/
   );
@@ -297,15 +297,15 @@ test("evidence of a deployment is the policy key or file, not the reader's succe
   assert.equal(
     await hasPolicyEvidence({
       platform: "linux",
-      fileSystem: existing(["/etc/openwhispr/device.json"]),
+      fileSystem: existing(["/etc/medwisper/device.json"]),
     }),
     true
   );
   assert.equal(
-    await hasPolicyEvidence({ platform: "linux", fileSystem: existing(["/etc/openwhispr"]) }),
+    await hasPolicyEvidence({ platform: "linux", fileSystem: existing(["/etc/medwisper"]) }),
     false
   );
-  const plist = "/Library/Managed Preferences/com.gizmolabs.openwhispr.plist";
+  const plist = "/Library/Managed Preferences/com.medwisper.app.plist";
   assert.equal(
     await hasPolicyEvidence({ platform: "darwin", fileSystem: existing([plist]) }),
     true
@@ -317,7 +317,7 @@ test("evidence of a deployment is the policy key or file, not the reader's succe
       platform: "win32",
       run: async (command, args) => {
         query = args;
-        return { stdout: policiesListing("OpenWhispr") };
+        return { stdout: policiesListing("Medwisper") };
       },
     }),
     true

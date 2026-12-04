@@ -243,7 +243,7 @@ async function buildDesktopOAuthCallbackUrl(): Promise<string> {
     window.electronAPI?.beginDesktopOAuthSignIn?.(),
   ]);
   const callbackUrl = new URL(DESKTOP_OAUTH_CALLBACK_URL);
-  callbackUrl.searchParams.set("protocol", protocol || "openwhispr");
+  callbackUrl.searchParams.set("protocol", protocol || "medwisper");
   if (attempt?.state) callbackUrl.searchParams.set("desktop_state", attempt.state);
   return callbackUrl.toString();
 }

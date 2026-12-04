@@ -3,12 +3,12 @@ import SwiftUI
 import UIKit
 
 private enum KeyboardLog {
-  static let ui = Logger(subsystem: "com.gizmolabs.openwhispr.keyboard", category: "UI")
+  static let ui = Logger(subsystem: "com.medwisper.app.keyboard", category: "UI")
   static let transcription = Logger(
-    subsystem: "com.gizmolabs.openwhispr.keyboard",
+    subsystem: "com.medwisper.app.keyboard",
     category: "Transcription"
   )
-  static let storage = Logger(subsystem: "com.gizmolabs.openwhispr.keyboard", category: "Storage")
+  static let storage = Logger(subsystem: "com.medwisper.app.keyboard", category: "Storage")
 
   static func echo(_ message: String) {
     #if DEBUG
@@ -805,13 +805,13 @@ final class KeyboardViewController: UIInputViewController, UIGestureRecognizerDe
     if let configured = infoString("OpenWhisprContainingAppBundleIdentifier") {
       return configured
     }
-    let bundleID = Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr.keyboard"
+    let bundleID = Bundle.main.bundleIdentifier ?? "com.medwisper.app.keyboard"
     let suffix = ".keyboard"
     return bundleID.hasSuffix(suffix) ? String(bundleID.dropLast(suffix.count)) : bundleID
   }
 
   private static var appUrlScheme: String {
-    infoString("OpenWhisprAppScheme") ?? "openwhispr"
+    infoString("OpenWhisprAppScheme") ?? "medwisper"
   }
 
   private static var darwinStatusNotificationName: String {
@@ -6549,7 +6549,7 @@ private struct KeyboardHandoffProvider {
     if let configured = infoString("OpenWhisprContainingAppBundleIdentifier") {
       return configured
     }
-    let bundleID = Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr.keyboard"
+    let bundleID = Bundle.main.bundleIdentifier ?? "com.medwisper.app.keyboard"
     let suffix = ".keyboard"
     return bundleID.hasSuffix(suffix) ? String(bundleID.dropLast(suffix.count)) : bundleID
   }

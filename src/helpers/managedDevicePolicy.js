@@ -13,10 +13,10 @@ const BOOLEAN_DEVICE_KEYS = ["RequireSignIn", "DisableMeetingRecording"];
 const MAX_POLICY_BYTES = 1024 * 1024;
 const MODES = ["openwhispr", "providers", "local", "self-hosted", "enterprise"];
 const FOCUS_REFRESH_THROTTLE_MS = 30 * 1000;
-const LINUX_POLICY_DIRECTORY = "/etc/openwhispr";
-const MACOS_PREFERENCES_DOMAIN = "com.gizmolabs.openwhispr";
+const LINUX_POLICY_DIRECTORY = "/etc/medwisper";
+const MACOS_PREFERENCES_DOMAIN = "com.medwisper.app";
 const WINDOWS_POLICIES_KEY = "HKLM\\SOFTWARE\\Policies";
-const WINDOWS_POLICY_KEY = `${WINDOWS_POLICIES_KEY}\\OpenWhispr`;
+const WINDOWS_POLICY_KEY = `${WINDOWS_POLICIES_KEY}\\Medwisper`;
 const READER_TIMEOUT_MS = 5000;
 
 function defaultDevicePolicy() {

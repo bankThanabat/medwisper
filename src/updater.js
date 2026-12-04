@@ -5,6 +5,11 @@ const UpdateHttpExecutor = require("./helpers/updateHttpExecutor");
 // installs are updated by the package manager instead.
 const isUpdaterSupported = process.platform !== "linux" || Boolean(process.env.APPIMAGE);
 
+// Medwisper has published no release yet, so its feed has no latest*.yml to read.
+// Set MEDWISPER_ENABLE_AUTO_UPDATE=1, or change this default, once the first release exists.
+const AUTO_UPDATE_ENABLED = process.env.MEDWISPER_ENABLE_AUTO_UPDATE === "1";
+const UPDATES_NOT_AVAILABLE_YET = "Updates are not available yet";
+
 class UpdateManager {
   constructor({ getPolicy = null } = {}) {
     this.updateAvailable = false;
@@ -55,7 +60,7 @@ class UpdateManager {
   }
 
   setupAutoUpdater() {
-    if (process.env.NODE_ENV === "development") {
+    if (process.env.NODE_ENV === "development" || !AUTO_UPDATE_ENABLED) {
       return;
     }
 
@@ -66,8 +71,8 @@ class UpdateManager {
 
     autoUpdater.setFeedURL({
       provider: "github",
-      owner: "OpenWhispr",
-      repo: "openwhispr",
+      owner: "bankThanabat",
+      repo: "medwisper",
       private: false,
     });
 
@@ -220,6 +225,10 @@ class UpdateManager {
         };
       }
 
+      if (!AUTO_UPDATE_ENABLED) {
+        return { updateAvailable: false, message: UPDATES_NOT_AVAILABLE_YET };
+      }
+
       if (!isUpdaterSupported) {
         return {
           updateAvailable: false,
@@ -288,6 +297,8 @@ class UpdateManager {
         };
       }
 
+      if (!AUTO_UPDATE_ENABLED) return { success: false, message: UPDATES_NOT_AVAILABLE_YET };
+
       if (!isUpdaterSupported)
         return {
           success: false,
@@ -348,6 +359,8 @@ class UpdateManager {
           message: "Update installation is disabled in development mode",
         };
       }
+
+      if (!AUTO_UPDATE_ENABLED) return { success: false, message: UPDATES_NOT_AVAILABLE_YET };
 
       if (!isUpdaterSupported)
         return {
@@ -635,7 +648,7 @@ class UpdateManager {
   }
 
   checkForUpdatesOnStartup() {
-    if (process.env.NODE_ENV !== "development" && isUpdaterSupported) {
+    if (process.env.NODE_ENV !== "development" && isUpdaterSupported && AUTO_UPDATE_ENABLED) {
       this.startupCheckTimeout = setTimeout(() => {
         this.startupCheckTimeout = null;
         this._autoCheckForUpdates("Startup");

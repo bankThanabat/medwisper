@@ -23,7 +23,7 @@ function loadAuthClient() {
     expoClient: () => ({}),
     storageAdapter: (storage: { getItemAsync: (key: string) => Promise<string | null> }) => storage,
   }));
-  jest.doMock('expo-application', () => ({ applicationId: 'com.gizmolabs.openwhispr' }));
+  jest.doMock('expo-application', () => ({ applicationId: 'com.medwisper.app' }));
   jest.doMock('expo-constants', () => ({
     __esModule: true,
     default: { expoConfig: { scheme: 'openwhispr' } },
