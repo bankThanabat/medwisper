@@ -80,7 +80,7 @@ export function getGoogleCalendarRedirectUri(): string {
   );
   if (googleRedirectScheme) return `${googleRedirectScheme}:/oauth2redirect`;
 
-  const scheme = openWhispr?.scheme || firstScheme(Constants.expoConfig?.scheme) || 'openwhispr';
+  const scheme = openWhispr?.scheme || firstScheme(Constants.expoConfig?.scheme) || 'medwisper';
   return AuthSession.makeRedirectUri({ scheme, path: 'google-calendar/oauth' });
 }
 

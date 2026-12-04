@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>OpenWhispr</string>
+	<string>Medwisper</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -17,17 +17,17 @@
 	<key>CFBundlePackageType</key>
 	<string>XPC!</string>
 	<key>OpenWhisprAppScheme</key>
-	<string>openwhispr</string>
+	<string>medwisper</string>
 	<key>OpenWhisprContainingAppBundleIdentifier</key>
-	<string>com.gizmolabs.openwhispr</string>
+	<string>com.medwisper.app</string>
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
-		<string>openwhispr</string>
-		<string>com.gizmolabs.openwhispr</string>
+		<string>medwisper</string>
+		<string>com.medwisper.app</string>
 	</array>
 	<key>NSExtension</key>
 	<dict>
@@ -48,6 +48,6 @@
 		<string>$(PRODUCT_MODULE_NAME).KeyboardViewController</string>
 	</dict>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Allow OpenWhispr Keyboard to access your microphone for dictation.</string>
+	<string>Allow Medwisper Keyboard to access your microphone for dictation.</string>
 </dict>
 </plist>

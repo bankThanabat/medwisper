@@ -13,7 +13,7 @@ struct EndMeetingIntent: LiveActivityIntent {
   static var isDiscoverable: Bool = false
 
   func perform() async throws -> some IntentResult {
-    let bundleId = Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr"
+    let bundleId = Bundle.main.bundleIdentifier ?? "com.medwisper.app"
     let name = "\(bundleId).endMeetingRequested" as CFString
     CFNotificationCenterPostNotification(
       CFNotificationCenterGetDarwinNotifyCenter(),

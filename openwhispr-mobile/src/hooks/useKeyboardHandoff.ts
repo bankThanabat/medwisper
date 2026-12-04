@@ -815,7 +815,7 @@ export function useKeyboardHandoff(
       const params = hostBundle
         ? `?source=keyboard-intent&hostBundle=${encodeURIComponent(hostBundle)}`
         : '?source=keyboard-intent';
-      handleUrl(`openwhispr://${KEYBOARD_DICTATION_ROUTE}${params}`);
+      handleUrl(`medwisper://${KEYBOARD_DICTATION_ROUTE}${params}`);
     };
 
     const stoppedSub = addRecordingStoppedListener(

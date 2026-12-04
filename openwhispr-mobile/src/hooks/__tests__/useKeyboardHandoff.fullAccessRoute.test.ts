@@ -177,7 +177,7 @@ jest.mock('@/lib/transcriptAudio', () => ({
   retainTranscriptAudio: (...args: unknown[]) => mockRetainTranscriptAudio(...args),
 }));
 jest.mock('@/lib/permissions', () => ({ isNoSpeechError: () => false }));
-jest.mock('expo-application', () => ({ applicationId: 'com.gizmolabs.openwhispr' }));
+jest.mock('expo-application', () => ({ applicationId: 'com.medwisper.app' }));
 jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn() }));
 let mockProductEvents: ReturnType<typeof createProductEventsCaptureRig>;
 jest.mock('@/lib/productEvents', () => ({
@@ -864,7 +864,7 @@ describe('useKeyboardHandoff — return to the host app', () => {
   // The keyboard inside OpenWhispr records in place; there is nowhere to return to.
   it('never returns when the keyboard is hosted by OpenWhispr itself', async () => {
     mountWithInitialUrl(
-      'openwhispr://keyboard-dictation?source=keyboard&hostBundle=com.gizmolabs.openwhispr',
+      'openwhispr://keyboard-dictation?source=keyboard&hostBundle=com.medwisper.app',
     );
 
     await waitFor(() => expect(storage.startNativeRecording).toHaveBeenCalled());

@@ -13,7 +13,7 @@ function loadAuthClientOptions(os: 'ios' | 'android'): AuthClientOptions {
   }));
   jest.doMock('better-auth/client/plugins', () => ({ anonymousClient: () => ({}) }));
   jest.doMock('@better-auth/expo/client', () => ({ expoClient: () => ({}) }));
-  jest.doMock('expo-application', () => ({ applicationId: 'com.gizmolabs.openwhispr' }));
+  jest.doMock('expo-application', () => ({ applicationId: 'com.medwisper.app' }));
   jest.doMock('expo-constants', () => ({
     __esModule: true,
     default: { expoConfig: { scheme: 'openwhispr' } },

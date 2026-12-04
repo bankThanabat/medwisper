@@ -284,7 +284,7 @@ public class ParakeetASRModule: Module {
   /// Same id `AppGroupStorageModule` builds, so the app, its modules and the keyboard extension
   /// all read one container.
   private static var appGroupId: String {
-    "group.\(Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr")"
+    "group.\(Bundle.main.bundleIdentifier ?? "com.medwisper.app")"
   }
 
   /// Where a version's weights are installed and loaded from (see SharedSpeechModels).

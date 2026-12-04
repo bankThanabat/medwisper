@@ -53,7 +53,7 @@ private enum BackgroundUploaderConstants {
   // Derived from the host app's bundle id so the same module works for any
   // signing identity (the convention is `group.<bundle-id>`).
   static var bundleId: String {
-    Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr"
+    Bundle.main.bundleIdentifier ?? "com.medwisper.app"
   }
 
   static var appGroupId: String {

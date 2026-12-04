@@ -179,7 +179,7 @@ jest.mock('@/lib/transcriptAudio', () => ({
   retainTranscriptAudio: (...args: unknown[]) => mockRetainTranscriptAudio(...args),
 }));
 jest.mock('@/lib/permissions', () => ({ isNoSpeechError: () => false }));
-jest.mock('expo-application', () => ({ applicationId: 'com.gizmolabs.openwhispr' }));
+jest.mock('expo-application', () => ({ applicationId: 'com.medwisper.app' }));
 jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn() }));
 jest.mock('expo-crypto', () => ({
   CryptoDigestAlgorithm: { SHA256: 'SHA-256' },

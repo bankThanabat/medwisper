@@ -101,9 +101,9 @@ function firstScheme(value) {
 function resolveKeyboardEnvironment(cfg) {
   const configured = cfg.extra?.openWhispr ?? resolveOpenWhisprEnvironment();
   const bundleIdentifier =
-    configured.iosBundleIdentifier || cfg.ios?.bundleIdentifier || 'com.gizmolabs.openwhispr';
-  const scheme = configured.scheme || firstScheme(cfg.scheme) || 'openwhispr';
-  const displayName = configured.displayName || cfg.name || 'OpenWhispr';
+    configured.iosBundleIdentifier || cfg.ios?.bundleIdentifier || 'com.medwisper.app';
+  const scheme = configured.scheme || firstScheme(cfg.scheme) || 'medwisper';
+  const displayName = configured.displayName || cfg.name || 'Medwisper';
 
   return {
     ...configured,

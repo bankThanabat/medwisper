@@ -49,7 +49,7 @@ function loadSdkFixture(): {
   jest.doMock('@better-auth/core/env', () => ({ logger: { error: jest.fn() } }));
   jest.doMock('better-auth/cookies/utils', () => ({}));
   jest.doMock('expo-secure-store', () => storage);
-  jest.doMock('expo-application', () => ({ applicationId: 'com.gizmolabs.openwhispr' }));
+  jest.doMock('expo-application', () => ({ applicationId: 'com.medwisper.app' }));
   jest.doMock('expo-constants', () => ({
     __esModule: true,
     default: { expoConfig: { scheme: 'openwhispr' } },

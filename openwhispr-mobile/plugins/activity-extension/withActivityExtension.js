@@ -36,7 +36,7 @@ const SHARED_MODULE_SOURCES = [
 function resolveActivityEnvironment(cfg) {
   const configured = cfg.extra?.openWhispr ?? resolveOpenWhisprEnvironment();
   const bundleIdentifier =
-    configured.iosBundleIdentifier || cfg.ios?.bundleIdentifier || 'com.gizmolabs.openwhispr';
+    configured.iosBundleIdentifier || cfg.ios?.bundleIdentifier || 'com.medwisper.app';
   return {
     ...configured,
     iosBundleIdentifier: bundleIdentifier,
