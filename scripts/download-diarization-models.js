@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require("fs");
 const os = require("os");
+const { homeCachePath } = require("../src/helpers/homeCache");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { downloadFile, parseArgs } = require("./lib/download-utils");
@@ -30,7 +31,7 @@ function getModelDir() {
     return path.resolve(process.env.DIARIZATION_MODEL_DIR);
   }
 
-  return path.join(os.homedir(), ".cache", "openwhispr", "diarization-models");
+  return homeCachePath(os.homedir(), "diarization-models");
 }
 
 function extractTarBz2(archivePath, destDir) {

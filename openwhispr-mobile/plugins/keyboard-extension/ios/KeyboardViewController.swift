@@ -3,12 +3,12 @@ import SwiftUI
 import UIKit
 
 private enum KeyboardLog {
-  static let ui = Logger(subsystem: "com.gizmolabs.openwhispr.keyboard", category: "UI")
+  static let ui = Logger(subsystem: "com.medwisper.app.keyboard", category: "UI")
   static let transcription = Logger(
-    subsystem: "com.gizmolabs.openwhispr.keyboard",
+    subsystem: "com.medwisper.app.keyboard",
     category: "Transcription"
   )
-  static let storage = Logger(subsystem: "com.gizmolabs.openwhispr.keyboard", category: "Storage")
+  static let storage = Logger(subsystem: "com.medwisper.app.keyboard", category: "Storage")
 
   static func echo(_ message: String) {
     #if DEBUG
@@ -805,13 +805,13 @@ final class KeyboardViewController: UIInputViewController, UIGestureRecognizerDe
     if let configured = infoString("OpenWhisprContainingAppBundleIdentifier") {
       return configured
     }
-    let bundleID = Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr.keyboard"
+    let bundleID = Bundle.main.bundleIdentifier ?? "com.medwisper.app.keyboard"
     let suffix = ".keyboard"
     return bundleID.hasSuffix(suffix) ? String(bundleID.dropLast(suffix.count)) : bundleID
   }
 
   private static var appUrlScheme: String {
-    infoString("OpenWhisprAppScheme") ?? "openwhispr"
+    infoString("OpenWhisprAppScheme") ?? "medwisper"
   }
 
   private static var darwinStatusNotificationName: String {
@@ -2392,7 +2392,7 @@ final class KeyboardViewController: UIInputViewController, UIGestureRecognizerDe
     // a mid-version revoke (manual toggle, keyboard re-added, iOS upgrade) is
     // invisible to the probe — so this path is the only reliable way back.
     fullAccessPanelBodyLabel.text =
-      "In OpenWhispr, open Account ▸ Preferences ▸ Keyboard."
+      "In Medwisper, open Account ▸ Preferences ▸ Keyboard."
     fullAccessPanelBodyLabel.font = UIFont.systemFont(ofSize: 13, weight: .regular)
     fullAccessPanelBodyLabel.textColor = Palette.keyText.withAlphaComponent(0.7)
     fullAccessPanelBodyLabel.textAlignment = .center
@@ -3311,7 +3311,7 @@ final class KeyboardViewController: UIInputViewController, UIGestureRecognizerDe
       children.append(UIMenu(title: "All languages", children: section.all.map(languageAction)))
     }
     return UIMenu(
-      title: section.locked ? "Set up translation in OpenWhispr" : "Translate to", children: children
+      title: section.locked ? "Set up translation in Medwisper" : "Translate to", children: children
     )
   }
 
@@ -3367,7 +3367,7 @@ final class KeyboardViewController: UIInputViewController, UIGestureRecognizerDe
       return
     }
     guard isRecordButtonAtRest else { return }
-    showIssueState(title: "Open OpenWhispr")
+    showIssueState(title: "Open Medwisper")
   }
 
   private func setupAgentLink() {
@@ -5413,7 +5413,7 @@ final class KeyboardViewController: UIInputViewController, UIGestureRecognizerDe
     recordButton.accessibilityLabel = title
     switch title {
     case _ where opensApp:
-      recordButton.accessibilityHint = "Opens OpenWhispr to dictate"
+      recordButton.accessibilityHint = "Opens Medwisper to dictate"
     case "Turn on Full Access":
       recordButton.accessibilityHint = "Shows how to turn on Full Access"
     default:
@@ -6561,7 +6561,7 @@ final class KeyboardViewController: UIInputViewController, UIGestureRecognizerDe
       // process was jetsam'd mid-job; no result will ever land.
       if status == "agent_generating", !provider.isAppHeartbeatFresh() {
         self.logRecordMarker("waitForAgentResult.appDied", extra: "attempts=\(attempts)")
-        self.surfaceAgentFailure(title: "Open OpenWhispr")
+        self.surfaceAgentFailure(title: "Open Medwisper")
         return
       }
 
@@ -7005,7 +7005,7 @@ private struct KeyboardHandoffProvider {
     if let configured = infoString("OpenWhisprContainingAppBundleIdentifier") {
       return configured
     }
-    let bundleID = Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr.keyboard"
+    let bundleID = Bundle.main.bundleIdentifier ?? "com.medwisper.app.keyboard"
     let suffix = ".keyboard"
     return bundleID.hasSuffix(suffix) ? String(bundleID.dropLast(suffix.count)) : bundleID
   }

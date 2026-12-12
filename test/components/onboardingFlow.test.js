@@ -113,13 +113,15 @@ test("onboarding sizes the window from the current step", () => {
   assert.match(source, /setOnboardingWindowMode\?\.\(windowMode\);\s*\}, \[windowMode\]\);/);
 });
 
-test("guest flow keeps permissions and the hotkey before setup choice", async () => {
-  const { getOnboardingRoute } = await load();
-  // finalizeOnboarding registers the dictation hotkey on every path, so guests
-  // must still grant the mic and see the key they are getting.
+test("a new setup begins at permissions and offers languages without a login", async () => {
+  const { createOnboardingSession, getOnboardingRoute } = await load();
+  const session = createOnboardingSession();
+  assert.equal(session.currentStepId, "permissions");
+  assert.equal(session.authPath, "guest");
+  assert.deepEqual(session.history, []);
   assert.deepEqual(getOnboardingRoute({ authPath: "guest", setupMode: null, agentAllowed: true }), [
-    "auth",
     "permissions",
+    "languages",
     "dictation-hotkey",
     "setup-choice",
   ]);
@@ -137,7 +139,14 @@ test("setup choice appends the selected two-stage BYOK route", async () => {
   const { getOnboardingRoute } = await load();
   assert.deepEqual(
     getOnboardingRoute({ authPath: "guest", setupMode: "byok", agentAllowed: true }),
-    ["auth", "permissions", "dictation-hotkey", "setup-choice", "byok-dictation", "byok-assistant"]
+    [
+      "permissions",
+      "languages",
+      "dictation-hotkey",
+      "setup-choice",
+      "byok-dictation",
+      "byok-assistant",
+    ]
   );
 });
 
@@ -152,7 +161,7 @@ test("choosing local appends one step", async () => {
   );
   assert.deepEqual(
     getOnboardingRoute({ authPath: "guest", setupMode: "local", agentAllowed: true }),
-    ["auth", "permissions", "dictation-hotkey", "setup-choice", "local-setup"]
+    ["permissions", "languages", "dictation-hotkey", "setup-choice", "local-setup"]
   );
   assert.equal(route.includes("local-dictation"), false);
   assert.equal(route.includes("local-assistant"), false);
@@ -453,7 +462,7 @@ test("an old build's local model drafts are parsed past and dropped", async () =
   assert.equal("localModels" in parsed.resume, false);
 });
 
-test("an explicit restart clears every persisted route choice and returns to auth", async () => {
+test("an explicit restart clears saved choices and marks the start of setup", async () => {
   const { resetOnboardingProgress } = await load();
   const values = new Map([
     ["onboardingSessionV2", '{"currentStepId":"permissions"}'],
@@ -574,17 +583,17 @@ test("progress total tracks the conditional parts of the route", async () => {
 
 test("progress counts only the guest steps that draw a footer", async () => {
   const { getOnboardingProgress, getOnboardingRoute } = await load();
-  // auth and permissions are compact, so the pre-plan guest route counts
-  // dictation-hotkey and setup-choice: a two-dot row.
   const guest = getOnboardingRoute({ authPath: "guest", setupMode: null, agentAllowed: true });
-  assert.deepEqual(getOnboardingProgress("setup-choice", guest), { index: 1, total: 2 });
+  assert.equal(getOnboardingProgress("permissions", guest), null);
+  assert.deepEqual(getOnboardingProgress("languages", guest), { index: 0, total: 3 });
+  assert.deepEqual(getOnboardingProgress("setup-choice", guest), { index: 2, total: 3 });
 
   const guestByok = getOnboardingRoute({
     authPath: "guest",
     setupMode: "byok",
     agentAllowed: true,
   });
-  assert.deepEqual(getOnboardingProgress("setup-choice", guestByok), { index: 1, total: 4 });
+  assert.deepEqual(getOnboardingProgress("setup-choice", guestByok), { index: 2, total: 5 });
 
   // An off-route step has no position to report.
   assert.equal(getOnboardingProgress("notes", guestByok), null);
@@ -679,7 +688,7 @@ test("SetupChoiceStep sends Local straight to its step, with no warning dialog",
   assert.doesNotMatch(source, /warnings\.local|warnings\.\$\{/);
   assert.doesNotMatch(source, /onboarding-setup-warning-hero/);
   assert.match(source, /onClick=\{\(\) => onSelect\("local"\)\}/);
-  assert.match(source, /setupChoice\.local\.tradeoffs\.space/);
+  assert.match(source, /settingsModal\.advanced/);
   assert.doesNotMatch(source, /setupChoice\.local\.features\.models/);
 });
 

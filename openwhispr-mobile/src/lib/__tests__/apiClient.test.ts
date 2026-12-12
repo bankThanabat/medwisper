@@ -267,7 +267,7 @@ describe('426 UPGRADE_REQUIRED handling', () => {
     );
 
     await expect(apiClient.apiRequest('/api/reason')).rejects.toMatchObject({
-      message: 'Update OpenWhispr to keep using cloud features.',
+      message: 'Update Medwisper to keep using cloud features.',
       status: 426,
       code: 'UPGRADE_REQUIRED',
     });
@@ -282,7 +282,7 @@ describe('426 UPGRADE_REQUIRED handling', () => {
     );
 
     await expect(apiClient.apiRequest('/api/reason')).rejects.toMatchObject({
-      message: 'Update OpenWhispr to keep using cloud features.',
+      message: 'Update Medwisper to keep using cloud features.',
       status: 426,
     });
   });

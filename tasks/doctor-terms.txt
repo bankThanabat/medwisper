@@ -1,0 +1,20 @@
+CBC
+HbA1c
+ECG
+SpO2
+BUN
+creatinine
+electrolytes
+urinalysis
+chest X-ray
+ultrasound
+CT scan
+MRI
+chest pain
+shortness of breath
+follow-up
+OPD
+ประวัติแพ้ยา
+อาการสำคัญ
+ตรวจร่างกาย
+นัดติดตามอาการ

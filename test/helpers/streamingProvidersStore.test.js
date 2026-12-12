@@ -3,24 +3,13 @@ const assert = require("node:assert/strict");
 const Module = require("node:module");
 const path = require("node:path");
 
-test("note recording config failures retain their structured policy metadata", async (t) => {
-  t.mock.method(console, "warn", () => {});
+async function loadStore(t, getNoteRecordingConfig) {
   const previousWindow = globalThis.window;
-  const failure = {
-    success: false,
-    error: "Blocked by workspace policy",
-    code: "POLICY_RESTRICTED",
-    status: 403,
-  };
-  globalThis.window = {
-    electronAPI: {
-      getNoteRecordingConfig: async () => failure,
-    },
-  };
+  globalThis.window = { electronAPI: { getNoteRecordingConfig } };
   t.after(() => {
-    globalThis.window = previousWindow;
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
   });
-
   const { build } = await import("vite");
   const buildResult = await build({
     configFile: false,
@@ -37,11 +26,29 @@ test("note recording config failures retain their structured policy metadata", a
   compiledModule.filename = path.join(__dirname, chunk.fileName);
   compiledModule.paths = Module._nodeModulePaths(path.join(__dirname, "../.."));
   compiledModule._compile(chunk.code, compiledModule.filename);
-  const { fetchProviders, useStreamingProvidersStore } = compiledModule.exports;
+  return compiledModule.exports;
+}
+
+test("local setup does not request hosted note recording settings", async (t) => {
+  const getConfig = t.mock.fn(async () => ({ success: true, providers: [] }));
+  const { fetchProviders } = await loadStore(t, getConfig);
+  assert.equal(await fetchProviders(false), null);
+  assert.equal(getConfig.mock.callCount(), 0);
+});
+
+test("note recording config failures retain their structured policy metadata", async (t) => {
+  t.mock.method(console, "warn", () => {});
+  const failure = {
+    success: false,
+    error: "Blocked by workspace policy",
+    code: "POLICY_RESTRICTED",
+    status: 403,
+  };
+  const { fetchProviders, useStreamingProvidersStore } = await loadStore(t, async () => failure);
   const existingProviders = [{ id: "openai", name: "OpenAI", models: [] }];
   useStreamingProvidersStore.setState({ providers: existingProviders });
 
-  const result = await fetchProviders();
+  const result = await fetchProviders(true);
 
   assert.deepEqual(result, failure);
   assert.deepEqual(useStreamingProvidersStore.getState().providers, existingProviders);

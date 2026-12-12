@@ -4,7 +4,7 @@
       "sectionTitle": "Language",
       "sectionDescription": "Set interface and transcription languages independently",
       "uiLabel": "Interface language",
-      "uiDescription": "Choose the language used throughout OpenWhispr's interface",
+      "uiDescription": "Choose the language used throughout Medwisper's interface",
       "transcriptionLabel": "Transcription language",
       "transcriptionDescription": "Choose the language you speak for more accurate transcription",
       "chineseScriptLabel": "Chinese script (dictation)",
@@ -70,12 +70,12 @@
     },
     "openControlPanel": "Open Control Panel",
     "hideControlPanel": "Hide Control Panel",
-    "quit": "Quit OpenWhispr",
-    "tooltip": "OpenWhispr - Voice Dictation"
+    "quit": "Quit Medwisper",
+    "tooltip": "Medwisper - Voice Dictation"
   },
   "menu": {
-    "appLabel": "OpenWhispr",
-    "quit": "Quit OpenWhispr",
+    "appLabel": "Medwisper",
+    "quit": "Quit Medwisper",
     "speech": "Speech",
     "settings": "Settings...",
     "help": "Help",
@@ -86,7 +86,7 @@
   },
   "window": {
     "voiceRecorderTitle": "Voice Recorder",
-    "controlPanelTitle": "Control Panel"
+    "controlPanelTitle": "Medwisper"
   },
   "dialog": {
     "openLink": {
@@ -94,8 +94,8 @@
       "message": "Failed to open the link in your browser:\n{{url}}\n\nError: {{error}}"
     },
     "loadFailure": {
-      "title": "OpenWhispr failed to load",
-      "message": "OpenWhispr could not load its UI.",
+      "title": "Medwisper failed to load",
+      "message": "Medwisper could not load its UI.",
       "detail": {
         "window": "Window: {{windowName}}",
         "error": "Error {{errorCode}}: {{errorDescription}}",
@@ -106,17 +106,17 @@
   },
   "startup": {
     "error": {
-      "title": "OpenWhispr Startup Error",
+      "title": "Medwisper Startup Error",
       "message": "Failed to start the application:\n\n{{error}}\n\nPlease report this issue."
     },
     "globeHotkey": {
       "title": "Globe Hotkey Unavailable",
-      "message": "OpenWhispr could not activate the Globe key hotkey.",
+      "message": "Medwisper could not activate the Globe key hotkey.",
       "details": {
         "unknown": "Unknown error occurred while starting the Globe listener.",
         "fallback": "The Globe key shortcut will remain disabled; existing keyboard shortcuts continue to work.",
         "devHint": "Run `npm run compile:globe` and rebuild the app to regenerate the listener binary.",
-        "reinstallHint": "Try reinstalling OpenWhispr or contact support if the issue persists."
+        "reinstallHint": "Try reinstalling Medwisper or contact support if the issue persists."
       }
     }
   },
@@ -134,7 +134,7 @@
       "holdNeedsReleaseKey": "Hold-to-talk needs a key macOS can see you release: Globe, a right-side key like Right Option, or a shortcut with a modifier. Tap works with any key.",
       "holdNeedsRegularKey": "To use Hold, add a regular key to the shortcut, such as Control+Alt+Space. Your desktop can't report holding modifier keys alone.",
       "holdNeedsGnomePortal": "To use Hold, GNOME needs its global shortcuts portal, which comes with GNOME 48 and newer. Tap works without it.",
-      "holdKeyNotRecognized": "To use Hold, choose another shortcut: OpenWhispr's key listener doesn't recognize a key in \"{{hotkey}}\". Tap works with it.",
+      "holdKeyNotRecognized": "To use Hold, choose another shortcut: Medwisper's key listener doesn't recognize a key in \"{{hotkey}}\". Tap works with it.",
       "registrationFailed": "Could not register \"{{hotkey}}\". It may be in use by another application.",
       "windowsKeyListenerMissing": "\"{{hotkey}}\" needs the Windows key listener, which this install is missing. Choose a shortcut with a regular key.",
       "updateFailedCheckFormat": "Failed to update hotkey to \"{{hotkey}}\". Check the format is valid.",
@@ -188,8 +188,8 @@
     "close": "Close"
   },
   "windows": {
-    "pttUnavailable": "OpenWhispr's key listener isn't available.",
-    "listenerBlocked": "Windows blocked OpenWhispr's key listener, which antivirus software can do. Until you restart OpenWhispr, dictation uses \"{{hotkey}}\" in Tap mode, and Hold and modifier-only shortcuts are off."
+    "pttUnavailable": "Medwisper's key listener isn't available.",
+    "listenerBlocked": "Windows blocked Medwisper's key listener, which antivirus software can do. Until you restart Medwisper, dictation uses \"{{hotkey}}\" in Tap mode, and Hold and modifier-only shortcuts are off."
   },
   "common": {
     "continue": "Continue",
@@ -247,26 +247,27 @@
     "managedDeviceAndWorkspace": "Managed device and workspace",
     "deviceLocalOnly": "This device uses local processing only. Cloud features are unavailable, including for previously signed-in accounts.",
     "deviceSignInRequired": "Your organization requires sign-in on this device.",
-    "devicePolicyInvalid": "The device policy could not be read or is invalid. Contact your administrator. OpenWhispr can't be used until the policy is corrected.",
+    "devicePolicyInvalid": "The device policy could not be read or is invalid. Contact your administrator. Medwisper can't be used until the policy is corrected.",
     "deviceWorkspaceUnavailable": "This device requires local processing, but the saved account's workspace policy is unavailable. Log out to continue without that account, or contact your administrator."
   },
   "onboarding": {
     "rehaul": {
       "permissions": {
-        "title": "Set up OpenWhispr in 3 minutes",
+        "title": "Set up Medwisper",
         "microphoneDescription": "Listens only while you record.",
         "accessibilityDescription": "Pastes text into any app.",
         "systemAudioTitle": "System Audio",
         "systemAudioDescription": "Captures the other side of calls.",
         "screenContextDescription": "Lets the assistant see your screen.",
         "enable": "Enable",
-        "enabled": "Enabled"
+        "enabled": "Enabled",
+        "dictationDescription": "Dictate a note wherever you type. No account needed."
       },
       "languages": {
         "title": "Which languages do you speak?",
         "titleLineOne": "Which languages",
         "titleLineTwo": "do you speak?",
-        "description": "Select all that apply. This helps OpenWhispr recognize language switches more accurately."
+        "description": "Choose the languages you use for dictation. You can change them later in Settings."
       },
       "dictationHotkey": {
         "title": "Choose your dictation shortcut",
@@ -276,9 +277,9 @@
         "activation": "Tap or hold?"
       },
       "assistantHotkey": {
-        "title": "Set up OpenWhispr Assistant",
+        "title": "Set up Medwisper Assistant",
         "titleLineOne": "Set up",
-        "titleLineTwo": "OpenWhispr Assistant",
+        "titleLineTwo": "Medwisper Assistant",
         "description": "Your shortcut for screen-aware AI that thinks deeper, edits text, and takes action.",
         "highlights": {
           "models": {
@@ -310,15 +311,15 @@
         "title": "Try your first dictation",
         "titleLineOne": "Try your",
         "titleLineTwo": "first dictation",
-        "description": "Press {{hotkey}} and start speaking. OpenWhispr will turn your voice into text.",
-        "founder": "Hey, I’m Gabe, the founder. Thanks for trying OpenWhispr!",
-        "prompt": "Click the box below, press your shortcut, and tell me: what would you love OpenWhispr to do for you?",
-        "placeholder": "Click here, then press your shortcut. OpenWhispr types into any text box."
+        "description": "Press {{hotkey}} and start speaking. Medwisper will turn your voice into text.",
+        "founder": "Welcome to Medwisper. Try a short note.",
+        "prompt": "Click the box, press your shortcut and dictate a sample note.",
+        "placeholder": "Click here, then press your shortcut. Medwisper types into any text box."
       },
       "assistantDemo": {
-        "title": "Meet OpenWhispr Assistant",
+        "title": "Meet Medwisper Assistant",
         "titleLineOne": "Meet",
-        "titleLineTwo": "OpenWhispr Assistant",
+        "titleLineTwo": "Medwisper Assistant",
         "email": {
           "subject": "Coffee next week?",
           "senderName": "Maria Alvarez",
@@ -363,13 +364,13 @@
         "typing": "Typing…"
       },
       "notes": {
-        "title": "Record meetings without a bot with OpenWhispr Notes",
+        "title": "Record meetings without a bot with Medwisper Notes",
         "titleLineOne": "Record meetings without a bot",
-        "titleLineTwoPrefix": "with OpenWhispr",
+        "titleLineTwoPrefix": "with Medwisper",
         "titleLineTwoBrand": "Notes",
-        "description": "OpenWhispr turns your conversation into clear notes. No meeting bot joins your call.",
+        "description": "Medwisper turns your conversation into clear notes. No meeting bot joins your call.",
         "hero": {
-          "description": "Record your meeting and let OpenWhispr turn the conversation into clear, organized notes.",
+          "description": "Record your meeting and let Medwisper turn the conversation into clear, organized notes.",
           "chat": "Chat with your meeting notes",
           "transcript": "Review the full transcript",
           "speakers": "See who said what"
@@ -385,17 +386,17 @@
         }
       },
       "setupChoice": {
-        "title": "Choose your OpenWhispr setup",
-        "titleLineOne": "Choose your",
-        "titleLineTwo": "OpenWhispr setup",
-        "description": "Pick the option that fits how you work.",
+        "title": "Where should dictation run?",
+        "titleLineOne": "Where should",
+        "titleLineTwo": "dictation run?",
+        "description": "You can change this later in Settings.",
         "unavailable": {
           "title": "No setup option is available",
           "description": "Your workspace policy does not allow a complete transcription and AI setup. Contact your administrator."
         },
         "cloud": {
           "title": "OpenWhispr Cloud",
-          "description": "Our fastest and most accurate transcription.",
+          "description": "Audio goes to OpenWhispr for transcription. Includes 2,000 free words a week.",
           "continue": "Continue for free",
           "signIn": "Sign in for free",
           "features": {
@@ -424,9 +425,9 @@
         },
         "local": {
           "title": "On your device",
-          "description": "Private, free offline transcription.",
+          "description": "Transcribe offline after setup. Allow at least {{minimumSpace}} GB of free space.",
           "badge": "Offline",
-          "download": "Download models",
+          "download": "Set up dictation",
           "features": {
             "device": "Audio stays 100% private on your computer",
             "offline": "Works offline anywhere after setup",
@@ -511,8 +512,8 @@
         "installing": "Installing"
       },
       "localSetup": {
-        "title": "We recommend these settings",
-        "subtitle": "Based on your device and language preferences, we picked these models for the best speed and accuracy.",
+        "title": "Set up dictation",
+        "subtitle": "Choose which features to download. You can change them later in Settings.",
         "subtitleOrganizationText": "Based on your device and language preferences. Dictation runs on this computer, while chat and notes use your organization's service.",
         "computer": {
           "chip": "Chip",
@@ -558,9 +559,9 @@
           "memoryUnreadLine": "{{model}} needs {{needed}} GB of memory. If this computer has that much, turn it on later in Settings"
         },
         "button": {
-          "download": "Download models",
+          "download": "Download",
           "downloading": "Downloading",
-          "proceed": "Proceed",
+          "proceed": "Continue",
           "noSpace": "Not enough free space",
           "useCloud": "Use OpenWhispr Cloud instead"
         },
@@ -607,14 +608,14 @@
       "accessibilityTitle": "Accessibility",
       "accessibilityDescription": "Types the finished text straight into whatever app you're in — docs, email, chat.",
       "testAndGrant": "Test & Grant",
-      "requiredForApp": "Required for OpenWhispr to work",
+      "requiredForApp": "Required for Medwisper to work",
       "microphoneRequired": "Microphone access required",
       "openSystemSettings": "Open System Settings",
       "systemAudioTitle": "System Audio",
       "systemAudioDescription": "Lets the meeting recorder hear the other side of your calls — meetings, lectures, podcasts. You can turn this on later in Settings.",
       "optional": "Optional",
       "recommended": "Recommended",
-      "accessibilityTroubleshooting": "In System Settings → Accessibility, switch OpenWhispr's toggle off and back on. If OpenWhispr isn't in the list at all, click + and add it from your Applications folder. Still stuck? Email support@openwhispr.com."
+      "accessibilityTroubleshooting": "In System Settings → Accessibility, switch Medwisper's toggle off and back on. If Medwisper isn't in the list at all, click + and add it from your Applications folder. Still stuck? Email support@openwhispr.com."
     },
     "transcription": {
       "title": "Transcription Setup",
@@ -626,7 +627,7 @@
       "description": "Configure how you trigger dictation",
       "hotkey": "Hotkey",
       "mode": "Mode",
-      "tapDescription": "Press to start/stop",
+      "tapDescription": "Press once to start and again to stop",
       "holdDescription": "Hold while speaking",
       "test": "Test",
       "hotkeyToStartStop": "{{hotkey}} to start/stop",
@@ -640,12 +641,12 @@
       "continue": "Continue anyway"
     },
     "useCase": {
-      "title": "How will you use OpenWhispr?",
+      "title": "How will you use Medwisper?",
       "titleLineOne": "How will you",
-      "titleLineTwo": "use OpenWhispr?",
+      "titleLineTwo": "use Medwisper?",
       "description": "Choose all that apply. We’ll tailor your setup.",
       "noteLabel": "Anything else you'd like us to know?",
-      "notePlaceholder": "Tell us how you plan to use OpenWhispr (Optional)",
+      "notePlaceholder": "Tell us how you plan to use Medwisper (Optional)",
       "proceedToSetup": "Proceed to setup",
       "options": {
         "dictation": {
@@ -678,7 +679,7 @@
     "meeting": {
       "title": "Meeting notes",
       "description": "Capture and summarize your meetings",
-      "autoDetect": "OpenWhispr automatically detects when you're in a meeting and offers to start notes — nothing is recorded without you.",
+      "autoDetect": "Medwisper automatically detects when you're in a meeting and offers to start notes — nothing is recorded without you.",
       "hotkeyLabel": "Meeting hotkey",
       "hotkeyHint": "Optional — press it in any meeting to start a note instantly."
     },
@@ -720,15 +721,15 @@
       "return": "Return to onboarding",
       "missingApp": "Or use + to select the app",
       "failed": "Could not check access.",
-      "microphone": "Turn on OpenWhispr in Microphone.",
-      "accessibility": "Drag OpenWhispr into Accessibility, then turn it on.",
-      "selectApp": "In Privacy & Security, open System & App Protection Override and select OpenWhispr.",
-      "systemAudio": "Turn on OpenWhispr under System Audio Recording Only.",
-      "screenContext": "Drag OpenWhispr into Screen & System Audio Recording, then turn it on.",
+      "microphone": "Turn on Medwisper in Microphone.",
+      "accessibility": "Drag Medwisper into Accessibility, then turn it on.",
+      "selectApp": "In Privacy & Security, open System & App Protection Override and select Medwisper.",
+      "systemAudio": "Turn on Medwisper under System Audio Recording Only.",
+      "screenContext": "Drag Medwisper into Screen & System Audio Recording, then turn it on.",
       "settings": "Open Settings",
       "check": "Check again",
-      "restart": "Restart OpenWhispr",
-      "restartRequired": "Restart OpenWhispr to apply screen access."
+      "restart": "Restart Medwisper",
+      "restartRequired": "Restart Medwisper to apply screen access."
     }
   },
   "streaming": {
@@ -747,14 +748,14 @@
   "controlPanel": {
     "updateRequiredByOrg": {
       "title": "Update required",
-      "description": "Your organization requires OpenWhispr {{version}} or newer. Please update the app.",
-      "contactIT": "Your organization requires OpenWhispr {{version}} or newer. Contact IT to install an approved version."
+      "description": "Your organization requires Medwisper {{version}} or newer. Please update the app.",
+      "contactIT": "Your organization requires Medwisper {{version}} or newer. Contact IT to install an approved version."
     },
     "update": {
       "readyTitle": "Update ready to install",
       "readyDescription": "Click 'Install Update' to restart with the latest version.",
       "installTitle": "Install Update",
-      "installDescription": "OpenWhispr will restart to apply the update. Any in-progress work will be saved.",
+      "installDescription": "Medwisper will restart to apply the update. Any in-progress work will be saved.",
       "couldNotInstallTitle": "Couldn't install update",
       "couldNotInstallDescription": "Something went wrong. Please try again.",
       "couldNotDownloadTitle": "Couldn't download update",
@@ -769,7 +770,7 @@
     },
     "accessibilityMissing": {
       "title": "Accessibility permissions needed",
-      "description": "We've detected that OpenWhispr needs accessibility permissions to work properly. Please enable them below."
+      "description": "We've detected that Medwisper needs accessibility permissions to work properly. Please enable them below."
     },
     "billing": {
       "pastDueTitle": "We couldn't process your payment",
@@ -790,8 +791,8 @@
       "couldNotDeleteDescription": "This transcription may have already been removed.",
       "couldNotDeleteDescriptionGeneric": "Something went wrong. Please try again.",
       "empty": "Start your first dictation",
-      "emptyDescription": "Your dictated text will appear here.",
-      "shortcutHint": "Press {{shortcut}} and start speaking.",
+      "emptyDescription": "Click where you want to type in your chart or any other app.",
+      "shortcutHint": "Use {{shortcut}} to dictate.",
       "dataRetentionDisabled": "Data retention is off. Transcriptions and audio are not saved to history.",
       "welcomeBack": "Welcome Back",
       "welcomeBackNamed": "Welcome Back, {{name}}",
@@ -977,7 +978,7 @@
           "modelNotFound": "AWS Bedrock could not find the selected model in region {{region}}. Check the model ID and whether it is available in that region.",
           "configurationRejected": "AWS Bedrock rejected the model configuration for region {{region}}. Check the model ID, inference profile, and region.",
           "notConfigured": "AWS Bedrock is not configured correctly. Check the region and AWS credentials.",
-          "serviceUnavailable": "AWS Bedrock is temporarily unavailable due to high demand. This is an AWS service issue, not an OpenWhispr outage. Please try again in a few minutes.",
+          "serviceUnavailable": "AWS Bedrock is busy. Try again in a few minutes.",
           "throttled": "AWS Bedrock is temporarily limiting requests because it is receiving too many. Please wait a moment and try again. If this continues, ask your AWS administrator to check your Bedrock usage and quotas.",
           "timeout": "AWS Bedrock did not respond in time. Please try again. If this continues, check your internet connection and AWS Bedrock service status.",
           "network": "AWS Bedrock could not be reached. Check your internet connection and try again.",
@@ -1078,7 +1079,7 @@
       "translit": "Transliterate into Latin script"
     },
     "elevenlabs": {
-      "keytermsNote": "OpenWhispr sends eligible words from your dictionary to ElevenLabs. ElevenLabs charges 20% more when those words are included."
+      "keytermsNote": "Medwisper sends eligible words from your dictionary to ElevenLabs. ElevenLabs charges 20% more when those words are included."
     },
     "zoom": {
       "premiumNote": "English Pro requires Zoom Scribe premium model access."
@@ -1157,7 +1158,7 @@
         "managedRouteInvalid": "Managed transcription couldn't start due to a configuration mismatch. Try again or contact your administrator.",
         "managedAuthRejected": "Your organization's managed transcription credentials were rejected. Contact your administrator.",
         "managedRequestRejected": "Your organization's transcription service refused this audio (HTTP {{status}}). Try again or contact your administrator.",
-        "managedResponseMalformed": "Your organization's transcription service sent a response OpenWhispr couldn't read. Try again or contact your administrator.",
+        "managedResponseMalformed": "Your organization's transcription service sent a response Medwisper couldn't read. Try again or contact your administrator.",
         "managedChunkTooLarge": "This audio couldn't be split small enough for your organization's transcription service. Contact your administrator.",
         "streamingOnlyProvider": "This provider only supports live transcription. Choose another provider for file uploads and retries.",
         "providerKeyMissing": "No API key is set for your transcription provider. Add it in Settings → Speech to Text.",
@@ -1188,24 +1189,24 @@
       },
       "selectionEditing": {
         "notAppliedTitle": "Selection edit not applied",
-        "changed": "The selected text or target app changed while OpenWhispr was processing. Nothing was replaced.",
+        "changed": "The selected text or target app changed while Medwisper was processing. Nothing was replaced.",
         "expired": "The selection edit took too long and expired. Select the text and try again.",
-        "pasteFailed": "OpenWhispr generated the edit but could not replace the selected text.",
-        "modifiersHeld": "OpenWhispr generated the edit, but a modifier key (like Ctrl or Shift) was still held down, so it was not applied. The edit is on the clipboard.",
-        "modifiersHeldClipboardFailed": "OpenWhispr generated the edit, but a modifier key (like Ctrl or Shift) was still held down, so it was not applied, and it could not be copied to the clipboard either.",
-        "unavailable": "OpenWhispr could not safely read the selected text. Check accessibility or input automation permissions and try again.",
+        "pasteFailed": "Medwisper generated the edit but could not replace the selected text.",
+        "modifiersHeld": "Medwisper generated the edit, but a modifier key (like Ctrl or Shift) was still held down, so it was not applied. The edit is on the clipboard.",
+        "modifiersHeldClipboardFailed": "Medwisper generated the edit, but a modifier key (like Ctrl or Shift) was still held down, so it was not applied, and it could not be copied to the clipboard either.",
+        "unavailable": "Medwisper could not safely read the selected text. Check accessibility or input automation permissions and try again.",
         "tooLarge": "The selection is too large to edit safely. Select 6,000 characters or fewer.",
         "reasoningFailed": "The AI could not complete the selection edit. Your original text was not changed.",
         "invalidResponse": "The AI returned an invalid edit response. Nothing was replaced. Select the text and try again.",
         "emptyResponse": "The AI returned an empty edit. Nothing was replaced. Try a more specific instruction.",
         "truncatedResponse": "The AI stopped before completing the edit. Nothing was replaced. Try selecting less text.",
-        "wlCopyMissing": "OpenWhispr generated the edit, but on this desktop Wayland apps can only read pasted text through wl-copy. Install wl-clipboard to apply edits.",
-        "wlCopyFailed": "OpenWhispr generated the edit, but wl-copy couldn't copy it for Wayland apps, so it wasn't applied."
+        "wlCopyMissing": "Medwisper generated the edit, but on this desktop Wayland apps can only read pasted text through wl-copy. Install wl-clipboard to apply edits.",
+        "wlCopyFailed": "Medwisper generated the edit, but wl-copy couldn't copy it for Wayland apps, so it wasn't applied."
       },
       "pastePermission": {
         "title": "Allow automatic pasting",
-        "description": "Enable OpenWhispr in System Settings → Privacy & Security → Accessibility.",
-        "settingsFailed": "Couldn't open Settings. Open System Settings → Privacy & Security → Accessibility and enable OpenWhispr.",
+        "description": "Enable Medwisper in System Settings → Privacy & Security → Accessibility.",
+        "settingsFailed": "Couldn't open Settings. Open System Settings → Privacy & Security → Accessibility and enable Medwisper.",
         "manualPaste": "Copy your text below, then press {{shortcut}} to paste it.",
         "openSettings": "Open Settings",
         "copyToClipboard": "Copy to clipboard",
@@ -1217,7 +1218,7 @@
       "pasteFailed": {
         "title": "Couldn't paste automatically"
       },
-      "interruptedRecordingRecovered": "Recovered after OpenWhispr closed before this dictation finished.",
+      "interruptedRecordingRecovered": "Recovered after Medwisper closed before this dictation finished.",
       "waylandClipboard": {
         "title": "Transcription not pasted",
         "wlCopyMissing": "On this desktop, Wayland apps can only read pasted text through wl-copy. Install wl-clipboard to paste your dictations.",
@@ -1295,7 +1296,7 @@
       "micErrors": {
         "accessFailed": "Microphone access failed. Please try again.",
         "noMicrophones": "No microphones were detected. Connect or select a microphone in {{settingsPath}}.",
-        "permissionDenied": "Permission was denied. Open {{privacyPath}} and allow OpenWhispr.",
+        "permissionDenied": "Permission was denied. Open {{privacyPath}} and allow Medwisper.",
         "couldNotStart": "Could not start the selected microphone. Choose an input device in {{settingsPath}}, then rerun the test.",
         "noActiveInput": "No active audio input was found. Pick a microphone in {{settingsPath}}.",
         "unknown": "Microphone access failed: {{error}}. Select a different input device and try again.",
@@ -1324,8 +1325,8 @@
         "accessibilityNeeded": "Please grant accessibility permissions in System Settings to enable automatic text pasting.",
         "windowsReady": "Windows does not require special permissions for automatic pasting. You're all set!",
         "linuxReadyWithMethod": "Automatic pasting is available using {{method}}. You are all set!",
-        "waylandClipboardMode": "Automatic pasting is not available on this Wayland session. OpenWhispr will copy text to your clipboard and you can paste with Ctrl+V.",
-        "optionalPasteTool": "For automatic pasting, install {{tool}}:\n\n{{installCmd}}{{waylandNote}}\n\nWithout this, you can still use OpenWhispr - text will be copied to your clipboard and you can paste with Ctrl+V."
+        "waylandClipboardMode": "Automatic pasting is not available on this Wayland session. Medwisper will copy text to your clipboard and you can paste with Ctrl+V.",
+        "optionalPasteTool": "For automatic pasting, install {{tool}}:\n\n{{installCmd}}{{waylandNote}}\n\nWithout this, you can still use Medwisper - text will be copied to your clipboard and you can paste with Ctrl+V."
       },
       "alerts": {
         "accessibilityNeeded": "Accessibility permissions needed! Please grant them in System Settings."
@@ -1338,7 +1339,7 @@
         "defaultPasteTool": "xdotool",
         "xdotoolXwayland": "xdotool (XWayland apps)"
       },
-      "accessibilityTestText": "OpenWhispr accessibility test",
+      "accessibilityTestText": "Medwisper accessibility test",
       "warning": {
         "messages": {
           "macos": "Check Sound settings to select your input device",
@@ -1425,10 +1426,10 @@
       "continueWithApple": "Continue with Apple",
       "continueWithGoogle": "Continue with Google",
       "continueWithMicrosoft": "Continue with Microsoft",
-      "protocolUnavailable": "Browser sign-in unavailable — re-register the openwhispr:// protocol in your system's Default Apps settings."
+      "protocolUnavailable": "Browser sign-in unavailable — re-register the medwisper:// protocol in your system's Default Apps settings."
     },
-    "welcomeSubtitle": "The power of your voice. On your terms.",
-    "welcomeTitle": "Welcome to OpenWhispr",
+    "welcomeSubtitle": "Sign in with your OpenWhispr account.",
+    "welcomeTitle": "Welcome to Medwisper",
     "sessionExpired": "Session expired. Please restart the sign-up process.",
     "unconfirmedSession": "We couldn't confirm your sign-in, so nothing was changed. Try again once OpenWhispr can reach its servers."
   },
@@ -1471,7 +1472,7 @@
     "systemAudioRequired": "System Audio permission is needed to capture other participants' audio.",
     "openSettings": "Open System Settings",
     "connectCalendar": "Connect your calendar",
-    "connectCalendarDescription": "See your meetings and join them without leaving OpenWhispr.",
+    "connectCalendarDescription": "See your meetings and join them without leaving Medwisper.",
     "finishInBrowser": "Finish connecting in your browser…"
   },
   "cleanupPrompt": "Cleanup",
@@ -1746,14 +1747,14 @@
     "recheckChecking": "Checking...",
     "title": "Automatic Pasting",
     "usingMethodPrefix": "Using",
-    "waylandClipboardDescription": "Automatic pasting isn't available on this Wayland session. OpenWhispr will copy text to your clipboard so you can paste manually with Ctrl+V.",
+    "waylandClipboardDescription": "Automatic pasting isn't available on this Wayland session. Medwisper will copy text to your clipboard so you can paste manually with Ctrl+V.",
     "waylandClipboardTitle": "Clipboard Mode on Wayland",
     "windowsReady": "Windows supports automatic pasting out of the box. No setup required!",
-    "withoutToolPrefix": "Without this tool, OpenWhispr will copy text to your clipboard. You can then paste manually with Ctrl+V.",
+    "withoutToolPrefix": "Without this tool, Medwisper will copy text to your clipboard. You can then paste manually with Ctrl+V.",
     "wtypeFallbackDescription": "wtype is the preferred auto-paste method for this wlroots compositor. A fallback is available, but may be less reliable.",
     "xwaylandAppsOnly": "automatic pasting works for XWayland apps only",
     "wlClipboardTitle": "Install wl-clipboard to paste into Wayland apps",
-    "wlClipboardDescription": "On this desktop, Wayland apps can only read text that OpenWhispr copies through wl-copy. To paste dictation into them, install wl-clipboard:"
+    "wlClipboardDescription": "On this desktop, Wayland apps can only read text that Medwisper copies through wl-copy. To paste dictation into them, install wl-clipboard:"
   },
   "promptStudio": {
     "common": {
@@ -1882,9 +1883,14 @@
       "help": {
         "label": "Get help",
         "description": "Report a problem, suggest an idea, or find an answer."
+      },
+      "dictation": {
+        "label": "Dictation"
       }
     },
-    "title": "Settings"
+    "title": "Settings",
+    "wordsAndSnippets": "Dictionary and snippets",
+    "advanced": "Advanced"
   },
   "settingsPage": {
     "workspace": {
@@ -2592,7 +2598,7 @@
       "offline": "Offline",
       "offlineAccount": {
         "title": "Showing your last sign-in",
-        "description": "Sync and account changes are paused until OpenWhispr can reach its servers."
+        "description": "Sync and account changes are paused until Medwisper can reach its servers."
       },
       "planLabels": {
         "free": "Free",
@@ -2727,13 +2733,13 @@
       "description": "Clean up transcriptions, handle commands, and fix errors while preserving your tone.",
       "assemblyAiCleanup": {
         "pickerOn": "Standard cleanup is included with AssemblyAI Dictation.",
-        "pickerOff": "Text cleanup is off. OpenWhispr will paste your original wording.",
+        "pickerOff": "Text cleanup is off. Medwisper will paste your original wording.",
         "description": "AssemblyAI returns both polished text and your original wording. Leave cleanup on to paste polished text, or turn it off to paste your original wording.",
         "standard": "Standard dictation cleanup",
         "included": "Included with your dictation model. No separate cleanup model is needed.",
         "advanced": "Advanced cleanup",
         "summary": "Saved provider for custom prompts and Tone & Style",
-        "advancedHelp": "AssemblyAI handles standard dictation cleanup. Choose which provider OpenWhispr uses when a custom prompt or Tone & Style needs a separate cleanup pass.",
+        "advancedHelp": "AssemblyAI handles standard dictation cleanup. Choose which provider Medwisper uses when a custom prompt or Tone & Style needs a separate cleanup pass.",
         "saved": "Saved",
         "modelNeeded": "Local cleanup model needed",
         "modelHelp": "Choose and download a local cleanup model to apply your tone or custom prompt. AssemblyAI provides standard cleanup."
@@ -2853,7 +2859,7 @@
       "appearance": {
         "auto": "Auto",
         "dark": "Dark",
-        "description": "Control how OpenWhispr looks",
+        "description": "Control how Medwisper looks",
         "light": "Light",
         "theme": "Theme",
         "themeDescription": "Choose light, dark, or match your system",
@@ -2877,15 +2883,15 @@
         "gnomeHoldSetupDescription": "With access to keyboard input devices, recording stops whichever key you release first.",
         "description": "The key combination that starts and stops voice dictation",
         "resetToDefault": "Reset to {{hotkey}}",
-        "title": "Dictation Hotkey",
+        "title": "Dictation shortcut",
         "linuxPttPermissionTitle": "Hold to Speak needs extra setup",
         "linuxPttPermissionDescription": "Run this command, then log out of your Linux user account and log back in: sudo usermod -aG input $USER",
         "linuxPttSetupTitle": "Hold to Speak needs setup",
         "linuxPttSetupDescription": "Your user needs access to keyboard input devices.",
         "linuxPttSetupNote": "After running the command, log out of your Linux user account, then log back in.",
         "hyprlandConfigWriteWarningTitle": "Hyprland keybinds will not persist",
-        "hyprlandConfigWriteWarningDescription": "OpenWhispr cannot write to {{path}}, so keybinds will not survive a Hyprland config reload. Make sure the file exists and is writable.",
-        "hyprlandUnbindDescription": "On Hyprland, OpenWhispr claims the selected shortcut. Any existing Hyprland bind that uses the same key combination will be unbound when OpenWhispr registers its shortcut.",
+        "hyprlandConfigWriteWarningDescription": "Medwisper cannot write to {{path}}, so keybinds will not survive a Hyprland config reload. Make sure the file exists and is writable.",
+        "hyprlandUnbindDescription": "On Hyprland, Medwisper claims the selected shortcut. Any existing Hyprland bind that uses the same key combination will be unbound when Medwisper registers its shortcut.",
         "waylandXWaylandOnlyTitle": "Wayland apps need a compositor shortcut or input access",
         "waylandXWaylandOnlyDescription": "On this Wayland desktop, OpenWhispr only hears shortcuts while an XWayland window has focus. Bind this command in your compositor config to dictate anywhere:",
         "waylandInputGroupOption": "Or grant keyboard input access so OpenWhispr's own Tap and Hold shortcuts work directly (log out and back in after):"
@@ -2914,7 +2920,7 @@
       },
       "notifications": {
         "title": "Notifications",
-        "description": "Control which notifications OpenWhispr can show",
+        "description": "Control which notifications Medwisper can show",
         "disableAll": "Disable all notifications",
         "disableAllDescription": "Silence everything except error messages",
         "meetingDetection": "Meeting detection",
@@ -2928,20 +2934,20 @@
       "clipboard": {
         "title": "Clipboard",
         "autoPaste": "Automatic pasting",
-        "autoPasteDescription": "Automatically paste transcribed text into the active app when dictation finishes",
+        "autoPasteDescription": "Insert text at the cursor when you stop recording",
         "keepInClipboard": "Keep transcription in clipboard",
         "keepInClipboardDescription": "Keep dictated text in your clipboard so you can paste it manually if needed"
       },
       "startup": {
         "launchAtLogin": "Launch at login",
-        "launchAtLoginDescription": "Start OpenWhispr in the background when you log in",
+        "launchAtLoginDescription": "Start Medwisper in the background when you log in",
         "title": "Startup",
-        "description": "Control how OpenWhispr behaves when it launches",
+        "description": "Control how Medwisper behaves when it launches",
         "startMinimized": "Start minimized",
         "startMinimizedDescription": "Launch without showing the control panel window",
         "needsApproval": {
           "title": "Approval needed in System Settings",
-          "description": "macOS registered OpenWhispr as a login item but is waiting for you to allow it under Login Items.",
+          "description": "macOS registered Medwisper as a login item but is waiting for you to allow it under Login Items.",
           "action": "Open Login Items"
         }
       },
@@ -2993,7 +2999,7 @@
           "group": {
             "step1Title": "Add your user to the input group",
             "step2Title": "Log out and back in",
-            "step2Desc": "Group changes only take effect after a new login session. Log out of your desktop and log back in, then reopen OpenWhispr."
+            "step2Desc": "Group changes only take effect after a new login session. Log out of your desktop and log back in, then reopen Medwisper."
           },
           "service": {
             "step1Title": "Create the service directory",
@@ -3053,7 +3059,7 @@
           },
           "installUpdate": {
             "confirmText": "Install & Restart",
-            "description": "OpenWhispr will restart to apply the update.",
+            "description": "Medwisper will restart to apply the update.",
             "title": "Install Update"
           },
           "noUpdates": {
@@ -3092,13 +3098,13 @@
     "permissions": {
       "accessibilityDescription": "Required for auto-paste to work after transcription",
       "accessibilityTitle": "Accessibility",
-      "description": "Test and manage system permissions required for OpenWhispr to function correctly",
+      "description": "Test and manage system permissions required for Medwisper to function correctly",
       "microphoneDescription": "Captures your voice for dictation and transcription",
       "microphoneTitle": "Microphone",
       "resetAccessibility": {
-        "description": "This will remove OpenWhispr from accessibility permissions. You'll need to re-grant access in System Settings > Privacy & Security > Accessibility.",
+        "description": "This will remove Medwisper from accessibility permissions. You'll need to re-grant access in System Settings > Privacy & Security > Accessibility.",
         "label": "Reset accessibility permissions",
-        "rowDescription": "Fix issues after reinstalling or rebuilding the app by removing and re-adding OpenWhispr in System Settings",
+        "rowDescription": "Fix issues after reinstalling or rebuilding the app by removing and re-adding Medwisper in System Settings",
         "title": "Reset Accessibility Permissions"
       },
       "optional": "Optional",
@@ -3119,7 +3125,7 @@
       "description": "Control what data leaves your device. Everything is off by default.",
       "title": "Privacy",
       "usageAnalytics": "Usage analytics",
-      "usageAnalyticsDescription": "Help us improve OpenWhispr by sharing anonymous performance metrics. We never send transcription content — only timing and error data.",
+      "usageAnalyticsDescription": "Help us improve Medwisper by sharing anonymous performance metrics. We never send transcription content — only timing and error data.",
       "modelListUpdates": "Model list updates",
       "modelListUpdatesDescription": "Check OpenWhispr's public model list on GitHub every 15 minutes for new and retired models. Changes take full effect after restart.",
       "insightsSync": "Sync personal Insights",
@@ -3184,7 +3190,7 @@
     "transcription": {
       "customSetup": "Custom Setup",
       "customSetupDescription": "Use your own provider and API key.",
-      "description": "Choose how OpenWhispr transcribes your voice",
+      "description": "Choose how Medwisper transcribes your voice",
       "modes": {
         "openwhispr": "OpenWhispr Cloud",
         "providers": "Cloud Providers",
@@ -3312,7 +3318,7 @@
       "headerErrors": {
         "missingName": "Enter a header name.",
         "invalidName": "Header names can't contain spaces, colons or other separators.",
-        "reserved": "OpenWhispr sets this header itself.",
+        "reserved": "Medwisper sets this header itself.",
         "invalidValue": "This value has a character a header can't carry, such as a curly quote."
       }
     },
@@ -3983,12 +3989,12 @@
     "policy": {
       "guidance": "Your organization approved these models. Pick one that suits your computer.",
       "notApproved": "Not approved by your organization",
-      "noneSupported": "Your organization hasn't approved any on-device models this app version supports. Update OpenWhispr or contact your administrator.",
+      "noneSupported": "Your organization hasn't approved any on-device models this app version supports. Update Medwisper or contact your administrator.",
       "emptyIntersection": "Your workspaces have no approved local model in common. Contact your administrator.",
       "modelBlocked": "Choose a local model your organization has approved.",
       "modeBlocked": "Your organization has disabled local processing.",
       "unresolved": "Workspace policy could not be resolved. Connect and try again.",
-      "versionBlocked": "Update OpenWhispr to use your organization’s approved models.",
+      "versionBlocked": "Update Medwisper to use your organization’s approved models.",
       "updateRequired": "Update required",
       "unavailable": "Unavailable right now",
       "installedTitle": "Installed local models",
@@ -4015,10 +4021,10 @@
     "upgradeEnterpriseSecurity": "Enterprise security SOC 2 Type II, HIPAA, ISO27001",
     "learnMore": "Learn More",
     "githubStar": {
-      "title": "OpenWhispr is open source",
+      "title": "Medwisper is open source",
       "body": "If it saves you time, a star on GitHub helps more people find it.",
       "localTitle": "Your voice stays on this device",
-      "localBody": "OpenWhispr is open source. A star on GitHub helps more people find it.",
+      "localBody": "Medwisper is open source. A star on GitHub helps more people find it.",
       "action": "Star on GitHub"
     },
     "integrations": "Integrations",
@@ -4026,7 +4032,8 @@
     "accountMenu": "Account: {{name}}",
     "chat": "Chat",
     "collapse": "Collapse sidebar",
-    "expand": "Expand sidebar"
+    "expand": "Expand sidebar",
+    "moreTools": "More"
   },
   "insights": {
     "title": "Insights",
@@ -4683,7 +4690,7 @@
     },
     "structureIntro": {
       "title": "Where your notes live",
-      "description": "OpenWhispr separates private thoughts from shared work so the right people see the right notes.",
+      "description": "Medwisper separates private thoughts from shared work so the right people see the right notes.",
       "personal": {
         "title": "Private",
         "description": "Only you can see the folders and notes here."
@@ -5071,14 +5078,14 @@
       },
       "systemAudioStopped": {
         "title": "Meeting audio stopped",
-        "description": "OpenWhispr is no longer capturing the other participants. Stop and start the recording again, or check your sound output device."
+        "description": "Medwisper is no longer capturing the other participants. Stop and start the recording again, or check your sound output device."
       },
       "systemAudioQuiet": {
         "title": "Meeting audio has gone quiet",
         "description": "No one has been heard for a few minutes. If the call is still going, check your sound output device."
       },
       "externalAttendeesBlocked": "This meeting includes people outside your organization. Your organization doesn't allow transcribing it.",
-      "externalAttendeesUnverifiable": "OpenWhispr couldn’t verify everyone on this invite. Your organization only allows transcription of internal meetings.",
+      "externalAttendeesUnverifiable": "Medwisper couldn’t verify everyone on this invite. Your organization only allows transcription of internal meetings.",
       "externalAttendeesStopped": "Recording stopped because the invite includes someone outside your organization. You can keep taking notes.",
       "participantNoticeRequired": "Tell everyone before recording",
       "participantNoticeRefused": "Your organization requires telling everyone before recording. Start recording again to confirm.",
@@ -5479,7 +5486,7 @@
       "duplicate": "A snippet with this trigger already exists",
       "emptyTitle": "Stuff you shouldn't have to say",
       "emptyTitleAccent": "twice",
-      "emptyDescription": "Speak a trigger word and OpenWhispr replaces it with whatever you saved — URLs, intros, sign-offs, prompts.",
+      "emptyDescription": "Say a word or short phrase to insert the text you saved.",
       "new": "New snippet",
       "examples": {
         "linkedinTrigger": "My LinkedIn",
@@ -5732,8 +5739,8 @@
       "idea": {
         "tab": "Idea",
         "title": "Suggest an idea",
-        "description": "What would make OpenWhispr more useful? Tell us what you'd use it for.",
-        "placeholder": "What you'd like OpenWhispr to do, and what it would help you with",
+        "description": "What would make Medwisper more useful? Tell us what you'd use it for.",
+        "placeholder": "What you'd like Medwisper to do, and what it would help you with",
         "send": "Send idea",
         "sentTitle": "Thanks, your idea is with us."
       },
@@ -5786,7 +5793,7 @@
     }
   },
   "postMigration": {
-    "title": "Welcome back to OpenWhispr",
+    "title": "Welcome back to Medwisper",
     "description": "Your notes and settings carried over from the previous version. macOS treats this as a new app though, so a few permissions need to be granted again.",
     "done": "Done",
     "remindLater": "Remind Me Later"
@@ -5815,14 +5822,14 @@
     "cudaDescription": "CUDA acceleration for supported NVIDIA GPUs. Requires a current compatible NVIDIA driver.",
     "vulkanDescription": "Vulkan acceleration for compatible AMD, Intel, and NVIDIA GPUs.",
     "activationFailed": "GPU acceleration unavailable",
-    "activationFailedDescription": "OpenWhispr switched to CPU transcription.",
-    "reasoningActivationFailedDescription": "OpenWhispr switched to CPU processing.",
+    "activationFailedDescription": "Medwisper switched to CPU transcription.",
+    "reasoningActivationFailedDescription": "Medwisper switched to CPU processing.",
     "retryActivation": "Retry GPU acceleration",
     "redownloadNeeded": "GPU pack needs re-downloading",
-    "redownloadNeededDescription": "This version of OpenWhispr can't use your installed GPU pack. Download it again to turn GPU acceleration back on.",
+    "redownloadNeededDescription": "This version of Medwisper can't use your installed GPU pack. Download it again to turn GPU acceleration back on.",
     "redownloadButton": "Re-download GPU pack",
     "downloadFailed": "Couldn't download the GPU pack.",
-    "removeFailed": "Couldn't remove all {{backend}} files, so {{backend}} acceleration is now off. To free the space, quit OpenWhispr and delete this folder:",
+    "removeFailed": "Couldn't remove all {{backend}} files, so {{backend}} acceleration is now off. To free the space, quit Medwisper and delete this folder:",
     "blockedByWindows": "Windows blocked this file. Smart App Control, an application control policy or antivirus software can block downloaded GPU packs.",
     "remove": "Remove",
     "dismiss": "Not now",
@@ -5845,11 +5852,11 @@
       "undo": "Undo",
       "accessibilityMissing": {
         "title": "Accessibility permissions required",
-        "description": "OpenWhispr needs accessibility permissions to detect your hotkey and paste text. Please enable them in the Control Panel."
+        "description": "Medwisper needs accessibility permissions to detect your hotkey and paste text. Please enable them in the Control Panel."
       },
       "gpuFallback": {
         "title": "GPU acceleration unavailable",
-        "description": "OpenWhispr switched to CPU transcription.",
+        "description": "Medwisper switched to CPU transcription.",
         "retry": "Retry GPU"
       },
       "gpuPackMigration": {
@@ -5892,7 +5899,7 @@
       "visionModelDescription": "Route commands that include a screenshot to a different, vision-capable model.",
       "permissionTitle": "Screen Recording",
       "permissionDescription": "macOS requires Screen Recording permission to capture your screen.",
-      "relaunchHint": "Screen Recording was granted while OpenWhispr was running. Quit and reopen OpenWhispr to start capturing screenshots."
+      "relaunchHint": "Screen Recording was granted while Medwisper was running. Quit and reopen Medwisper to start capturing screenshots."
     },
     "prompt": {
       "title": "Assistant prompt",
@@ -5972,13 +5979,13 @@
       "invalidArgs": "Invalid tool arguments for {{name}}",
       "search_openwhispr_helpName": "Search OpenWhispr help",
       "read_openwhispr_helpName": "Read OpenWhispr help",
-      "get_openwhispr_contextName": "Read OpenWhispr settings",
+      "get_openwhispr_contextName": "Read Medwisper settings",
       "load_skillName": "Load skill",
       "propose_skillName": "Propose skill",
       "update_skillName": "Update skill",
       "search_openwhispr_helpStatus": "Searching OpenWhispr help...",
       "read_openwhispr_helpStatus": "Reading OpenWhispr help...",
-      "get_openwhispr_contextStatus": "Reading OpenWhispr settings...",
+      "get_openwhispr_contextStatus": "Reading Medwisper settings...",
       "ask_userName": "Question",
       "ask_userStatus": "Asking you...",
       "request_connectionName": "Connection",
@@ -6262,7 +6269,7 @@
       "disconnectConfirm": "Disconnect {{email}}?",
       "disconnectDescription": "Meeting notes will no longer be recorded from this calendar.",
       "systemAudioRequired": "System Audio Permission Required",
-      "systemAudioDescription": "To transcribe meetings, OpenWhispr needs the System Audio permission to capture other participants' audio. We never record your screen. You'll be taken to System Settings to enable it.",
+      "systemAudioDescription": "To transcribe meetings, Medwisper needs the System Audio permission to capture other participants' audio. We never record your screen. You'll be taken to System Settings to enable it.",
       "openSettings": "Open System Settings",
       "connectFailed": "Connection Failed",
       "connectFailedDescription": "Something went wrong while connecting Google Calendar. Please try again."
@@ -6291,10 +6298,10 @@
       "disconnectConfirm": "Disconnect Apple Calendar?",
       "disconnectDescription": "Meeting notes will no longer be recorded from your Apple Calendar.",
       "permissionDenied": "Calendar Access Required",
-      "permissionDeniedDescription": "OpenWhispr needs calendar access to detect meetings. Enable OpenWhispr in System Settings under Privacy & Security → Calendars.",
+      "permissionDeniedDescription": "Medwisper needs calendar access to detect meetings. Enable Medwisper in System Settings under Privacy & Security → Calendars.",
       "openSettings": "Open System Settings",
       "connectFailed": "Connection Failed",
-      "connectFailedDescription": "Something went wrong while connecting to Calendar.app. Please restart OpenWhispr and try again."
+      "connectFailedDescription": "Something went wrong while connecting to Calendar.app. Please restart Medwisper and try again."
     },
     "api": {
       "description": "Manage API keys for programmatic access",
@@ -6321,7 +6328,7 @@
       "local": {
         "label": "Local",
         "freeBadge": "Free",
-        "description": "Read your local notes directly. No login or API key — works while OpenWhispr is running."
+        "description": "Read your local notes directly. No login or API key — works while Medwisper is running."
       },
       "cloud": {
         "label": "Cloud",
@@ -6386,7 +6393,7 @@
       "upgrade": "Upgrade"
     },
     "notABot": {
-      "description": "OpenWhispr captures audio directly from your system — it never joins your meetings as a participant. Just connect your calendar and take notes as normal."
+      "description": "Medwisper captures audio directly from your system — it never joins your meetings as a participant. Just connect your calendar and take notes as normal."
     },
     "nav": {
       "label": "Integration sections",
@@ -6507,7 +6514,7 @@
           "wrong_workspace": "That issue is in another Linear workspace. Nothing was sent.",
           "invalid_reference": "That isn't a Linear issue. Nothing was sent.",
           "refused": "Linear refused the request. Nothing was sent.",
-          "unknown_action": "OpenWhispr can't do that in Linear. Nothing was sent.",
+          "unknown_action": "Medwisper can't do that in Linear. Nothing was sent.",
           "generic": "Something went wrong. Nothing was sent to Linear."
         },
         "salesforce": {
@@ -6520,7 +6527,7 @@
           "invalid_input": "Salesforce couldn't accept this as written. Nothing was sent.",
           "too_long": "Too long for Salesforce. Nothing was sent.",
           "refused": "Salesforce refused the request. Nothing was sent.",
-          "unknown_action": "OpenWhispr can't do that in Salesforce. Nothing was sent.",
+          "unknown_action": "Medwisper can't do that in Salesforce. Nothing was sent.",
           "generic": "Something went wrong. Nothing was sent to Salesforce.",
           "stale_record": "Salesforce changed since this review. Refresh and review again.",
           "source_unavailable": "The source note is missing or inaccessible.",
@@ -6669,7 +6676,7 @@
         "oauth_denied": "Slack wasn't connected because access wasn't allowed.",
         "oauth_timeout": "Connecting took too long. Try again.",
         "oauth_state_mismatch": "That sign-in link was out of date. Try again.",
-        "ports_busy": "Another app is using the ports OpenWhispr needs to connect. Close it and try again.",
+        "ports_busy": "Another app is using the ports Medwisper needs to connect. Close it and try again.",
         "token_exchange_failed": "Slack didn't finish connecting. Try again.",
         "not_configured": "Slack isn't available in this build.",
         "connection_changed": "Your account or Slack connection changed while connecting. Try again.",
@@ -6679,9 +6686,9 @@
       },
       "browser": {
         "connectedTitle": "Slack is connected",
-        "connectedBody": "You can close this tab and return to OpenWhispr.",
+        "connectedBody": "You can close this tab and return to Medwisper.",
         "failedTitle": "Slack wasn't connected",
-        "failedBody": "Return to OpenWhispr to try again."
+        "failedBody": "Return to Medwisper to try again."
       },
       "pickDestination": "Which “{{destination}}” did you mean?"
     },
@@ -6741,7 +6748,7 @@
         "oauth_denied": "Gmail wasn't connected because access wasn't allowed.",
         "oauth_timeout": "Connecting took too long. If Google said access is blocked, ask your organization's Google admin to allow OpenWhispr. Otherwise, try again.",
         "oauth_state_mismatch": "That sign-in link was out of date. Try again.",
-        "ports_busy": "Another app is using the ports OpenWhispr needs to connect. Close it and try again.",
+        "ports_busy": "Another app is using the ports Medwisper needs to connect. Close it and try again.",
         "token_exchange_failed": "Google didn't finish connecting. Try again.",
         "not_configured": "Gmail isn't available in this build.",
         "connection_changed": "Your account or Gmail connection changed while connecting. Try again.",
@@ -6754,9 +6761,9 @@
       },
       "browser": {
         "connectedTitle": "Gmail is connected",
-        "connectedBody": "You can close this tab and return to OpenWhispr.",
+        "connectedBody": "You can close this tab and return to Medwisper.",
         "failedTitle": "Gmail wasn't connected",
-        "failedBody": "Return to OpenWhispr to try again."
+        "failedBody": "Return to Medwisper to try again."
       }
     },
     "linear": {
@@ -6774,7 +6781,7 @@
         "oauth_denied": "Linear wasn't connected because access wasn't allowed.",
         "oauth_timeout": "Connecting took too long. Try again.",
         "oauth_state_mismatch": "That sign-in link was out of date. Try again.",
-        "ports_busy": "Another app is using the ports OpenWhispr needs to connect. Close it and try again.",
+        "ports_busy": "Another app is using the ports Medwisper needs to connect. Close it and try again.",
         "token_exchange_failed": "Linear didn't finish connecting. Try again.",
         "not_configured": "Linear isn't available in this build.",
         "connection_changed": "Your account or Linear connection changed while connecting. Try again.",
@@ -6785,9 +6792,9 @@
       },
       "browser": {
         "connectedTitle": "Linear is connected",
-        "connectedBody": "You can close this tab and return to OpenWhispr.",
+        "connectedBody": "You can close this tab and return to Medwisper.",
         "failedTitle": "Linear wasn't connected",
-        "failedBody": "Return to OpenWhispr to try again."
+        "failedBody": "Return to Medwisper to try again."
       },
       "notes": {
         "priority": {
@@ -6977,7 +6984,7 @@
         "oauth_denied": "Salesforce wasn't connected because access wasn't allowed.",
         "oauth_timeout": "Connecting took too long. Try again.",
         "oauth_state_mismatch": "That sign-in link was out of date. Try again.",
-        "ports_busy": "Another app is using the ports OpenWhispr needs to connect. Close it and try again.",
+        "ports_busy": "Another app is using the ports Medwisper needs to connect. Close it and try again.",
         "token_exchange_failed": "Salesforce didn't finish connecting. Try again.",
         "not_configured": "Salesforce isn't available in this build.",
         "connection_changed": "Your account or Salesforce connection changed while connecting. Try again.",
@@ -6989,19 +6996,19 @@
       },
       "browser": {
         "connectedTitle": "Salesforce is connected",
-        "connectedBody": "You can close this tab and return to OpenWhispr.",
+        "connectedBody": "You can close this tab and return to Medwisper.",
         "failedTitle": "Salesforce wasn't connected",
-        "failedBody": "Return to OpenWhispr to try again."
+        "failedBody": "Return to Medwisper to try again."
       },
       "notes": {
         "updateExisting": "Update the previously saved activity; this will not create another Task.",
         "earlierAttemptUncertain": "An earlier attempt may already have saved this to Salesforce. Check the record there before sending again.",
         "replacesMissing": "The activity saved earlier is no longer on this record in Salesforce, or you can no longer see it, so a new one will be created.",
-        "editedInSalesforce": "This activity was edited in Salesforce after OpenWhispr saved it. Sending replaces those edits.",
+        "editedInSalesforce": "This activity was edited in Salesforce after Medwisper saved it. Sending replaces those edits.",
         "sourceNote": "From the note “{{title}}”.",
         "sourceNoteUntitled": "From an untitled note."
       },
-      "provenance": "Source: OpenWhispr — {{title}}{{date}}",
+      "provenance": "Source: Medwisper — {{title}}{{date}}",
       "briefing": {
         "untitledRecord": "Selected Salesforce record",
         "retrieved": "Retrieved: {{time}}",
@@ -7117,7 +7124,7 @@
       "more": "More for {{name}}",
       "files": "Files",
       "copyFile": "Copy {{path}}",
-      "neverRun": "OpenWhispr never runs scripts",
+      "neverRun": "Medwisper never runs scripts",
       "uninstall": "Uninstall",
       "uninstallConfirm": "Uninstall {{name}}? It's removed from this computer.",
       "uninstallConfirmSynced": "Uninstall {{name}}? It's removed from this computer and your other devices.",
@@ -7140,7 +7147,7 @@
       "revealFailed": "Couldn't find the skill's folder",
       "writeFailed": "Couldn't save the skill",
       "writeFailedNoSpace": "Your disk is full.",
-      "writeFailedPermission": "OpenWhispr can't write to its skills folder.",
+      "writeFailedPermission": "Medwisper can't write to its skills folder.",
       "loadFailed": "Couldn't read your skills"
     },
     "manage": {
@@ -7227,7 +7234,7 @@
       "reservedWord": "Names with \"claude\" or \"anthropic\" can't be uploaded to Claude",
       "longBody": "The instructions are over 500 lines, which can slow the assistant down",
       "longDescription": "The description is over 300 characters; shorter ones are picked more reliably",
-      "unknownKeys": "It has extra details at the top that OpenWhispr keeps but doesn't use"
+      "unknownKeys": "It has extra details at the top that Medwisper keeps but doesn't use"
     },
     "recommended": {
       "action-items-to-linear": {
@@ -7416,7 +7423,7 @@
   },
   "permissionsGate": {
     "title": "Permissions Required",
-    "description": "OpenWhispr needs a few permissions to work on this computer.",
+    "description": "Medwisper needs a few permissions to work on this computer.",
     "continue": "Continue"
   },
   "embeddedChat": {
@@ -7620,20 +7627,20 @@
       }
     },
     "setup": {
-      "introTitle": "Make OpenWhispr\ntype the way you talk",
+      "introTitle": "Make Medwisper\ntype the way you talk",
       "introDescription": "Set your tone and style across different apps.",
       "personalize": "Let's Personalize",
-      "cleanupOffTitle": "Teach OpenWhispr\nyour voice",
+      "cleanupOffTitle": "Teach Medwisper\nyour voice",
       "cleanupOffDescription": "Turn on AI cleanup, then set your tone and style across different apps.",
       "stepDescription": "Pick the example that sounds most like you.",
       "progress": "Step {{current}} of {{total}}",
       "finish": "Finish"
     },
     "banner": {
-      "title": "Teach OpenWhispr how you write",
+      "title": "Teach Medwisper how you write",
       "description": "Set your preferred tone for work, friends, and everything in between.",
       "start": "Start Now",
-      "cleanupOffTitle": "Teach OpenWhispr your voice",
+      "cleanupOffTitle": "Teach Medwisper your voice",
       "cleanupOffDescription": "Turn on AI cleanup and pick a tone for messages, email, and more.",
       "notNow": "Not now",
       "decoration": "Your words should sound like you. Whatever you're writing, whoever it's for."
@@ -7727,7 +7734,7 @@
         "timeout": "The audio provider didn't respond in time. Check your network or VPN.",
         "credentialMissing": "A credential this connection needs isn't provisioned on this device.",
         "configChanged": "Your organization changed this audio configuration. Reopen setup and try again.",
-        "protocolFailed": "The audio provider answered in a format OpenWhispr doesn't support. Check the deployment and protocol.",
+        "protocolFailed": "The audio provider answered in a format Medwisper doesn't support. Check the deployment and protocol.",
         "networkFailed": "The audio provider couldn't be reached. Check your network, VPN and DNS.",
         "secureStorageUnavailable": "This device has no secure credential storage. On Linux, install and unlock a keyring (such as GNOME Keyring or KWallet), then try again."
       },
@@ -7739,7 +7746,7 @@
         "rateLimited": "Too many test requests. Wait a few minutes and try again."
       },
       "bootstrapNotProtected": "The bootstrap file must be owned by you and readable only by you. Ask IT to redeliver it.",
-      "bootstrapUnreadable": "OpenWhispr can't read the bootstrap file. Ask IT to make it readable by your account.",
+      "bootstrapUnreadable": "Medwisper can't read the bootstrap file. Ask IT to make it readable by your account.",
       "bootstrapMismatch": "The bootstrap file doesn't match your account, this workspace or its configured credentials.",
       "testLinkOtherWorkspace": "This test link is for a different workspace. Switch to that workspace and open the link again."
     }

@@ -107,7 +107,7 @@ function confirmClearLearnedWords(): void {
   );
 }
 
-const DIRECT_DICTATION_HELP_TITLE = 'When OpenWhispr still opens';
+const DIRECT_DICTATION_HELP_TITLE = 'When Medwisper still opens';
 
 function explainDirectDictation(supportsPauseAudio: boolean): void {
   Alert.alert(
@@ -130,7 +130,7 @@ export default function KeyboardSettingsScreen() {
       reconcileKeyboardTypingFromAppGroup().catch(() => {});
     }, []),
   );
-  const agentName = config ? getDictationAgentName(config) : 'OpenWhispr';
+  const agentName = config ? getDictationAgentName(config) : 'Medwisper';
   const supportsDirectDictation = keyboardDirectDictationSupported();
   const directDictation = keyboardDirectDictationEnabled(config);
   const handleToggleDirectDictation = useConfigToggle('keyboardDirectDictation');
@@ -145,7 +145,7 @@ export default function KeyboardSettingsScreen() {
         {/* First because it is the prerequisite for everything below it, and
             because the person who needs it most is the one whose dictation just
             died. Routes to the recovery screen rather than Linking.openSettings():
-            iOS only ever lands on Settings > OpenWhispr, and Full Access is two
+            iOS only ever lands on Settings > Medwisper, and Full Access is two
             levels deeper, so the taps have to be taught. */}
         <SettingsRow
           iconStyle="line"
@@ -222,7 +222,7 @@ export default function KeyboardSettingsScreen() {
           icon="waveform"
           mdIcon="Activity"
           title="Dictation mode"
-          description="Show OpenWhispr in the Dynamic Island while you dictate"
+          description="Show Medwisper in the Dynamic Island while you dictate"
           rightElement={
             <SettingsSwitch
               value={dictationMode}

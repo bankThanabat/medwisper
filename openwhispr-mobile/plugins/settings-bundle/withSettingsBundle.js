@@ -144,14 +144,14 @@ module.exports = function withSettingsBundle(config) {
   config = withDangerousMod(config, [
     'ios',
     async (cfg) => {
-      const projectName = cfg.modRequest.projectName ?? 'OpenWhispr';
+      const projectName = cfg.modRequest.projectName ?? 'Medwisper';
       writeSettingsBundleFiles(cfg.modRequest.projectRoot, projectName);
       return cfg;
     },
   ]);
 
   config = withXcodeProject(config, (cfg) => {
-    const projectName = cfg.modRequest.projectName ?? 'OpenWhispr';
+    const projectName = cfg.modRequest.projectName ?? 'Medwisper';
     addBundleToXcodeProject(cfg.modResults, projectName);
     return cfg;
   });

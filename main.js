@@ -54,12 +54,8 @@ try {
 }
 
 const VALID_CHANNELS = new Set(["development", "staging", "production"]);
-const DEFAULT_OAUTH_PROTOCOL_BY_CHANNEL = {
-  development: "openwhispr-dev",
-  staging: "openwhispr-staging",
-  production: "openwhispr",
-};
-const BASE_WINDOWS_APP_ID = "com.gizmolabs.openwhispr";
+const { getDesktopProtocol } = require("./src/helpers/desktopProtocol");
+const BASE_WINDOWS_APP_ID = "com.medwisper.app";
 const DEFAULT_AUTH_BRIDGE_PORT = 5199;
 
 function isElectronBinaryExec() {
@@ -98,7 +94,7 @@ function configureChannelUserDataPath() {
     return;
   }
 
-  const isolatedPath = path.join(app.getPath("appData"), `OpenWhispr-${APP_CHANNEL}`);
+  const isolatedPath = path.join(app.getPath("appData"), `Medwisper-${APP_CHANNEL}`);
   app.setPath("userData", isolatedPath);
 }
 
@@ -142,7 +138,7 @@ if (process.platform === "linux" && process.env.XDG_SESSION_TYPE === "wayland") 
 // Set desktop filename so Wayland compositors can match windows to the .desktop entry.
 // This allows XDG portals (e.g. PipeWire) to persist permissions across sessions.
 if (process.platform === "linux") {
-  app.setDesktopName("open-whispr.desktop");
+  app.setDesktopName("medwisper.desktop");
 }
 
 // Group all windows under single taskbar entry on Windows
@@ -152,21 +148,7 @@ if (process.platform === "win32") {
   app.setAppUserModelId(windowsAppId);
 }
 
-function getOAuthProtocol() {
-  const fromEnv = (process.env.VITE_OPENWHISPR_PROTOCOL || process.env.OPENWHISPR_PROTOCOL || "")
-    .trim()
-    .toLowerCase();
-
-  if (/^[a-z][a-z0-9+.-]*$/.test(fromEnv)) {
-    return fromEnv;
-  }
-
-  return (
-    DEFAULT_OAUTH_PROTOCOL_BY_CHANNEL[APP_CHANNEL] || DEFAULT_OAUTH_PROTOCOL_BY_CHANNEL.production
-  );
-}
-
-const OAUTH_PROTOCOL = getOAuthProtocol();
+const OAUTH_PROTOCOL = getDesktopProtocol();
 
 const { registerLinuxUrlSchemeHandler } = require("./src/helpers/linuxUrlSchemeHandler");
 const { resolveProtocolAppPath } = require("./src/helpers/protocolAppPath");
@@ -204,7 +186,7 @@ function restoreHtmlHandlerIfChanged(original) {
   }
 }
 
-// True source of truth for whether openwhispr:// resolves on Linux — the same
+// True source of truth for whether medwisper:// resolves on Linux — the same
 // MIME database xdg-open consults. Returns true for deb/rpm/flatpak/AUR installs
 // (scheme registered via the packaged .desktop MimeType; registerLinuxUrlSchemeHandler
 // first takes it back from an AppImage/tar.gz entry) and false for AppImage/tar.gz
@@ -233,7 +215,7 @@ function getProtocolAppArgs() {
 }
 
 // Register custom protocol for OAuth callbacks.
-function registerOpenWhisprProtocol() {
+function registerMedwisperProtocol() {
   const protocol = OAUTH_PROTOCOL;
   if (process.platform === "darwin" && app.isDefaultProtocolClient(protocol)) return true;
   const htmlHandler = process.platform === "linux" ? getDefaultHtmlHandler() : null;
@@ -253,7 +235,7 @@ function registerOpenWhisprProtocol() {
   return result;
 }
 
-// On Linux, setAsDefaultProtocolClient can only name open-whispr.desktop, which
+// On Linux, setAsDefaultProtocolClient can only name medwisper.desktop, which
 // AppImage and tar.gz installs don't have, so those (and development) register
 // their own handler entry first and skip it. Otherwise it runs as before, and
 // since it returns a false negative on KDE/Wayland, fall back to probing the
@@ -265,7 +247,7 @@ const linuxSchemeHandler =
     : null;
 const protocolRegistered = initialLinuxControl
   ? false
-  : linuxSchemeHandler?.registered || registerOpenWhisprProtocol() || isOAuthSchemeRegistered();
+  : linuxSchemeHandler?.registered || registerMedwisperProtocol() || isOAuthSchemeRegistered();
 if (!initialLinuxControl && !protocolRegistered) {
   console.warn(`[Auth] Failed to register ${OAUTH_PROTOCOL}:// protocol handler`);
 }
@@ -275,7 +257,7 @@ const gotSingleInstanceLock = app.requestSingleInstanceLock();
 if (!gotSingleInstanceLock) {
   if (!initialLinuxControl) {
     console.warn(
-      "[Startup] Could not acquire the single-instance lock; another OpenWhispr instance may already be running. Exiting."
+      "[Startup] Could not acquire the single-instance lock; another Medwisper instance may already be running. Exiting."
     );
   }
   app.exit(0);
@@ -287,8 +269,8 @@ if (!gotSingleInstanceLock) {
 const isLiveWindow = (window) => window && !window.isDestroyed();
 
 // Ensure macOS menus use the proper casing for the app name
-if (process.platform === "darwin" && app.getName() !== "OpenWhispr") {
-  app.setName("OpenWhispr");
+if (process.platform === "darwin" && app.getName() !== "Medwisper") {
+  app.setName("Medwisper");
 }
 
 // Add global error handling for uncaught exceptions
@@ -1104,6 +1086,7 @@ function resolveAuthUrl() {
   return require("./src/helpers/authSessionUrl").getRendererAuthUrl({ appRoot: __dirname });
 }
 
+// The OpenWhispr auth server sets this cookie, so the name follows its Better Auth prefix.
 function getOauthCookieName() {
   return process.env.NODE_ENV === "production"
     ? "__Secure-openwhispr.session_token"
@@ -1500,7 +1483,7 @@ function startAuthBridgeServer() {
 
     if (!result?.accepted) {
       res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end("Sign-in link not accepted. Start signing in again from OpenWhispr.");
+      res.end("Sign-in link not accepted. Start signing in again from Medwisper.");
       return;
     }
 

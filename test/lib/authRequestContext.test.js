@@ -50,6 +50,23 @@ function sessionRequest(generation, token) {
   };
 }
 
+test("guest session checks stay on the device and explicit sign-in still reaches the service", async (t) => {
+  const auth = await import("../../src/lib/authRequestContext.ts");
+  auth.resetAuthRequestContextForTests();
+  t.after(installWindow({ current: { token: null, generation: 1 } }));
+  t.after(() => auth.resetAuthRequestContextForTests());
+  const fetch = t.mock.method(globalThis, "fetch", async () => Response.json({ ok: true }));
+  const check = await auth.prepareAuthRequest(sessionRequest(1, null));
+  const response = await auth.authContextFetch(check.url, check);
+  assert.equal(await response.json(), null);
+  assert.equal(fetch.mock.callCount(), 0);
+  const login = await auth.prepareAuthRequest({
+    url: "https://auth.openwhispr.test/api/auth/sign-in/email",
+  });
+  await auth.authContextFetch(login.url, login);
+  assert.equal(fetch.mock.callCount(), 1);
+});
+
 test("only the exact session user and credential generation can be committed", async (t) => {
   const auth = await import("../../src/lib/authRequestContext.ts");
   auth.resetAuthRequestContextForTests();

@@ -1,8 +1,7 @@
 import { getSettings, useSettingsStore } from "../stores/settingsStore";
-import { agentNameDictionaryChanges } from "../helpers/agentNameDictionary";
+import { agentNameDictionaryChanges, DEFAULT_AGENT_NAME } from "../helpers/agentNameDictionary";
 
 const AGENT_NAME_KEY = "agentName";
-const DEFAULT_AGENT_NAME = "OpenWhispr";
 
 export const getAgentName = (): string => getSettings().agentName;
 

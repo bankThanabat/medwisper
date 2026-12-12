@@ -192,7 +192,7 @@ describe('captureCoverage', () => {
 describe('partialCaptureMessage', () => {
   it('says how much of the meeting was recorded', () => {
     expect(partialCaptureMessage(captureCoverage(540_000, 3_660_000))).toBe(
-      'OpenWhispr recorded 9 min of this 61 min meeting. The rest was missed while the microphone or the connection was interrupted.',
+      'Medwisper recorded 9 min of this 61 min meeting. The rest was missed while the microphone or the connection was interrupted.',
     );
   });
 
@@ -234,7 +234,7 @@ describe('meetingCaptureAlert', () => {
   const PARTIAL = "Part of this meeting wasn't recorded";
   const UNTRANSCRIBED = "Part of this meeting wasn't transcribed";
   const LATER =
-    'which is transcribed from audio saved on this device the next time OpenWhispr is open with a connection.';
+    'which is transcribed from audio saved on this device the next time Medwisper is open with a connection.';
 
   // Mic gap (40 of 61 min recorded) x owed audio saved (12 min) x owed audio not saved (20 min).
   const alertFor = (micGap: boolean, owed: boolean, unsaved: boolean) =>
@@ -254,7 +254,7 @@ describe('meetingCaptureAlert', () => {
     expect(alertFor(false, true, false)).toEqual({
       title: "Part of this meeting isn't transcribed yet",
       message:
-        'OpenWhispr has transcribed 49 min of this 61 min meeting so far. Audio still saved on this device is transcribed the next time OpenWhispr is open with a connection.',
+        'Medwisper has transcribed 49 min of this 61 min meeting so far. Audio still saved on this device is transcribed the next time Medwisper is open with a connection.',
     });
   });
 
@@ -262,14 +262,14 @@ describe('meetingCaptureAlert', () => {
     expect(alertFor(true, false, false)).toEqual({
       title: PARTIAL,
       message:
-        'OpenWhispr recorded 40 min of this 61 min meeting. The rest was missed while the microphone or the connection was interrupted.',
+        'Medwisper recorded 40 min of this 61 min meeting. The rest was missed while the microphone or the connection was interrupted.',
     });
   });
 
   it('says what was recorded and what of it is still owed when the microphone also stopped', () => {
     expect(alertFor(true, true, false)).toEqual({
       title: PARTIAL,
-      message: `OpenWhispr recorded 40 min of this 61 min meeting. The rest was missed while the microphone was interrupted. The transcript is still missing 12 min of the recording, ${LATER}`,
+      message: `Medwisper recorded 40 min of this 61 min meeting. The rest was missed while the microphone was interrupted. The transcript is still missing 12 min of the recording, ${LATER}`,
     });
   });
 
@@ -277,14 +277,14 @@ describe('meetingCaptureAlert', () => {
     expect(alertFor(false, false, true)).toEqual({
       title: UNTRANSCRIBED,
       message:
-        'OpenWhispr recorded this 61 min meeting. OpenWhispr could not transcribe 20 min of the recording.',
+        'Medwisper recorded this 61 min meeting. Medwisper could not transcribe 20 min of the recording.',
     });
   });
 
   it('says both what could not be transcribed and what is still owed', () => {
     expect(alertFor(false, true, true)).toEqual({
       title: UNTRANSCRIBED,
-      message: `OpenWhispr recorded this 61 min meeting. OpenWhispr could not transcribe 20 min of the recording. The transcript is still missing 12 min of the recording, ${LATER}`,
+      message: `Medwisper recorded this 61 min meeting. Medwisper could not transcribe 20 min of the recording. The transcript is still missing 12 min of the recording, ${LATER}`,
     });
   });
 
@@ -292,14 +292,14 @@ describe('meetingCaptureAlert', () => {
     expect(alertFor(true, false, true)).toEqual({
       title: PARTIAL,
       message:
-        'OpenWhispr recorded 40 min of this 61 min meeting. The rest was missed while the microphone was interrupted. OpenWhispr could not transcribe 20 min of the recording.',
+        'Medwisper recorded 40 min of this 61 min meeting. The rest was missed while the microphone was interrupted. Medwisper could not transcribe 20 min of the recording.',
     });
   });
 
   it('says all three when the microphone stopped and part of the recording is lost and owed', () => {
     expect(alertFor(true, true, true)).toEqual({
       title: PARTIAL,
-      message: `OpenWhispr recorded 40 min of this 61 min meeting. The rest was missed while the microphone was interrupted. OpenWhispr could not transcribe 20 min of the recording. The transcript is still missing 12 min of the recording, ${LATER}`,
+      message: `Medwisper recorded 40 min of this 61 min meeting. The rest was missed while the microphone was interrupted. Medwisper could not transcribe 20 min of the recording. The transcript is still missing 12 min of the recording, ${LATER}`,
     });
   });
 
@@ -315,7 +315,7 @@ describe('meetingCaptureAlert', () => {
     ).toEqual({
       title: UNTRANSCRIBED,
       message:
-        'OpenWhispr recorded this 61 min meeting. OpenWhispr could not transcribe under 1 min of the recording.',
+        'Medwisper recorded this 61 min meeting. Medwisper could not transcribe under 1 min of the recording.',
     });
   });
 
@@ -343,7 +343,7 @@ describe('meetingCaptureAlert', () => {
     ).toEqual({
       title: PARTIAL,
       message:
-        'OpenWhispr recorded 9 min of this 61 min meeting. The rest was missed while the microphone or the connection was interrupted.',
+        'Medwisper recorded 9 min of this 61 min meeting. The rest was missed while the microphone or the connection was interrupted.',
     });
   });
 });

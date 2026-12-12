@@ -75,7 +75,7 @@ function expectExample(screen: ReturnType<typeof render>): void {
   expect(screen.queryByText('Read this aloud')).toBeNull();
   expect(screen.getByText('You say')).toBeTruthy();
   expect(screen.getByText(`“${SAMPLE_EMAIL}”`)).toBeTruthy();
-  expect(screen.getByText('OpenWhispr writes')).toBeTruthy();
+  expect(screen.getByText('Medwisper writes')).toBeTruthy();
   expect(screen.getByText(EXAMPLE_EMAIL)).toBeTruthy();
 }
 
@@ -211,8 +211,8 @@ it.each([
   mockUser = null;
   arrange();
   const screen = render(<DictationEmailStep />);
-  act(() => mockListener({ status: 'setup_required', error: 'Open OpenWhispr to finish setup.' }));
-  expect(screen.queryByText('Open OpenWhispr to finish setup.')).toBeNull();
+  act(() => mockListener({ status: 'setup_required', error: 'Open Medwisper to finish setup.' }));
+  expect(screen.queryByText('Open Medwisper to finish setup.')).toBeNull();
   expect(screen.queryByText('Retry')).toBeNull();
   expectExample(screen);
   expect(mockEnsureSession).not.toHaveBeenCalled();

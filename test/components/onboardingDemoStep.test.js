@@ -18,7 +18,7 @@ async function loadDemoStep(t) {
         }
       `,
       "canvas-confetti": `export default { create() { return Object.assign(() => {}, { reset() {} }); } };`,
-      "onboarding-founder.webp": `export default "founder.webp";`,
+      "assets/icon.png": `export default "app.png";`,
       "icons/gmail.svg": `export default "gmail.svg";`,
     },
   });
@@ -124,12 +124,12 @@ test("the dictation demo keeps its chat bubbles and no mail chrome", async (t) =
     React.createElement(DemoStep, {
       ...labels,
       kind: "dictation",
-      firstMessage: "Hi, I am Gabe",
+      firstMessage: "Welcome to Medwisper",
       secondMessage: "Try saying something",
     })
   );
 
-  assert.match(markup, /src="founder\.webp"/);
+  assert.match(markup, /src="app\.png"/);
   assert.doesNotMatch(markup, /gmail\.svg/);
   assert.doesNotMatch(markup, /assistantDemo\.email/);
 });

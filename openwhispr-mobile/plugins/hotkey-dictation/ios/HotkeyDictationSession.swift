@@ -6,14 +6,14 @@ import os.log
 /// hotkey intent so hotkey recordings take exactly the keyboard's recording path.
 final class HotkeyDictationSession {
   static let log = Logger(
-    subsystem: Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr",
+    subsystem: Bundle.main.bundleIdentifier ?? "com.medwisper.app",
     category: "HotkeyDictation")
 
   let bundleId: String
   private let defaults: UserDefaults
 
   init?() {
-    let bundleId = Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr"
+    let bundleId = Bundle.main.bundleIdentifier ?? "com.medwisper.app"
     guard let defaults = UserDefaults(suiteName: "group.\(bundleId)") else { return nil }
     self.bundleId = bundleId
     self.defaults = defaults

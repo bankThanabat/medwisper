@@ -6,6 +6,7 @@ import {
 } from "../helpers/selfHostedSttHeaders.js";
 import { RETIRED_TINFOIL_MODEL_NAMES } from "../config/retiredCloudModelPolicy.js";
 import { create } from "zustand";
+import { DEFAULT_AGENT_NAME } from "../helpers/agentNameDictionary";
 import { resolveSarvamMode, type SarvamMode } from "../utils/sarvam.js";
 import { GENERATE_NOTES_KEY } from "../helpers/builtinActions";
 import { API_ENDPOINTS } from "../config/constants";
@@ -1940,7 +1941,7 @@ registerSecretGetter("selfHostedSttHeaders", "selfHostedSttHeaders");
 export const MAX_TRANSLATION_TARGETS = 5;
 
 export const useSettingsStore = create<SettingsState>()((set, get) => ({
-  agentName: readString("agentName", "OpenWhispr").trim() || "OpenWhispr",
+  agentName: readString("agentName", DEFAULT_AGENT_NAME).trim() || DEFAULT_AGENT_NAME,
   uiLanguage: "en",
   useLocalWhisper: readBoolean("useLocalWhisper", false),
   whisperModel: readString("whisperModel", "base"),

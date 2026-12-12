@@ -23,6 +23,7 @@ import { KeepAlive } from "./KeepAlive";
 
 interface Props {
   active: boolean;
+  dictationOnly?: boolean;
   linuxPttAvailable: boolean;
   showAlertDialog: (options: { title: string; description?: string }) => void;
 }
@@ -33,7 +34,7 @@ const meetingRegisterFn = async (hotkey: string) => {
   return result ?? { success: false };
 };
 
-function HotkeysControls({ active, linuxPttAvailable, showAlertDialog }: Props) {
+function HotkeysControls({ active, dictationOnly, linuxPttAvailable, showAlertDialog }: Props) {
   const { t } = useTranslation();
   const {
     dictationKey,
@@ -289,115 +290,125 @@ function HotkeysControls({ active, linuxPttAvailable, showAlertDialog }: Props) 
         </SettingsPanel>
       </div>
 
-      {/* Voice Agent Hotkey */}
-      {agentAllowedByPolicy && (
-        <div>
-          <SectionHeader
-            title={t("settingsPage.general.voiceAgentHotkey.title")}
-            description={t("settingsPage.general.voiceAgentHotkey.description")}
-          />
-          <SettingsPanel>
-            <SettingsPanelRow>
-              <HotkeyListInput
-                ariaLabel={t("settingsPage.general.voiceAgentHotkey.title")}
-                value={voiceAgentKey}
-                onChange={(list) => commitAgentHotkey(setVoiceAgentKey, list)}
-                onClear={() => commitAgentHotkey(setVoiceAgentKey, "")}
-                validate={validateVoiceAgentHotkey}
-                disabled={isAgentHotkeyCommitting}
-                maxHotkeys={isUsingNativeShortcut ? 1 : undefined}
+      {!dictationOnly && (
+        <>
+          {/* Voice Agent Hotkey */}
+          {agentAllowedByPolicy && (
+            <div>
+              <SectionHeader
+                title={t("settingsPage.general.voiceAgentHotkey.title")}
+                description={t("settingsPage.general.voiceAgentHotkey.description")}
               />
-            </SettingsPanelRow>
-          </SettingsPanel>
-        </div>
-      )}
+              <SettingsPanel>
+                <SettingsPanelRow>
+                  <HotkeyListInput
+                    ariaLabel={t("settingsPage.general.voiceAgentHotkey.title")}
+                    value={voiceAgentKey}
+                    onChange={(list) => commitAgentHotkey(setVoiceAgentKey, list)}
+                    onClear={() => commitAgentHotkey(setVoiceAgentKey, "")}
+                    validate={validateVoiceAgentHotkey}
+                    disabled={isAgentHotkeyCommitting}
+                    maxHotkeys={isUsingNativeShortcut ? 1 : undefined}
+                  />
+                </SettingsPanelRow>
+              </SettingsPanel>
+            </div>
+          )}
 
-      {/* Translation Hotkey */}
-      <div>
-        <SectionHeader
-          title={t("settingsPage.general.translationHotkey.title")}
-          description={t("settingsPage.general.translationHotkey.description")}
-        />
-        <SettingsPanel>
-          <SettingsPanelRow>
-            <HotkeyListInput
-              ariaLabel={t("settingsPage.general.translationHotkey.title")}
-              value={translationKey}
-              onChange={(list) => commitAgentHotkey(setTranslationKey, list)}
-              onClear={() => commitAgentHotkey(setTranslationKey, "")}
-              validate={validateTranslationHotkey}
-              disabled={isAgentHotkeyCommitting}
-              maxHotkeys={isUsingNativeShortcut ? 1 : undefined}
+          {/* Translation Hotkey */}
+          <div>
+            <SectionHeader
+              title={t("settingsPage.general.translationHotkey.title")}
+              description={t("settingsPage.general.translationHotkey.description")}
             />
-          </SettingsPanelRow>
-        </SettingsPanel>
-      </div>
+            <SettingsPanel>
+              <SettingsPanelRow>
+                <HotkeyListInput
+                  ariaLabel={t("settingsPage.general.translationHotkey.title")}
+                  value={translationKey}
+                  onChange={(list) => commitAgentHotkey(setTranslationKey, list)}
+                  onClear={() => commitAgentHotkey(setTranslationKey, "")}
+                  validate={validateTranslationHotkey}
+                  disabled={isAgentHotkeyCommitting}
+                  maxHotkeys={isUsingNativeShortcut ? 1 : undefined}
+                />
+              </SettingsPanelRow>
+            </SettingsPanel>
+          </div>
 
-      {/* Meeting Mode Hotkey */}
-      <div>
-        <SectionHeader
-          title={t("settingsPage.general.meetingHotkey.title")}
-          description={t("settingsPage.general.meetingHotkey.description")}
-        />
-        <SettingsPanel>
-          <SettingsPanelRow>
-            <HotkeyListInput
-              ariaLabel={t("settingsPage.general.meetingHotkey.title")}
-              value={meetingKey}
-              onChange={(list) => registerMeetingHotkey(list)}
-              onClear={async (): Promise<boolean> => {
-                try {
-                  const result = await window.electronAPI?.registerMeetingHotkey?.("");
-                  if (result?.success) {
-                    setMeetingKey("");
-                    return true;
+          {/* Meeting Mode Hotkey */}
+          <div>
+            <SectionHeader
+              title={t("settingsPage.general.meetingHotkey.title")}
+              description={t("settingsPage.general.meetingHotkey.description")}
+            />
+            <SettingsPanel>
+              <SettingsPanelRow>
+                <HotkeyListInput
+                  ariaLabel={t("settingsPage.general.meetingHotkey.title")}
+                  value={meetingKey}
+                  onChange={(list) => registerMeetingHotkey(list)}
+                  onClear={async (): Promise<boolean> => {
+                    try {
+                      const result = await window.electronAPI?.registerMeetingHotkey?.("");
+                      if (result?.success) {
+                        setMeetingKey("");
+                        return true;
+                      }
+                      showAlertDialog({
+                        title: t("hooks.hotkeyRegistration.titles.notRegistered"),
+                        description:
+                          result?.message || t("hooks.hotkeyRegistration.errors.couldNotRegister"),
+                      });
+                    } catch {
+                      showAlertDialog({
+                        title: t("hooks.hotkeyRegistration.titles.notRegistered"),
+                        description: t("hooks.hotkeyRegistration.errors.couldNotRegister"),
+                      });
+                    }
+                    return false;
+                  }}
+                  validate={validateMeetingHotkey}
+                  disabled={isMeetingHotkeyRegistering}
+                  maxHotkeys={isUsingNativeShortcut ? 1 : undefined}
+                />
+              </SettingsPanelRow>
+              <SettingsPanelRow className="flex items-center justify-between gap-3 border-t border-default/70">
+                <span className="text-xs text-secondary/80">
+                  {t("settingsPage.general.meetingHotkey.layoutLabel")}
+                </span>
+                <Select
+                  value={meetingHotkeyLayoutMode}
+                  onValueChange={(value) =>
+                    setMeetingHotkeyLayoutMode(value as "side-panel" | "full-width")
                   }
-                  showAlertDialog({
-                    title: t("hooks.hotkeyRegistration.titles.notRegistered"),
-                    description:
-                      result?.message || t("hooks.hotkeyRegistration.errors.couldNotRegister"),
-                  });
-                } catch {
-                  showAlertDialog({
-                    title: t("hooks.hotkeyRegistration.titles.notRegistered"),
-                    description: t("hooks.hotkeyRegistration.errors.couldNotRegister"),
-                  });
-                }
-                return false;
-              }}
-              validate={validateMeetingHotkey}
-              disabled={isMeetingHotkeyRegistering}
-              maxHotkeys={isUsingNativeShortcut ? 1 : undefined}
-            />
-          </SettingsPanelRow>
-          <SettingsPanelRow className="flex items-center justify-between gap-3 border-t border-default/70">
-            <span className="text-xs text-secondary/80">
-              {t("settingsPage.general.meetingHotkey.layoutLabel")}
-            </span>
-            <Select
-              value={meetingHotkeyLayoutMode}
-              onValueChange={(value) =>
-                setMeetingHotkeyLayoutMode(value as "side-panel" | "full-width")
-              }
-            >
-              <SelectTrigger
-                aria-label={t("settingsPage.general.meetingHotkey.layoutLabel")}
-                className="h-7 w-36 text-xs rounded-lg px-2.5 [&>svg]:h-3 [&>svg]:w-3"
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="full-width" className="text-xs py-1.5 ps-2.5 pe-7 rounded-md">
-                  {t("settingsPage.general.meetingHotkey.layoutFullWidth")}
-                </SelectItem>
-                <SelectItem value="side-panel" className="text-xs py-1.5 ps-2.5 pe-7 rounded-md">
-                  {t("settingsPage.general.meetingHotkey.layoutSidePanel")}
-                </SelectItem>
-              </SelectContent>
-            </Select>
-          </SettingsPanelRow>
-        </SettingsPanel>
-      </div>
+                >
+                  <SelectTrigger
+                    aria-label={t("settingsPage.general.meetingHotkey.layoutLabel")}
+                    className="h-7 w-36 text-xs rounded-lg px-2.5 [&>svg]:h-3 [&>svg]:w-3"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem
+                      value="full-width"
+                      className="text-xs py-1.5 ps-2.5 pe-7 rounded-md"
+                    >
+                      {t("settingsPage.general.meetingHotkey.layoutFullWidth")}
+                    </SelectItem>
+                    <SelectItem
+                      value="side-panel"
+                      className="text-xs py-1.5 ps-2.5 pe-7 rounded-md"
+                    >
+                      {t("settingsPage.general.meetingHotkey.layoutSidePanel")}
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              </SettingsPanelRow>
+            </SettingsPanel>
+          </div>
+        </>
+      )}
     </div>
   );
 }

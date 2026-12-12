@@ -17,7 +17,7 @@ import {
 const CAPTURE_PAUSED_DELAY_SECONDS = 20;
 
 const CAPTURE_PAUSED_TITLE = 'Meeting recording paused';
-const CAPTURE_PAUSED_BODY = 'Open OpenWhispr to resume recording.';
+const CAPTURE_PAUSED_BODY = 'Open Medwisper to resume recording.';
 
 type NotificationsModule = typeof import('expo-notifications');
 

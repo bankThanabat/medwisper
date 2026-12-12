@@ -68,7 +68,7 @@ export function KeyboardSwitchStep() {
       <OnboardingShell
         progress={progress}
         onHelp={openHelp}
-        title="Press and hold the globe icon in the bottom-left corner of your keyboard, then select OpenWhispr."
+        title="Press and hold the globe icon in the bottom-left corner of your keyboard, then select Medwisper."
         titleNode={titleNode}
         ctaLabel={advanceError ? 'Retry' : 'I switched'}
         onCta={goNext}
@@ -101,7 +101,7 @@ export function KeyboardSwitchStep() {
         onClose={closeHelp}
         onDismissed={() => inputRef.current?.focus()}
       />
-      {detected ? <KeyboardDetectedToast message="OpenWhispr keyboard is active" /> : null}
+      {detected ? <KeyboardDetectedToast message="Medwisper keyboard is active" /> : null}
     </>
   );
 }
@@ -113,7 +113,7 @@ function KeyboardSwitchTitle() {
         accessibilityRole="header"
         className="text-[28px] font-medium leading-[34px] text-label"
       >
-        Switch to OpenWhispr.
+        Switch to Medwisper.
       </Text>
       <View className="flex-row flex-wrap items-center">
         <Text
@@ -131,7 +131,7 @@ function KeyboardSwitchTitle() {
         >
           {' '}
           icon in the bottom-left corner of your keyboard, then select{' '}
-          <Text className="text-primary">OpenWhispr</Text>
+          <Text className="text-primary">Medwisper</Text>
         </Text>
       </View>
     </View>
@@ -164,7 +164,7 @@ function AnimatedKeyboardSwitchPreview() {
       <Divider />
       <PopoverRow label="English (US)" />
       <Divider />
-      <HighlightedRow label="OpenWhispr" progress={progress} />
+      <HighlightedRow label="Medwisper" progress={progress} />
       <Hand progress={progress} />
     </View>
   );

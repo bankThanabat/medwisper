@@ -7,7 +7,7 @@ async function startSettings(
   { initialStorage = {}, syncNotificationPreferences = async () => {}, storageListeners = [] }
 ) {
   const { storage } = installBrowserGlobals(t, {
-    initialStorage: { customDictionary: '["OpenWhispr"]', ...initialStorage },
+    initialStorage: { customDictionary: '["Medwisper"]', ...initialStorage },
     window: {
       addEventListener(type, listener) {
         if (type === "storage") storageListeners.push(listener);

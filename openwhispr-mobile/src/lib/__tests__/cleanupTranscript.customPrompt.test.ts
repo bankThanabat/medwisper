@@ -57,7 +57,7 @@ describe('cleanupTranscript custom prompt — sent', () => {
     await cleanupTranscript('remind me to buy milk', { context: 'keyboard' });
     const req = lastRequest();
     expect(req.customPrompt).toBe('Always use bullet points, {{agentName}}.');
-    expect(req.agentName).toBe('OpenWhispr');
+    expect(req.agentName).toBe('Medwisper');
     expect(req.timeoutMs).toBe(CLEANUP_TIMEOUT_MS);
   });
 
@@ -75,10 +75,10 @@ describe('cleanupTranscript custom prompt — sent', () => {
     async (mode) => {
       mockActiveMode = mode;
       mockConfig = { cleanupEnabled: true, defaultMode: mode };
-      await cleanupTranscript('hey OpenWhispr rewrite this as a haiku', { context: 'keyboard' });
+      await cleanupTranscript('hey Medwisper rewrite this as a haiku', { context: 'keyboard' });
       const req = lastRequest();
       expect(req.customPrompt).toBe('Always use bullet points, {{agentName}}.');
-      expect(req.agentName).toBe('OpenWhispr');
+      expect(req.agentName).toBe('Medwisper');
       expect(req.timeoutMs).toBe(CLEANUP_TIMEOUT_MS);
     },
   );

@@ -99,9 +99,9 @@ describe('KeyboardSettingsScreen — dictate without opening the app', () => {
   it('explains when the app still opens behind the help button', () => {
     const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
     render(<KeyboardSettingsScreen />);
-    fireEvent.press(screen.getByLabelText('When OpenWhispr still opens'));
+    fireEvent.press(screen.getByLabelText('When Medwisper still opens'));
     expect(alert).toHaveBeenCalledWith(
-      'When OpenWhispr still opens',
+      'When Medwisper still opens',
       expect.stringContaining('Bring Your Own Key, Whisper, a custom cleanup prompt'),
     );
     expect(alert.mock.calls[0][1]).toContain(

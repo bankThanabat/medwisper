@@ -418,7 +418,7 @@ describe('426 UPGRADE_REQUIRED mapping', () => {
 
     const result = streamAgentText({ messages: BASE_MESSAGES, maxRetries: 0 });
     jest.runAllTimersAsync();
-    await expect(result).rejects.toThrow('Update OpenWhispr to keep using cloud features.');
+    await expect(result).rejects.toThrow('Update Medwisper to keep using cloud features.');
     await expect(streamAgentText({ messages: BASE_MESSAGES, maxRetries: 0 })).rejects.toMatchObject(
       { status: 426 },
     );
@@ -437,6 +437,6 @@ describe('426 UPGRADE_REQUIRED mapping', () => {
 
     const result = streamAgentText({ messages: BASE_MESSAGES, maxRetries: 0 });
     jest.runAllTimersAsync();
-    await expect(result).rejects.toThrow('Update OpenWhispr to keep using cloud features.');
+    await expect(result).rejects.toThrow('Update Medwisper to keep using cloud features.');
   });
 });

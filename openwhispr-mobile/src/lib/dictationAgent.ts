@@ -1,6 +1,6 @@
 import type { UserConfig } from '@/types';
 
-const DEFAULT_AGENT_NAME = 'OpenWhispr';
+const DEFAULT_AGENT_NAME = 'Medwisper';
 
 export function getDictationAgentName(config: UserConfig): string {
   const name = config.dictationAgentName?.trim();

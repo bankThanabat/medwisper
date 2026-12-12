@@ -264,7 +264,7 @@ async function buildDesktopOAuthCallbackUrl(): Promise<string> {
     throw new Error(i18n.t("auth.errors.generic"));
   }
   const callbackUrl = new URL(DESKTOP_OAUTH_CALLBACK_URL);
-  callbackUrl.searchParams.set("protocol", protocol || "openwhispr");
+  callbackUrl.searchParams.set("protocol", protocol || "medwisper");
   callbackUrl.searchParams.set("code_challenge", attempt.codeChallenge);
   callbackUrl.searchParams.set("state", attempt.state);
   return callbackUrl.toString();

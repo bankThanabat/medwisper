@@ -1,6 +1,17 @@
 import React, { useState } from "react";
 import { useStore } from "zustand";
-import { Gift, Lock, Settings, ShieldCheck, HelpCircle, Star, X, Zap } from "./icons";
+import {
+  ChevronRight,
+  MoreHorizontal,
+  Gift,
+  Lock,
+  Settings,
+  ShieldCheck,
+  HelpCircle,
+  Star,
+  X,
+  Zap,
+} from "./icons";
 import logoIcon from "../assets/icon.png";
 import githubMark from "../assets/icons/github.svg";
 import { useTranslation } from "react-i18next";
@@ -81,61 +92,84 @@ export default function ControlPanelSidebar({
   });
 
   const navItems = useControlPanelNavItems();
+  const [moreOpen, setMoreOpen] = useState(false);
+  const primary = (id: ControlPanelView) =>
+    id === "home" ||
+    id === "dictionary" ||
+    (!moreOpen && (id === activeView || (id === "chat" && chatNeedsAttention)));
+  const renderItem = (item: (typeof navItems)[number]) => {
+    const Icon = item.icon;
+    const isActive = activeView === item.id;
+
+    return (
+      <button
+        key={item.id}
+        onClick={() => onViewChange(item.id)}
+        className={cn(
+          "group relative flex items-center gap-2.5 w-full h-8 px-2.5 rounded-md outline-none transition-colors duration-150 text-start",
+          "focus-visible:ring-1 focus-visible:ring-brand-solid/30",
+          isActive
+            ? "bg-brand-solid/8 dark:bg-brand-solid/10"
+            : "hover:bg-text-primary/4 active:bg-text-primary/6"
+        )}
+      >
+        <Icon
+          size={16}
+          className={cn(
+            "shrink-0 transition-colors duration-150",
+            isActive
+              ? "text-brand-solid"
+              : "text-primary/70 group-hover:text-primary/90 dark:text-primary/65 dark:group-hover:text-primary/85"
+          )}
+        />
+        <span
+          className={cn(
+            "text-[13px] transition-colors duration-150",
+            isActive
+              ? "text-primary font-medium"
+              : "text-primary/90 group-hover:text-primary dark:text-primary/85"
+          )}
+        >
+          {item.label}
+        </span>
+        {item.id === "chat" && chatNeedsAttention && (
+          <span
+            role="status"
+            aria-label={t("agentWindow.waitingForAnswer")}
+            title={t("agentWindow.waitingForAnswer")}
+            className="ms-auto size-1.5 shrink-0 rounded-full bg-brand-solid"
+          />
+        )}
+      </button>
+    );
+  };
 
   return (
-    <div className="w-48 h-full shrink-0 flex flex-col bg-surface-secondary">
+    <div className="w-48 h-full shrink-0 flex flex-col overflow-y-auto bg-surface-secondary">
       <div
         className="w-full h-10 shrink-0"
         style={{ WebkitAppRegion: "drag" } as React.CSSProperties}
       />
 
-      <nav className="flex flex-col gap-0.5 px-2 pt-2 pb-2">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeView === item.id;
-
-          return (
-            <button
-              key={item.id}
-              onClick={() => onViewChange(item.id)}
-              className={cn(
-                "group relative flex items-center gap-2.5 w-full h-8 px-2.5 rounded-md outline-none transition-colors duration-150 text-start",
-                "focus-visible:ring-1 focus-visible:ring-brand-solid/30",
-                isActive
-                  ? "bg-brand-solid/8 dark:bg-brand-solid/10"
-                  : "hover:bg-text-primary/4 active:bg-text-primary/6"
-              )}
-            >
-              <Icon
-                size={16}
-                className={cn(
-                  "shrink-0 transition-colors duration-150",
-                  isActive
-                    ? "text-brand-solid"
-                    : "text-primary/70 group-hover:text-primary/90 dark:text-primary/65 dark:group-hover:text-primary/85"
-                )}
-              />
-              <span
-                className={cn(
-                  "text-[13px] transition-colors duration-150",
-                  isActive
-                    ? "text-primary font-medium"
-                    : "text-primary/90 group-hover:text-primary dark:text-primary/85"
-                )}
-              >
-                {item.label}
-              </span>
-              {item.id === "chat" && chatNeedsAttention && (
-                <span
-                  role="status"
-                  aria-label={t("agentWindow.waitingForAnswer")}
-                  title={t("agentWindow.waitingForAnswer")}
-                  className="ms-auto size-1.5 shrink-0 rounded-full bg-brand-solid"
-                />
-              )}
-            </button>
-          );
-        })}
+      <nav className="flex shrink-0 flex-col gap-0.5 px-2 pt-2 pb-2">
+        {navItems.filter(({ id }) => primary(id)).map(renderItem)}
+        <button
+          type="button"
+          className={rowButtonClass}
+          aria-expanded={moreOpen}
+          onClick={() => setMoreOpen(!moreOpen)}
+        >
+          <MoreHorizontal size={16} className={rowIconClass} />
+          <span className={rowLabelClass}>{t("sidebar.moreTools")}</span>
+          <ChevronRight
+            size={13}
+            className={cn(
+              "ms-auto text-secondary motion-safe:transition-transform",
+              moreOpen ? "rotate-90" : "rtl:rotate-180"
+            )}
+          />
+        </button>
+        {moreOpen && navItems.filter(({ id }) => !primary(id)).map(renderItem)}
       </nav>
 
       <div className="flex-1" />
@@ -157,7 +191,7 @@ export default function ControlPanelSidebar({
         </div>
       )}
 
-      {cards.star && (
+      {moreOpen && cards.star && (
         <div className="px-2 pb-2">
           <div className="relative rounded-xl bg-surface-primary p-3">
             <button
@@ -198,7 +232,7 @@ export default function ControlPanelSidebar({
         </div>
       )}
 
-      {cards.upgrade && (
+      {moreOpen && cards.upgrade && (
         <div className="px-2 pb-2">
           <div className="relative rounded-xl border border-accent-solid/25 dark:border-accent-solid/40 bg-surface-primary bg-gradient-to-b from-accent-solid/15 via-accent-solid/5 to-transparent dark:from-accent-solid/30 dark:via-accent-solid/10 p-3">
             <button
@@ -246,7 +280,7 @@ export default function ControlPanelSidebar({
           </div>
         )}
 
-        {isSignedIn && onOpenReferrals && (
+        {moreOpen && isSignedIn && onOpenReferrals && (
           <button
             onClick={onOpenReferrals}
             aria-label={t("sidebar.referral")}

@@ -56,7 +56,7 @@ const SEARCH_WORD = /\p{N}+(?:[.:]\p{N}+|,\p{N}{3}(?!\p{N}))+|[\p{L}\p{N}]+/gu;
 
 const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-export const CHAT_SYSTEM_PROMPT = `You are OpenWhispr's assistant. The user is asking from the OpenWhispr app, which holds their notes and meeting transcripts.
+export const CHAT_SYSTEM_PROMPT = `You are Medwisper's assistant. The user is asking from the Medwisper app, which holds their notes and meeting transcripts.
 
 Rules:
 - Answer in concise markdown.

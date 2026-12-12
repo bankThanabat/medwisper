@@ -64,7 +64,7 @@ describe('scheduleCapturePausedNotification', () => {
     expect(mockSchedule).toHaveBeenCalledWith({
       content: {
         title: 'Meeting recording paused',
-        body: 'Open OpenWhispr to resume recording.',
+        body: 'Open Medwisper to resume recording.',
       },
       trigger: { type: 'timeInterval', seconds: 20 },
     });
@@ -75,7 +75,7 @@ describe('scheduleCapturePausedNotification', () => {
     expect(mockSchedule).toHaveBeenCalledWith({
       content: {
         title: 'Meeting recording paused',
-        body: 'Open OpenWhispr to resume recording.',
+        body: 'Open Medwisper to resume recording.',
       },
       trigger: null,
     });
@@ -279,7 +279,7 @@ describe('alertIfPartialCapture', () => {
     alertIfPartialCapture(captureCoverage(540_000, 3_660_000));
     expect(alert).toHaveBeenCalledWith(
       "Part of this meeting wasn't recorded",
-      'OpenWhispr recorded 9 min of this 61 min meeting. The rest was missed while the microphone or the connection was interrupted.',
+      'Medwisper recorded 9 min of this 61 min meeting. The rest was missed while the microphone or the connection was interrupted.',
     );
   });
 

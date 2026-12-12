@@ -6,6 +6,7 @@ import { useShallow } from "zustand/react/shallow";
 import { usePolicyStore } from "../stores/policyStore";
 import { useWorkspaceStore } from "../stores/workspaceStore";
 import {
+  ChevronRight,
   Sliders,
   Mic,
   Brain,
@@ -39,6 +40,7 @@ import {
 export type { SettingsSectionType };
 
 const SECTION_ICONS: Record<SettingsSectionType, React.ComponentType<{ className?: string }>> = {
+  dictation: Mic,
   account: UserCircle,
   general: Sliders,
   toneStyle: SquareSparkle,
@@ -97,18 +99,7 @@ export default function SettingsModal({
   // waits for the list rather than falling back to General.
   const navKnown = !signedIn || workspacesLoaded;
 
-  const sidebarItems: SidebarItem<SettingsSectionType>[] = useMemo(
-    () =>
-      nav.map(({ id, group }) => ({
-        id,
-        label: t(`settingsModal.sections.${id}.label`),
-        icon: SECTION_ICONS[id],
-        description: t(`settingsModal.sections.${id}.description`),
-        group: t(`settingsModal.groups.${group}`),
-      })),
-    [nav, t]
-  );
-
+  const [expanded, setExpanded] = React.useState(false);
   const [billingRequest, setBillingRequest] = usePlansBillingRequest(navigation);
 
   // The open section can disappear (manage_settings revoked, the last workspace left or
@@ -126,7 +117,34 @@ export default function SettingsModal({
     if (section !== requestedSection || subTab !== undefined) openSettings(section, subTab);
   };
 
+  const isAdvanced = nav.some(({ id, group }) => id === activeSection && group !== "everyday");
+  const advancedOpen = expanded || isAdvanced;
   if (!activeSection) return null;
+
+  type Item = SettingsSectionType | "advanced";
+  // Keep the complete navigation available for links and permission checks.
+  const sidebarItems: SidebarItem<Item>[] = [];
+  const advancedItems: SidebarItem<Item>[] = [];
+  for (const { id, group } of nav) {
+    if (group !== "everyday" && !advancedOpen) continue;
+    const items = group === "everyday" ? sidebarItems : advancedItems;
+    items.push({
+      id,
+      label: t(`settingsModal.sections.${id}.label`),
+      icon: SECTION_ICONS[id],
+      group:
+        group === "everyday" || group === "system" ? undefined : t(`settingsModal.groups.${group}`),
+    });
+  }
+  sidebarItems.push(
+    {
+      id: "advanced",
+      label: t("settingsModal.advanced"),
+      icon: ChevronRight,
+      expanded: advancedOpen,
+    },
+    ...advancedItems
+  );
 
   const widePlansBilling =
     activeSection === "plansBilling" &&
@@ -136,14 +154,21 @@ export default function SettingsModal({
         usesWorkspacePlanCard(activeWorkspace)));
 
   return (
-    <SidebarModal<SettingsSectionType>
+    <SidebarModal<Item>
       open
       onOpenChange={onOpenChange}
       wide={widePlansBilling}
       title={t("settingsModal.title")}
       sidebarItems={sidebarItems}
       activeSection={activeSection}
-      onSectionChange={handleSectionChange}
+      onSectionChange={(section) => {
+        if (section !== "advanced") {
+          if (isAdvanced) setExpanded(true);
+          return handleSectionChange(section);
+        }
+        if (isAdvanced) handleSectionChange("dictation");
+        setExpanded(!advancedOpen);
+      }}
       header={signedIn ? <WorkspaceSwitcher placement="settings" /> : undefined}
       compactHeader={signedIn ? <WorkspaceSwitcher placement="settings" compact /> : undefined}
       notice={

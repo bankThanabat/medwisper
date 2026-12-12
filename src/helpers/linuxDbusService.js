@@ -1,8 +1,8 @@
 const debugLogger = require("./debugLogger");
 
-const DBUS_SERVICE_NAME = "com.openwhispr.App";
-const DBUS_OBJECT_PATH = "/com/openwhispr/App";
-const DBUS_INTERFACE = "com.openwhispr.App";
+const DBUS_SERVICE_NAME = "com.medwisper.App";
+const DBUS_OBJECT_PATH = "/com/medwisper/App";
+const DBUS_INTERFACE = "com.medwisper.App";
 const DEFAULT_NAME_REQUEST_TIMEOUT_MS = 5000;
 
 const SLOT_DBUS_METHOD = Object.freeze({

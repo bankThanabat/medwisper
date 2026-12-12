@@ -8,7 +8,7 @@ import Foundation
 /// Returns no dialog: a result card needs a manual Done, and pressing the combo
 /// again would re-run the intent instead of dismissing it.
 struct ToggleHotkeyDictationIntent: AppIntent {
-  static var title: LocalizedStringResource = "Toggle OpenWhispr Dictation"
+  static var title: LocalizedStringResource = "Toggle Medwisper Dictation"
   static var description = IntentDescription(
     "Starts dictation. Run it again to stop and copy the transcript to the clipboard.")
   static var openAppWhenRun: Bool = false

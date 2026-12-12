@@ -180,12 +180,6 @@ async function mount(
         export function useTranslation() { return { t, i18n }; }
         export const initReactI18next = { type: "3rdParty", init() {} };
       `,
-      "/ui/ProviderIcon": `
-        import { createElement } from "react";
-        export function ProviderIcon({ provider, className }) {
-          return createElement("span", { "data-provider": provider, className });
-        }
-      `,
       "/components/ui/useToast": `
         const value = { toast() {} };
         export function useToast() { return value; }
@@ -364,7 +358,7 @@ test("idle M5 English shows three rows, both switches on, Download models", asyn
   assert.equal(pieRings(s.container).length, 0, "no pie before the download starts");
 });
 
-test("the optional rows' badge sits on the model line and never wraps", async (t) => {
+test("optional rows put the feature and size together and keep model names under Advanced", async (t) => {
   const s = await mount(t);
   for (const id of ["cleanup", "assistant"]) {
     const row = s.row(id);
@@ -381,7 +375,11 @@ test("the optional rows' badge sits on the model line and never wraps", async (t
     assert.match(cls(badge), /bg-\[var\(--onboarding-surface-tertiary\)\]/);
     const line = badge.parentNode;
     assert.match(cls(line), /whitespace-nowrap/);
-    assert.ok(line.textContent.includes(planRow.modelName), "the badge shares the model's line");
+    assert.ok(line.textContent.includes(`${K}rows.${id}`));
+    assert.ok(!row.textContent.includes(planRow.modelName));
+    const [details] = elements(s.container, (node) => node.localName === "details");
+    assert.ok(!details.hasAttribute("open"));
+    assert.ok(details.textContent.includes(planRow.modelName));
     assert.ok(line.textContent.includes(s.setup.rowSizeLabel(planRow, null)));
   }
 });
@@ -448,7 +446,7 @@ test("switching cleanup off dims it, keeps its line, drops it from the download"
   const row = s.row("cleanup");
   assert.ok(elements(row, (n) => /\bopacity-55\b/.test(cls(n))).length, "the row dims");
   assert.ok(row.textContent.includes(`${K}description.cleanup`), "still says what it does");
-  assert.ok(row.textContent.includes(planRow.modelName), "keeps its name");
+  assert.ok(row.textContent.includes(`${K}rows.cleanup`), "keeps its feature name");
   assert.ok(row.textContent.includes(s.setup.rowSizeLabel(planRow, null)), "keeps its size");
 
   await s.click(s.button());
@@ -473,7 +471,7 @@ test("downloading greys the button and locks the switches", async (t) => {
   for (const id of ["dictation", "cleanup", "assistant"]) {
     assert.equal(pieRings(s.row(id)).length, 1, `${id} shows the pie ring`);
     assert.ok(
-      elements(s.row(id), (n) => n.attributes["data-provider"] && /opacity-30/.test(cls(n))).length,
+      elements(s.row(id), (n) => n.localName === "svg" && /opacity-30/.test(cls(n))).length,
       `${id} icon fades under the pie`
     );
   }
@@ -946,9 +944,9 @@ test("the placeholder holds the card's frame and can say the policy didn't load"
 
   const loading = await render({});
   assert.equal(loading.busy, "true");
-  // Three h-24 rows (18rem), the two borders between them and the panel's two.
-  const [rowsPanel] = elements(loading.card, (n) => cls(n).includes("h-[calc(18rem+4px)]"));
-  assert.ok(rowsPanel, "the rows' panel is as tall as three rows");
+  // Three h-24 rows and the collapsed Advanced control.
+  const [rowsPanel] = elements(loading.card, (n) => cls(n).includes("h-[calc(18rem+2.75rem)]"));
+  assert.ok(rowsPanel, "reserve space for the feature rows and Advanced");
   assert.equal(loading.text.trim().replace(/\u00a0/g, ""), "");
 
   const failed = await render({ message: "common.policyUnresolved" });

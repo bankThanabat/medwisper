@@ -207,12 +207,14 @@ export function createOnboardingResumeState(): OnboardingResumeState {
   };
 }
 
-export function createOnboardingSession(): OnboardingSession {
+export type OnboardingEntry = "guest" | "auth";
+
+export function createOnboardingSession(entry: OnboardingEntry = "guest"): OnboardingSession {
   return {
     version: ONBOARDING_FLOW_VERSION,
-    currentStepId: "auth",
+    currentStepId: entry === "guest" ? "permissions" : "auth",
     history: [],
-    authPath: null,
+    authPath: entry === "guest" ? "guest" : null,
     setupMode: null,
     selfHostedRequested: false,
     screenContextRequested: false,
@@ -232,7 +234,7 @@ export function resetOnboardingProgress(storage: OnboardingStorage): void {
   // A restart is not the sign-in that marker announces.
   storage.removeItem(SIGN_IN_PROMPTED_AT_KEY);
   // AppRouter uses this marker to distinguish an explicit restart from a
-  // returning signed-in user, while useOnboardingSession migrates it to auth.
+  // returning signed-in user. The session reader chooses the first eligible step.
   storage.setItem(LEGACY_ONBOARDING_STEP_KEY, "0");
 }
 
@@ -243,11 +245,7 @@ export function getOnboardingRoute(context: OnboardingRouteContext): OnboardingS
 
   const route =
     context.authPath === "guest"
-      ? // Guests still need the permission grants and a hotkey they have seen:
-        // finalizeOnboarding registers dictationHotkey either way, and skipping
-        // these steps shipped users who neither granted the mic nor knew their
-        // trigger key.
-        (["auth", "permissions", "dictation-hotkey", "setup-choice"] as OnboardingStepId[])
+      ? (["permissions", "languages", "dictation-hotkey", "setup-choice"] as OnboardingStepId[])
       : [
           ...ACCOUNT_ROUTE,
           ...(context.agentAllowed

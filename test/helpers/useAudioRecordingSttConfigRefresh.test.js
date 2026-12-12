@@ -32,7 +32,7 @@ export default class FakeAudioManager {
 }
 `;
 
-test("a recording start refreshes a stale STT config in the background", async (t) => {
+async function mountRecorder(t, initialStorage) {
   let root = null;
   let start = null;
   globalThis.__sttRefreshFetches = 0;
@@ -47,6 +47,7 @@ test("a recording start refreshes a stale STT config in the background", async (
 
   const noopDispose = () => () => {};
   installBrowserGlobals(t, {
+    initialStorage,
     window: {
       electronAPI: {
         onToggleDictation: noopDispose,
@@ -97,7 +98,6 @@ test("a recording start refreshes a stale STT config in the background", async (
   // The hook re-creates its AudioManager when its effect re-runs, so the fake
   // records starts on globalThis and the config is read from the live instance.
   const manager = () => globalThis.__sttRefreshManager;
-  assert.ok(manager().sttConfig, "the mount fetch populated the config");
 
   // The hook's mount effect can re-run on later renders, so the assertions
   // below count fetches issued on the start path itself: before startRecording.
@@ -105,11 +105,33 @@ test("a recording start refreshes a stale STT config in the background", async (
     const fetchesBefore = globalThis.__sttRefreshFetches;
     await React.act(async () => {
       start();
-      // Two bounded visual-frame waits precede the mic open in the start path.
-      await new Promise((resolve) => setTimeout(resolve, 700));
+      await new Promise(setImmediate);
     });
     return globalThis.__sttRefreshStarts.at(-1) - fetchesBefore;
   };
+
+  return { manager, startRecording };
+}
+
+test("guest dictation skips cloud settings on mount and on the first recording", async (t) => {
+  const { startRecording } = await mountRecorder(t, {});
+  assert.equal(globalThis.__sttRefreshFetches, 0);
+  assert.equal(await startRecording(), 0);
+  assert.equal(globalThis.__sttRefreshFetches, 0);
+});
+
+test("local dictation skips cloud settings even with a signed-in account", async (t) => {
+  const { startRecording } = await mountRecorder(t, {
+    isSignedIn: "true",
+    useLocalWhisper: "true",
+  });
+  assert.equal(await startRecording(), 0);
+  assert.equal(globalThis.__sttRefreshFetches, 0);
+});
+
+test("a recording start refreshes a stale STT config in the background", async (t) => {
+  const { manager, startRecording } = await mountRecorder(t, { isSignedIn: "true" });
+  assert.ok(manager().sttConfig, "the mount fetch populated the config");
 
   // A fresh config is not refetched on every hotkey press.
   globalThis.__sttRefreshStale = false;
@@ -170,6 +192,7 @@ test("an account change replaces the STT config and drops the old account's late
 
   const noopDispose = () => () => {};
   installBrowserGlobals(t, {
+    initialStorage: { isSignedIn: "true" },
     window: {
       addEventListener: storageEvents.addEventListener.bind(storageEvents),
       removeEventListener: storageEvents.removeEventListener.bind(storageEvents),
@@ -224,7 +247,7 @@ test("an account change replaces the STT config and drops the old account's late
   const answer = async (index, account) => {
     await React.act(async () => {
       fetches[index](account);
-      await new Promise((resolve) => setTimeout(resolve, 0));
+      await new Promise(setImmediate);
     });
   };
 
@@ -241,10 +264,11 @@ test("an account change replaces the STT config and drops the old account's late
   );
   assert.equal(manager().sttConfig, null);
 
-  // A recording start leaves a background refresh pending for account A.
+  // With a cached route, recording starts while a refresh is pending for account A.
+  manager().setSttConfig({ success: true, account: "account-a" });
   await React.act(async () => {
     start();
-    await new Promise((resolve) => setTimeout(resolve, 700));
+    await new Promise(setImmediate);
   });
   const pendingForA = fetches.length - 1;
 
@@ -253,7 +277,7 @@ test("an account change replaces the STT config and drops the old account's late
   const warmsBeforeSwitch = globalThis.__sttSwitchWarms.length;
   await React.act(async () => {
     broadcastScope({ accountId: "account-b", authGeneration: 2 });
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await new Promise(setImmediate);
   });
   assert.equal(manager().sttConfig, null, "the previous account's config is cleared at once");
   assert.equal(fetches.length, fetchesBeforeSwitch + 1, "the new account's config is fetched");
@@ -271,7 +295,7 @@ test("an account change replaces the STT config and drops the old account's late
   globalThis.__sttSwitchRecording = false;
   await React.act(async () => {
     broadcastScope({ accountId: "account-c", authGeneration: 3 });
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await new Promise(setImmediate);
   });
   await answer(fetches.length - 1, "account-c");
   assert.deepEqual(globalThis.__sttSwitchWarms.slice(warmsBeforeSwitch), [{ warmMic: false }]);
@@ -280,7 +304,7 @@ test("an account change replaces the STT config and drops the old account's late
   targetHold = new Promise(() => {});
   await React.act(async () => {
     start();
-    await new Promise((resolve) => setTimeout(resolve, 700));
+    await new Promise(setImmediate);
     broadcastScope({ accountId: "account-d", authGeneration: 4 });
   });
   await answer(fetches.length - 1, "account-d");

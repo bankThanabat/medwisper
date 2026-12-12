@@ -21,7 +21,7 @@ function buildLinuxWrapperScript(binaryName) {
   }
 
   return `#!/bin/bash
-# OpenWhispr launcher
+# Medwisper launcher
 # User flags: ~/.config/${binaryName}-flags.conf (one per line, # = comment)
 
 # Fast-path control flags over session D-Bus (~3 ms, avoids spawning Chromium).

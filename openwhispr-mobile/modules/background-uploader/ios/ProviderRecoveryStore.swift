@@ -60,7 +60,7 @@ public enum ProviderRecoveryStore {
   }
 
   private static func defaults() throws -> UserDefaults {
-    let bundleId = Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr"
+    let bundleId = Bundle.main.bundleIdentifier ?? "com.medwisper.app"
     guard let defaults = UserDefaults(suiteName: "group.\(bundleId)") else {
       throw NSError(domain: "ProviderRecovery", code: 2, userInfo: [NSLocalizedDescriptionKey: "Provider recovery storage is unavailable."])
     }

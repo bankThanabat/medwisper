@@ -1,14 +1,11 @@
-// "We recommend these settings": the local setup card. It shows what the app
-// read about this computer, the three picks (dictation, cleanup, assistant) with
-// what each does, and one button that downloads them in turn. Proceed
+// Local setup shows feature names and sizes. Advanced has the hardware and model details. Proceed
 // opens once dictation is on disk; cleanup and the assistant can finish in the
 // background. The page title and subtitle belong to OnboardingFlow.
 // Settings are only written by onProceed.
 import { useMemo, useState, type ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../ui/button";
-import { ProviderIcon } from "../ui/ProviderIcon";
-import { Check } from "../icons";
+import { Check, Globe, Laptop, Monitor, Mic, Wand2, MessageSquare } from "../icons";
 import { AnimatedEllipsis } from "./AnimatedEllipsis";
 import { localSetupComputerName, localSetupLanguageLabel } from "./localSetupLabels";
 import {
@@ -291,6 +288,7 @@ function SetupRow({
   const unavailable = row.label === "unavailable";
   const active = on && !unavailable;
   const kind = t(ROW_KIND_KEYS[row.id]);
+  const FeatureIcon = { dictation: Mic, cleanup: Wand2, assistant: MessageSquare }[row.id];
   const showPie = started && active && isQueued(progress.status);
   const done = active && progress.status === "done";
   const failed = active && progress.status === "failed";
@@ -320,18 +318,12 @@ function SetupRow({
   ) : null;
 
   return (
-    <div
-      data-local-setup-row={row.id}
-      className="flex h-24 items-center gap-3 border-b border-[var(--onboarding-control-border)] px-2 last:border-b-0"
-    >
+    <div data-local-setup-row={row.id} className="flex h-24 items-center gap-3 px-2">
       <span className={`${TILE_CLASS} ${dim ? "opacity-55" : ""}`}>
         {unavailable ? (
           <span className="text-[1.1rem] text-[var(--onboarding-text-tertiary)]">{DASH}</span>
         ) : (
-          <ProviderIcon
-            provider={row.providerIcon}
-            className={`size-5 ${showPie ? "opacity-30" : ""}`}
-          />
+          <FeatureIcon aria-hidden="true" className={`size-5 ${showPie ? "opacity-30" : ""}`} />
         )}
         {showPie && (
           <DownloadPie
@@ -351,13 +343,15 @@ function SetupRow({
       </span>
 
       <div className={`min-w-0 flex-1 ${dim ? "opacity-55" : ""}`}>
-        <span className="block text-xs leading-4 text-[var(--onboarding-text-tertiary)]">
-          {kind}
-        </span>
+        {unavailable && (
+          <span className="block text-xs leading-4 text-[var(--onboarding-text-secondary)]">
+            {kind}
+          </span>
+        )}
         <span className="mt-0.5 flex min-w-0 items-center whitespace-nowrap text-base font-medium leading-6 text-[var(--onboarding-text-primary)]">
-          {/* Only the name gives way to a long translation; size and badge stay whole. */}
+          {/* Only the label gives way to a long translation; size and badge stay whole. */}
           <span className="min-w-0 truncate">
-            {unavailable ? t(UNAVAILABLE_HEADING_KEYS[row.reason ?? "tooSlow"]) : row.modelName}
+            {unavailable ? t(UNAVAILABLE_HEADING_KEYS[row.reason ?? "tooSlow"]) : kind}
           </span>
           {!unavailable && (
             <span className="ms-1 shrink-0 text-sm font-normal tabular-nums text-[var(--onboarding-text-secondary)]">
@@ -538,16 +532,14 @@ export function LocalSetupStep({
     return t(DESCRIPTION_KEYS[row.id]);
   };
 
+  const rows = plan.rows.map((row) =>
+    row.id === "dictation" && completedRetiredDictation ? completedRetiredDictation : row
+  );
+
   return (
     <section className={CARD_CLASS}>
-      <ComputerCard profile={plan.profile} />
-
-      <div className={`mt-3.5 ${PANEL_CLASS}`}>
-        {plan.rows.map((planRow) => {
-          const row =
-            planRow.id === "dictation" && completedRetiredDictation
-              ? completedRetiredDictation
-              : planRow;
+      <div className="divide-y divide-[var(--onboarding-control-border)]">
+        {rows.map((row) => {
           const on = row.id === "dictation" || switches[row.id];
           // The graphics pack's size shows on the row it downloads with, unnamed.
           const pack =
@@ -572,7 +564,24 @@ export function LocalSetupStep({
         })}
       </div>
 
-      <div className="mt-4 flex flex-col gap-2">
+      <details className="mt-2 text-start text-sm">
+        <summary className="cursor-pointer rounded-md px-2 py-2 text-[var(--onboarding-text-secondary)] focus-visible:outline-2">
+          {t("settingsModal.advanced")}
+        </summary>
+        <ComputerCard profile={plan.profile} />
+        <dl className="mt-3 space-y-1 px-2">
+          {rows.map(
+            (row) =>
+              row.label !== "unavailable" && (
+                <div key={row.id} className="flex flex-wrap justify-between gap-2">
+                  <dt>{t(ROW_KIND_KEYS[row.id])}</dt>
+                  <dd className="text-[var(--onboarding-text-secondary)]">{row.modelName}</dd>
+                </div>
+              )
+          )}
+        </dl>
+      </details>
+      <div className="mt-5">
         <Button
           type="button"
           onClick={press}
@@ -627,17 +636,9 @@ export function LocalSetupStep({
 export function LocalSetupStepPlaceholder({ message }: { message?: string }): ReactElement {
   return (
     <section aria-busy={message ? undefined : true} className={CARD_CLASS}>
-      {/* ComputerCard: the header tile, then one line of label and value. */}
-      <div aria-hidden="true" className={`${PANEL_CLASS} px-2 pb-2 pt-3`}>
-        <div className="h-11" />
-        <div className="mt-3 border-t border-[var(--onboarding-control-border)] px-2 pb-1 pt-2.5">
-          <span className="block text-xs">&nbsp;</span>
-          <span className="mt-0.5 block text-sm leading-[1.3]">&nbsp;</span>
-        </div>
-      </div>
-      {/* Three h-24 rows, the two borders between them and the panel's own. */}
+      {/* Three h-24 rows and the Advanced control. */}
       <div
-        className={`mt-4 ${PANEL_CLASS} flex h-[calc(18rem+4px)] items-center justify-center px-6 text-center text-sm text-[var(--onboarding-text-secondary)]`}
+        className={`flex h-[calc(18rem+2.75rem)] items-center justify-center px-6 text-center text-sm text-[var(--onboarding-text-secondary)]`}
       >
         {message}
       </div>

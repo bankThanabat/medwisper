@@ -47,7 +47,7 @@ test("aliases, help section, repeated requests, plain opens and close reset have
       [null, null, null, null]
     );
     actions.openSettings();
-    assert.equal(navigation.getState().section, "account");
+    assert.equal(navigation.getState().section, "dictation");
   }
   const helpNav = createSettingsNavigationStore();
   helpNav.getState().openSettings("help");

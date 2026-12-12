@@ -5,11 +5,11 @@ const baseConfig: UserConfig = { defaultMode: 'cloud' };
 
 describe('getDictationAgentName', () => {
   it('returns the default name when dictationAgentName is unset', () => {
-    expect(getDictationAgentName(baseConfig)).toBe('OpenWhispr');
+    expect(getDictationAgentName(baseConfig)).toBe('Medwisper');
   });
 
   it('returns the default name when dictationAgentName is blank', () => {
-    expect(getDictationAgentName({ ...baseConfig, dictationAgentName: '   ' })).toBe('OpenWhispr');
+    expect(getDictationAgentName({ ...baseConfig, dictationAgentName: '   ' })).toBe('Medwisper');
   });
 
   it('returns the configured name trimmed', () => {

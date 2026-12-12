@@ -40,9 +40,26 @@ test("the plan waits for the computer read and a resolved policy", async () => {
   }
 });
 
-test("a guest's plan follows the system language, not stored languages", async () => {
+test("a guest can dictate Thai and English on an English Mac without extra downloads", async () => {
   const { planLocalSetup } = await load();
-  const plan = planLocalSetup(input({ guest: true, profile: mac({ systemLanguages: ["fr"] }) }));
+  const { enabledDownloads } = await import("../../src/config/localSetup.ts");
+  const plan = planLocalSetup(input({ guest: true, spokenLanguages: ["th", "en-US"] }));
+  assert.deepEqual(plan.languages, ["th", "en"]);
+  assert.deepEqual(plan.languageTags, ["th", "en"]);
+  const downloads = enabledDownloads(plan, plan.startingSwitches);
+  assert.deepEqual(
+    downloads.map((download) => download.rowId),
+    ["dictation"]
+  );
+  assert.equal(downloads[0].items[0].kind, "whisper");
+  assert.equal(downloads[0].items[0].id, "small");
+});
+
+test("the system language is a fallback for guests without a saved selection", async () => {
+  const { planLocalSetup } = await load();
+  const plan = planLocalSetup(
+    input({ guest: true, spokenLanguages: [], profile: mac({ systemLanguages: ["fr"] }) })
+  );
   assert.deepEqual(plan.languages, ["fr"]);
 });
 

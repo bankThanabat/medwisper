@@ -30,7 +30,7 @@ interface CompactPermissionsStepProps {
     error: boolean;
   };
   permissions: UsePermissionsReturn;
-  systemAudio: Pick<SystemAudioAccessResult, "granted" | "mode" | "supportsOnboardingGrant"> & {
+  systemAudio?: Pick<SystemAudioAccessResult, "granted" | "mode" | "supportsOnboardingGrant"> & {
     request: () => Promise<boolean>;
   };
   screenContext?: {
@@ -135,7 +135,7 @@ export default function CompactPermissionsStep({
   const { t } = useTranslation();
   const [busyPermission, setBusyPermission] = useState<PermissionGuideId | null>(null);
   const platform = getPlatform();
-  const canRequestSystemAudio = canManageSystemAudioInApp(systemAudio);
+  const dictationOnly = !systemAudio && !screenContext;
   const requiredGranted = areRequiredPermissionsMet(permissions.micPermissionGranted);
   // Only macOS has grantable Accessibility (auto-paste) and System Audio
   // permissions. Windows auto-grants both (SendKeys needs nothing, WASAPI
@@ -162,13 +162,16 @@ export default function CompactPermissionsStep({
   return (
     <CompactOnboardingFrame showLegalNotice={false}>
       <div className="onboarding-shell-scroll relative flex h-full flex-col overflow-y-auto px-5 pb-6 pt-45 text-center">
-        {/* text-balance evens the two lines out ("Set up OpenWhispr" / "in 3
-            minutes") instead of leaving one word stranded. Preferred over a
-            hardcoded <br> because the break point stays correct in all 9
-            locales, where the string length differs. */}
-        <h1 className="onboarding-display-title mx-auto max-w-96 text-balance text-3xl!">
+        <h1
+          className={`onboarding-display-title mx-auto max-w-96 text-balance text-3xl! ${dictationOnly ? "mt-5" : ""}`}
+        >
           {t("onboarding.rehaul.permissions.title")}
         </h1>
+        {dictationOnly && (
+          <p className="mx-auto mt-2 max-w-xs text-balance text-sm leading-5 text-[var(--onboarding-text-secondary)]">
+            {t("onboarding.rehaul.permissions.dictationDescription")}
+          </p>
+        )}
 
         <div className="mt-5 rounded-[1.35rem] bg-[var(--onboarding-surface-secondary)] px-3 py-1">
           <PermissionRow
@@ -194,7 +197,7 @@ export default function CompactPermissionsStep({
               />
             </>
           )}
-          {showSystemAudio && (
+          {showSystemAudio && systemAudio && (
             <>
               <div className="h-px bg-[var(--onboarding-surface-tertiary)]" />
               <PermissionRow
@@ -203,7 +206,7 @@ export default function CompactPermissionsStep({
                 badge={t("onboarding.permissions.optional")}
                 granted={systemAudio.granted}
                 busy={busyPermission === "system-audio"}
-                disabled={!canRequestSystemAudio}
+                disabled={!canManageSystemAudioInApp(systemAudio)}
                 iconSrc={systemAudioIcon}
                 onRequest={() => request("system-audio", systemAudio.request)}
               />

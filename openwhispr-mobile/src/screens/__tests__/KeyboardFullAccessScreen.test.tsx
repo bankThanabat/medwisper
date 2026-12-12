@@ -138,7 +138,7 @@ describe('KeyboardFullAccessScreen', () => {
     for (const step of RECOVERY_STEPS) {
       expect(screen.getByText(step)).toBeTruthy();
     }
-    expect(screen.queryByText('Enable OpenWhispr')).toBeNull();
+    expect(screen.queryByText('Enable Medwisper')).toBeNull();
     expect(screen.queryByText('Come back into the app')).toBeNull();
   });
 

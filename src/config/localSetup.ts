@@ -387,7 +387,7 @@ const TEXT_MODES_OFF_DEVICE: InferenceMode[] = [
 
 export function buildLocalSetupPlan(input: {
   profile: ComputerProfile;
-  spokenLanguages: string[]; // settings.spokenLanguages; [] for guests
+  spokenLanguages: string[]; // Fall back to system languages when no selection is saved.
   policy: PolicyDecisionSnapshot;
   requiredSpeechModelId?: string; // first org-required speech model, if any
 }): LocalSetupPlan {

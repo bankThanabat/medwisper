@@ -1499,8 +1499,8 @@ private func checkKeyboardSettingsRefused(_ checks: inout TouchChecks) {
     keyboard.touchTestSetOpener(OpenURLAction { _ in .discarded })
     keyboard.touchTestOpenKeyboardSettings()
     checks.check(
-      "keyboard settings refused: the pill says to open OpenWhispr (got \(keyboard.touchTestPillTitle ?? "nil"))",
-      keyboard.touchTestPillTitle == "Open OpenWhispr"
+      "keyboard settings refused: the pill says to open Medwisper (got \(keyboard.touchTestPillTitle ?? "nil"))",
+      keyboard.touchTestPillTitle == "Open Medwisper"
     )
     keyboard.touchTestRefreshPill()
   }
@@ -1509,7 +1509,7 @@ private func checkKeyboardSettingsRefused(_ checks: inout TouchChecks) {
   keyboard.touchTestOpenKeyboardSettings()
   checks.check(
     "keyboard settings without an opener: the pill says the same (got \(keyboard.touchTestPillTitle ?? "nil"))",
-    keyboard.touchTestPillTitle == "Open OpenWhispr"
+    keyboard.touchTestPillTitle == "Open Medwisper"
   )
   keyboard.touchTestRefreshPill()
 
@@ -1518,7 +1518,7 @@ private func checkKeyboardSettingsRefused(_ checks: inout TouchChecks) {
   keyboard.touchTestOpenKeyboardSettings()
   checks.check(
     "keyboard settings during a take: the take keeps the pill",
-    keyboard.touchTestCanvasShown && keyboard.touchTestPillTitle != "Open OpenWhispr"
+    keyboard.touchTestCanvasShown && keyboard.touchTestPillTitle != "Open Medwisper"
   )
   direct.push(.idle)
 }

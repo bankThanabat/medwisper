@@ -13,6 +13,7 @@ const NATIVE_LABELS: Record<string, string> = {
   ko: "한국어",
   pt: "Português",
   ru: "Русский",
+  th: "ไทย",
   "zh-CN": "简体中文",
   "zh-TW": "繁體中文",
 };
@@ -28,7 +29,8 @@ const SEARCH_ALIASES: Record<string, string> = {
   hi: "hind hindustani",
 };
 
-const PRIMARY_LANGUAGE_CODES = ["en-US", "zh-CN", "es", "ar", "af"];
+export const DEFAULT_DICTATION_LANGUAGES = ["th", "en-US"] as const;
+const PRIMARY_LANGUAGE_CODES = [...DEFAULT_DICTATION_LANGUAGES, "zh-CN", "es", "ar", "af"];
 
 export type OnboardingLanguage = (typeof registry.languages)[number];
 

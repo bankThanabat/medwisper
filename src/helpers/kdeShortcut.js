@@ -163,7 +163,7 @@ function callWithTimeout(label, timeoutMs, invoke) {
   });
 }
 
-const COMPONENT_NAME = "openwhispr";
+const COMPONENT_NAME = "medwisper";
 
 class KDEShortcutManager {
   constructor({ callTimeoutMs = KDE_DBUS_CALL_TIMEOUT_MS } = {}) {
@@ -289,8 +289,8 @@ class KDEShortcutManager {
     // Map friendly names back to slot names
     const friendlyToSlot = {};
     for (const slotName of this.registeredSlots) {
-      friendlyToSlot[`OpenWhispr ${slotName}`] = slotName;
-      friendlyToSlot[`OpenWhispr`] = "dictation"; // legacy compat
+      friendlyToSlot[`Medwisper ${slotName}`] = slotName;
+      friendlyToSlot[`Medwisper`] = "dictation"; // legacy compat
     }
     return friendlyToSlot[name] || null;
   }
@@ -322,7 +322,7 @@ class KDEShortcutManager {
     }
 
     // actionId: [componentUnique, actionUnique, componentFriendly, actionFriendly]
-    const actionId = [COMPONENT_NAME, slotName, "OpenWhispr", `OpenWhispr ${slotName}`];
+    const actionId = [COMPONENT_NAME, slotName, "Medwisper", `Medwisper ${slotName}`];
 
     try {
       // Pre-registration conflict check via low-level D-Bus call.
@@ -439,7 +439,7 @@ class KDEShortcutManager {
   async unregisterKeybinding(slotName = "dictation") {
     if (!this.kglobalaccel) return;
 
-    const actionId = [COMPONENT_NAME, slotName, "OpenWhispr", `OpenWhispr ${slotName}`];
+    const actionId = [COMPONENT_NAME, slotName, "Medwisper", `Medwisper ${slotName}`];
 
     try {
       await callWithTimeout("unRegister", this.callTimeoutMs, (done) =>
@@ -463,7 +463,7 @@ class KDEShortcutManager {
     // clean up stale registrations from dead processes anyway.
     const promises = [];
     for (const slotName of this.registeredSlots) {
-      const actionId = [COMPONENT_NAME, slotName, "OpenWhispr", `OpenWhispr ${slotName}`];
+      const actionId = [COMPONENT_NAME, slotName, "Medwisper", `Medwisper ${slotName}`];
       try {
         promises.push(
           new Promise((resolve, reject) => {

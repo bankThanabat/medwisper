@@ -128,9 +128,9 @@ struct HotkeyDictationLogicTests {
     precondition(HotkeyDecision.banner(for: .recording) == nil)
     precondition(HotkeyBanner.copied.body == "Copied — press ⌘V to paste")
     precondition(HotkeyBanner.stillTranscribing.body == "Still transcribing…")
-    precondition(HotkeyBanner.openApp.body == "Open OpenWhispr to turn on dictation mode")
+    precondition(HotkeyBanner.openApp.body == "Open Medwisper to turn on dictation mode")
     precondition(HotkeyBanner.noSpeech.body == "No speech detected")
-    precondition(HotkeyBanner.failed.body == "Couldn't transcribe — open OpenWhispr")
+    precondition(HotkeyBanner.failed.body == "Couldn't transcribe — open Medwisper")
 
     // Only the newest banner's timer may clear it.
     do {

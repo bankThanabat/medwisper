@@ -8,12 +8,12 @@ import Foundation
 @available(iOS 17.0, *)
 struct EndMeetingIntent: LiveActivityIntent {
   static var title: LocalizedStringResource = "End meeting recording"
-  static var description = IntentDescription("Stops the OpenWhispr meeting recording.")
+  static var description = IntentDescription("Stops the Medwisper meeting recording.")
   // Only meaningful from the meeting card; keep it out of the Shortcuts app.
   static var isDiscoverable: Bool = false
 
   func perform() async throws -> some IntentResult {
-    let bundleId = Bundle.main.bundleIdentifier ?? "com.gizmolabs.openwhispr"
+    let bundleId = Bundle.main.bundleIdentifier ?? "com.medwisper.app"
     let name = "\(bundleId).endMeetingRequested" as CFString
     CFNotificationCenterPostNotification(
       CFNotificationCenterGetDarwinNotifyCenter(),
