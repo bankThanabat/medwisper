@@ -73,8 +73,8 @@ test("LinuxDbusService exports full control contract and routes all slot & lifec
     assert.equal(first, true);
     assert.equal(second, true);
     assert.equal(service.isRunning(), true);
-    assert.equal(exported.objectPath, "/com/openwhispr/App");
-    assert.equal(exported.iface.name, "com.openwhispr.App");
+    assert.equal(exported.objectPath, "/com/medwisper/App");
+    assert.equal(exported.iface.name, "com.medwisper.App");
     assert.deepEqual(exported.iface.methods.GetStatus, ["", "s"]);
 
     exported.methods.Toggle();

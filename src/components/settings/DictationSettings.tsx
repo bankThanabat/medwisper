@@ -65,7 +65,7 @@ export default function DictationSettings({ children, onOpenDictionary }: Dictat
       ? t("microphoneSettings.systemDefault")
       : microphoneSelectionMode === "built-in"
         ? t("microphoneSettings.preferBuiltIn.label")
-        : selectedMicDeviceLabel || t("microphoneSettings.selectPlaceholder");
+        : selectedMicDeviceLabel || t("microphoneSettings.unknownDevice");
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 pb-4">

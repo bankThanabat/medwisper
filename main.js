@@ -262,7 +262,7 @@ if (!gotSingleInstanceLock) {
   }
   app.exit(0);
 } else if (initialLinuxControl) {
-  process.stderr.write("OpenWhispr is not running.\n");
+  process.stderr.write("Medwisper is not running.\n");
   app.exit(1);
 }
 

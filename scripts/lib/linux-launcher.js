@@ -38,24 +38,24 @@ ${buildControlFlagCaseLines()}
   done
   if [ "$FASTPATH_ELIGIBLE" -eq 1 ] && [ -n "$DBUS_METHOD" ]; then
     if command -v dbus-send >/dev/null 2>&1; then
-      if dbus-send --session --print-reply --dest=com.openwhispr.App /com/openwhispr/App "com.openwhispr.App.$DBUS_METHOD" >/dev/null 2>&1; then
+      if dbus-send --session --print-reply --dest=com.medwisper.App /com/medwisper/App "com.medwisper.App.$DBUS_METHOD" >/dev/null 2>&1; then
         exit 0
       fi
-      echo "OpenWhispr is not running." >&2
+      echo "Medwisper is not running." >&2
       exit 1
     fi
     if command -v gdbus >/dev/null 2>&1; then
-      if gdbus call --session --dest com.openwhispr.App --object-path /com/openwhispr/App --method "com.openwhispr.App.$DBUS_METHOD" >/dev/null 2>&1; then
+      if gdbus call --session --dest com.medwisper.App --object-path /com/medwisper/App --method "com.medwisper.App.$DBUS_METHOD" >/dev/null 2>&1; then
         exit 0
       fi
-      echo "OpenWhispr is not running." >&2
+      echo "Medwisper is not running." >&2
       exit 1
     fi
     if command -v busctl >/dev/null 2>&1; then
-      if busctl --user call com.openwhispr.App /com/openwhispr/App com.openwhispr.App "$DBUS_METHOD" >/dev/null 2>&1; then
+      if busctl --user call com.medwisper.App /com/medwisper/App com.medwisper.App "$DBUS_METHOD" >/dev/null 2>&1; then
         exit 0
       fi
-      echo "OpenWhispr is not running." >&2
+      echo "Medwisper is not running." >&2
       exit 1
     fi
   fi

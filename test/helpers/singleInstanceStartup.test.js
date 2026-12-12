@@ -41,6 +41,7 @@ function runStartup({ lockAvailable, hidden, extraArgs = [], expectExit = false 
     },
     "./src/helpers/hotkeyRepeatGate": { createHotkeyRepeatGate() {} },
     "./src/helpers/linuxGpuCompositing": { shouldDisableGpuCompositing: () => false },
+    "./src/helpers/desktopProtocol": require("../../src/helpers/desktopProtocol"),
     "./src/helpers/linuxCliControl": linuxCliControl,
     "./src/helpers/linuxUrlSchemeHandler": {
       registerLinuxUrlSchemeHandler: () => ({ registered: true }),
@@ -109,6 +110,6 @@ test("Linux CLI control flag forwards silently when running and exits 1 when not
   );
   assert.deepEqual(
     runStartup({ lockAvailable: true, extraArgs: ["--toggle-dictation"], expectExit: true }),
-    [["lock"], ["stderr", "OpenWhispr is not running.\n"], ["exit", 1]]
+    [["lock"], ["stderr", "Medwisper is not running.\n"], ["exit", 1]]
   );
 });

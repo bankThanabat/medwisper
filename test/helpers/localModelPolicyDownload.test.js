@@ -186,6 +186,8 @@ function parakeetEngine() {
   manager.getModelsDir = () => modelsDirectory;
   manager.serverManager.getModelsDir = () => modelsDirectory;
   manager.serverManager.isAvailable = () => false;
+  // Use the fixture archive even when a Core ML binary is installed on this Mac.
+  manager.serverManager.coreMlServer.isAvailable = () => false;
   pointCatalogAt(
     "parakeetModels",
     PARAKEET_MODEL,
