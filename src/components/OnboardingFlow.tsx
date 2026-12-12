@@ -7,6 +7,7 @@ import { hasUseCaseIntent } from "./onboarding/useCases";
 import OnboardingShell, { OnboardingStepHeader } from "./onboarding/OnboardingShell";
 import CompactPermissionsStep from "./onboarding/CompactPermissionsStep";
 import LanguageSelectionStep from "./onboarding/LanguageSelectionStep";
+import { DEFAULT_DICTATION_LANGUAGES } from "./onboarding/languageOptions";
 import ShortcutSetupStep from "./onboarding/ShortcutSetupStep";
 import AssistantHotkeyPreview from "./onboarding/AssistantHotkeyPreview";
 import DemoStep from "./onboarding/DemoStep";
@@ -167,13 +168,8 @@ export default function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
     setScreenContextRequested,
     setPermissionGuide,
     clearSession,
-  } = useOnboardingSession();
-
-  useEffect(() => {
-    if (!localOnly || session.currentStepId !== "auth") return;
-    setAuthPath("guest");
-    goTo("permissions");
-  }, [localOnly, session.currentStepId, setAuthPath, goTo]);
+  } = useOnboardingSession({ localOnly, isSignedIn, requireSignIn });
+  const guest = session.authPath === "guest";
 
   const handleLogout = useCallback(async () => {
     await signOut();
@@ -341,7 +337,7 @@ export default function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
     settings.gcalAccounts.length > 0 ||
     settings.mcalAccounts.length > 0 ||
     (platform === "darwin" && settings.appleCalendarConnected);
-  const screenContextEligible = agentAllowed && screenContextAllowed;
+  const screenContextEligible = !guest && agentAllowed && screenContextAllowed;
 
   // The setting turns on only once the permission is actually granted, so an
   // Enable click whose System Settings grant is abandoned can't leave screen
@@ -393,7 +389,7 @@ export default function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
       planLocalSetup({
         profile: computerProfile,
         policy,
-        guest: session.authPath === "guest",
+        guest,
         spokenLanguages: settings.spokenLanguages,
         requiredModelIds: requiredModels.required,
       }),
@@ -402,7 +398,7 @@ export default function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
       computerProfile,
       policy,
       requiredModels.required,
-      session.authPath,
+      guest,
       settings.spokenLanguages,
       registryVersion,
     ]
@@ -434,6 +430,15 @@ export default function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
     ]
   );
   const currentStepId = reconcileStepWithRoute(session.currentStepId, route);
+
+  // Only seed a new selection. An empty list saved by the picker means the
+  // doctor cleared it and must be free to choose another language.
+  useEffect(() => {
+    if (!guest || currentStepId !== "languages" || settings.spokenLanguages.length) return;
+    if (localStorage.getItem("spokenLanguages") === null) {
+      settings.setSpokenLanguages([...DEFAULT_DICTATION_LANGUAGES]);
+    }
+  }, [currentStepId, guest, settings]);
 
   // Warms the free-space cache before the user enters local-setup, refreshing on
   // focus only around setup-choice and local-setup rather than every step.
@@ -505,7 +510,7 @@ export default function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
       openSettings: openAccessibilitySettings,
     },
   ];
-  if (systemAudio.mode === "native")
+  if (!guest && systemAudio.mode === "native")
     guideRows.push({
       id: "system-audio",
       request: systemAudio.request,
@@ -535,7 +540,8 @@ export default function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
       },
       openSettings: openSettings(window.electronAPI.openScreenRecordingSettings),
     });
-  const guideReady = platform === "darwin" && systemAudio.loaded && screenRecordingLoaded;
+  const guideReady =
+    platform === "darwin" && (guest || (systemAudio.loaded && screenRecordingLoaded));
   const supportsPermissionGuide =
     currentStepId === "permissions" || currentStepId === "assistant-demo";
   const permissionGuide = usePermissionGuide({
@@ -1042,22 +1048,10 @@ export default function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
               onResumeStateChange={updateAuthResumeState}
               autoContinue={!returnedToAuth}
               onSignOut={() => void handleLogout()}
-              onContinueWithoutAccount={
-                requireSignIn
-                  ? undefined
-                  : () => {
-                      // Guests continue onto their route's permissions step — jumping
-                      // straight to setup-choice would skip the permission grants and
-                      // hotkey the guest route exists to guarantee (see flow.ts).
-                      setReturnedToAuth(false);
-                      setAuthPath("guest");
-                      goTo("permissions");
-                    }
-              }
               onAuthComplete={() => {
                 setReturnedToAuth(false);
                 setAuthPath("account");
-                goTo(session.setupMode === "cloud" ? "setup-choice" : "permissions");
+                goTo("permissions");
               }}
             />
           </div>
@@ -1090,7 +1084,7 @@ export default function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
           <CompactPermissionsStep
             permissions={permissions}
             guide={{ ...permissionGuide, ready: guideReady }}
-            systemAudio={systemAudio}
+            systemAudio={guest ? undefined : systemAudio}
             screenContext={
               screenContextEligible
                 ? {
@@ -1102,7 +1096,7 @@ export default function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
                 : undefined
             }
             onBack={
-              session.history.length > 0
+              !guest && session.history.length > 0
                 ? () => {
                     setReturnedToAuth(true);
                     goBack();
@@ -1399,12 +1393,10 @@ export default function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
               description={t("onboarding.rehaul.setupChoice.description")}
             />
             <SetupChoiceStep
-              isSignedIn={isSignedIn}
+              isSignedIn={isSignedIn && !guest}
               agentAllowed={agentAllowed}
               localSpaceGb={localSpaceGb}
-              spokenLanguages={session.authPath === "guest" ? [] : settings.spokenLanguages}
               onSelect={(mode, options) => void handleSetupSelection(mode, options)}
-              onRequestAuthentication={requestCloudSetup}
             />
           </div>
         );

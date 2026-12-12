@@ -11,20 +11,20 @@ const { DBUS_SERVICE_NAME, DBUS_OBJECT_PATH, DBUS_INTERFACE } = LinuxDbusService
 // Per-slot gsettings paths and display names
 const SLOT_CONFIG = {
   dictation: {
-    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/openwhispr/",
-    name: "OpenWhispr Toggle",
+    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/medwisper/",
+    name: "Medwisper Toggle",
   },
   meeting: {
-    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/openwhispr-meeting/",
-    name: "OpenWhispr Meeting",
+    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/medwisper-meeting/",
+    name: "Medwisper Meeting",
   },
   voiceAgent: {
-    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/openwhispr-voice-agent/",
-    name: "OpenWhispr Voice Assistant",
+    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/medwisper-voice-agent/",
+    name: "Medwisper Voice Assistant",
   },
   translation: {
-    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/openwhispr-translation/",
-    name: "OpenWhispr Translation",
+    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/medwisper-translation/",
+    name: "Medwisper Translation",
   },
 };
 
@@ -162,7 +162,7 @@ class GnomeShortcutManager {
   // so the entry errors silently forever and squats its key. Prune it once.
   removeRetiredAgentKeybinding() {
     const retiredPath =
-      "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/openwhispr-agent/";
+      "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/medwisper-agent/";
     try {
       const existing = this.getExistingKeybindings();
       if (!existing.includes(retiredPath)) return;

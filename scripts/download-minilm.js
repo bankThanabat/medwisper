@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 const fs = require("fs");
 const os = require("os");
+const { homeCachePath } = require("../src/helpers/homeCache");
 const path = require("path");
 const { downloadFile, parseArgs } = require("./lib/download-utils");
 
 const forBuild = process.argv.includes("--for-build");
 const MODEL_DIR = forBuild
   ? path.join(__dirname, "..", "resources", "bin", "all-MiniLM-L6-v2")
-  : path.join(os.homedir(), ".cache", "openwhispr", "embedding-models", "all-MiniLM-L6-v2");
+  : homeCachePath(os.homedir(), "embedding-models", "all-MiniLM-L6-v2");
 
 const FILES = [
   {

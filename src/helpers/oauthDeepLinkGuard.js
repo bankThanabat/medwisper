@@ -1,3 +1,4 @@
+const { PRODUCTION_PROTOCOL } = require("./desktopProtocol");
 const crypto = require("crypto");
 const { getDesktopSignInTokenUrl } = require("./authSessionUrl");
 
@@ -27,7 +28,7 @@ function timingSafeEqualString(a, b) {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
-function validateCallbackDeepLink(deepLinkUrl, protocol = "openwhispr") {
+function validateCallbackDeepLink(deepLinkUrl, protocol = PRODUCTION_PROTOCOL) {
   try {
     const parsed = new URL(deepLinkUrl);
     if (parsed.protocol !== `${protocol}:`) {

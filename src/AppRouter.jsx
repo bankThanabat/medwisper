@@ -187,7 +187,10 @@ function MainApp() {
       if (!resolved) {
         // Required sign-in mounts before the flow, but OAuth reloads still need its progress marker.
         if (requireSignIn && !onboardingInProgress) {
-          localStorage.setItem(ONBOARDING_SESSION_KEY, JSON.stringify(createOnboardingSession()));
+          localStorage.setItem(
+            ONBOARDING_SESSION_KEY,
+            JSON.stringify(createOnboardingSession("auth"))
+          );
         }
         setShowOnboarding(true);
       } else if (!isSignedIn && !localOnly && (requireSignIn || !authSkipped)) {
@@ -346,7 +349,7 @@ function LoadingFallback({ message, error = false, action }) {
         <svg
           viewBox="0 0 1024 1024"
           className="w-12 h-12 drop-shadow-[0_2px_8px_rgba(37,99,235,0.18)] dark:drop-shadow-[0_2px_12px_rgba(100,149,237,0.25)]"
-          aria-label="OpenWhispr"
+          aria-label="Medwisper"
         >
           <rect width="1024" height="1024" rx="241" fill="#2056DF" />
           <circle cx="512" cy="512" r="314" fill="#2056DF" stroke="white" strokeWidth="74" />

@@ -77,7 +77,7 @@ describe('transcriptionPolicyErrorFromResponse', () => {
   it('maps 426 to the exact upgrade message regardless of body content', () => {
     const error = transcriptionPolicyErrorFromResponse(426, 'some raw server string');
     expect(error?.message).toBe(UPGRADE_REQUIRED_MESSAGE);
-    expect(UPGRADE_REQUIRED_MESSAGE).toBe('Update OpenWhispr to keep using cloud features.');
+    expect(UPGRADE_REQUIRED_MESSAGE).toBe('Update Medwisper to keep using cloud features.');
   });
 
   it('maps 426 even with an empty body', () => {

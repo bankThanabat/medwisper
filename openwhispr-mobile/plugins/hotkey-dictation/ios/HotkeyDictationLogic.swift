@@ -97,9 +97,9 @@ enum HotkeyBanner: Equatable {
     switch self {
     case .copied: return "Copied — press ⌘V to paste"
     case .stillTranscribing: return "Still transcribing…"
-    case .openApp: return "Open OpenWhispr to turn on dictation mode"
+    case .openApp: return "Open Medwisper to turn on dictation mode"
     case .noSpeech: return "No speech detected"
-    case .failed: return "Couldn't transcribe — open OpenWhispr"
+    case .failed: return "Couldn't transcribe — open Medwisper"
     }
   }
 }

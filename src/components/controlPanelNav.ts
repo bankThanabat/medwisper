@@ -25,6 +25,7 @@ export function useControlPanelNavItems(): ControlPanelNavItem[] {
 
   return [
     { id: "home", label: t("sidebar.home"), icon: Home },
+    { id: "dictionary", label: t("sidebar.dictionary"), icon: BookOpen },
     { id: "insights", label: t("sidebar.insights"), icon: BarChart3 },
     ...(agentAllowed
       ? [{ id: "chat" as const, label: t("sidebar.chat"), icon: MessageSquare }]
@@ -33,7 +34,6 @@ export function useControlPanelNavItems(): ControlPanelNavItem[] {
     ...(policyActionsAllowed
       ? [{ id: "upload" as const, label: t("sidebar.upload"), icon: Upload }]
       : []),
-    { id: "dictionary", label: t("sidebar.dictionary"), icon: BookOpen },
     { id: "integrations", label: t("sidebar.integrations"), icon: Blocks },
   ];
 }

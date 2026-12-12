@@ -2053,7 +2053,7 @@ describe('NoteEditorScreen meta row', () => {
     });
 
     it('trusts your calendar’s own row on a team note you created', () => {
-      // Your calendar account needn't share your OpenWhispr address.
+      // Your calendar account needn't share your Medwisper address.
       const ownCalendar = JSON.stringify([
         {
           email: 'uma@corp.example',
@@ -2239,7 +2239,7 @@ describe('NoteEditorScreen voice setup', () => {
 
     expect(alertSpy).toHaveBeenCalledWith(
       "Couldn't save your voice",
-      'Read a short script instead to teach OpenWhispr your voice.',
+      'Read a short script instead to teach Medwisper your voice.',
     );
     expect(queryByText('Got it')).toBeNull();
     expect(getByTestId('thats-me-read-script')).toBeTruthy();
@@ -2257,7 +2257,7 @@ describe('NoteEditorScreen voice setup', () => {
     fireEvent.press(getByTestId('thats-me-10'));
 
     expect(alertSpy).toHaveBeenCalledWith(
-      "You've already taught OpenWhispr your voice",
+      "You've already taught Medwisper your voice",
       'Open it in Voice Profiles and choose Retrain Voice.',
     );
     // Reloading picks up the profile, which hides the banner.

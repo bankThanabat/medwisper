@@ -40,7 +40,7 @@ describe('getAccountDisplay', () => {
         },
         false,
       ),
-    ).toEqual({ initials: '?', name: 'OpenWhispr User', subtitle: 'No account yet' });
+    ).toEqual({ initials: '?', name: 'Medwisper User', subtitle: 'No account yet' });
   });
 });
 

@@ -66,7 +66,7 @@ describe('cleanupTranscript agentName', () => {
     await cleanupTranscript('hello there', { context: 'keyboard' });
 
     expect((mockProcessText.mock.calls[0][0] as Record<string, unknown>).agentName).toBe(
-      'OpenWhispr',
+      'Medwisper',
     );
   });
 
@@ -92,7 +92,7 @@ describe('a dictation that addresses the assistant by name', () => {
     mockActiveMode = mode;
     mockConfig = { cleanupEnabled: true, defaultMode: mode, ...settings };
 
-    await cleanupTranscript('hey OpenWhispr write an email to Sam', {
+    await cleanupTranscript('hey Medwisper write an email to Sam', {
       context: 'keyboard',
       cleanupRoute: { mode: 'openwhispr', scope: 'cleanup' },
     });
@@ -102,6 +102,6 @@ describe('a dictation that addresses the assistant by name', () => {
     expect(req.inferenceScope).toBe('cleanup');
     expect(req.inferenceRoute).toEqual({ mode: 'openwhispr', scope: 'cleanup' });
     expect(req.timeoutMs).toBe(CLEANUP_TIMEOUT_MS);
-    expect(req.agentName).toBe('OpenWhispr');
+    expect(req.agentName).toBe('Medwisper');
   });
 });

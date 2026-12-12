@@ -18,6 +18,7 @@ export interface SidebarItem<T extends string> {
   badge?: string;
   badgeVariant?: "default" | "new" | "update" | "dot";
   shortcut?: string;
+  expanded?: boolean;
 }
 
 interface SidebarModalProps<T extends string> {
@@ -67,6 +68,7 @@ export default function SidebarModal<T extends string>({
 
   const [isCompact, setIsCompact] = React.useState(false);
   const layoutValue = React.useMemo(() => ({ isCompact }), [isCompact]);
+  const [narrowRail, setNarrowRail] = React.useState(false);
   const observerRef = React.useRef<ResizeObserver | null>(null);
 
   const attachContent = React.useCallback(
@@ -91,6 +93,7 @@ export default function SidebarModal<T extends string>({
     const observer = new ResizeObserver((entries) => {
       const width = entries[0]?.contentRect.width ?? 0;
       setIsCompact(width > 0 && width < 960);
+      setNarrowRail(width > 0 && width < 720);
     });
     observer.observe(el);
     observerRef.current = observer;
@@ -131,7 +134,7 @@ export default function SidebarModal<T extends string>({
     );
   };
 
-  const actualSidebarWidth = isCompact ? "w-12" : sidebarWidth;
+  const actualSidebarWidth = narrowRail ? "w-12" : sidebarWidth;
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
@@ -170,7 +173,7 @@ export default function SidebarModal<T extends string>({
         >
           <div className="relative h-full max-h-[85vh] overflow-hidden">
             <div className="absolute end-4 top-4 z-20 flex items-center gap-2">
-              {notice && isCompact && (
+              {notice && narrowRail && (
                 <InfoBox title={notice.description} className="rounded-md p-1.25 text-brand-solid">
                   {notice.icon}
                   <span className="sr-only">{notice.description}</span>
@@ -190,12 +193,14 @@ export default function SidebarModal<T extends string>({
                 className={`${actualSidebarWidth} shrink-0 border-e border-default/70 dark:border-default flex flex-col bg-surface-secondary transition-[width] duration-200 ease-out`}
               >
                 {/* Identity / custom header */}
-                {(isCompact ? compactHeader : header) && (
-                  <div className={isCompact ? "flex justify-center px-1.5 pt-4" : "px-4 pt-5 pb-1"}>
-                    {isCompact ? compactHeader : header}
+                {(narrowRail ? compactHeader : header) && (
+                  <div
+                    className={narrowRail ? "flex justify-center px-1.5 pt-4" : "px-4 pt-5 pb-1"}
+                  >
+                    {narrowRail ? compactHeader : header}
                   </div>
                 )}
-                {notice && !isCompact && (
+                {notice && !narrowRail && (
                   <div className="flex justify-center px-4 pb-1">
                     <span
                       aria-hidden="true"
@@ -212,12 +217,12 @@ export default function SidebarModal<T extends string>({
                 {/* Navigation */}
                 <nav
                   className={`relative flex-1 pb-2 overflow-y-auto ${
-                    isCompact ? (compactHeader ? "px-1.5 pt-2" : "px-1.5 pt-4") : "px-2 pt-3"
+                    narrowRail ? (compactHeader ? "px-1.5 pt-2" : "px-1.5 pt-4") : "px-2 pt-3"
                   }`}
                 >
                   {groupedItems.map((group, groupIndex) => (
                     <div key={groupIndex} className={groupIndex > 0 ? "mt-4" : ""}>
-                      {!isCompact && group.label && (
+                      {!narrowRail && group.label && (
                         <div className="px-2 pb-1">
                           <span className="text-[11px] font-medium text-secondary/70 dark:text-secondary/65">
                             {group.label}
@@ -234,25 +239,26 @@ export default function SidebarModal<T extends string>({
                               key={item.id}
                               data-section-id={item.id}
                               onClick={() => onSectionChange(item.id)}
-                              title={isCompact ? item.label : undefined}
-                              aria-label={isCompact ? item.label : undefined}
+                              aria-label={item.label}
                               aria-current={isActive ? "page" : undefined}
-                              className={`group relative w-full flex items-center text-start text-xs rounded-md transition-colors duration-100 outline-none ${
-                                isCompact ? "justify-center px-0 py-2" : "gap-2 px-2 py-1.5"
+                              aria-expanded={item.expanded}
+                              title={narrowRail ? item.label : undefined}
+                              className={`group relative w-full flex items-center text-start text-[13px] rounded-lg transition-colors duration-100 outline-none focus-visible:ring-2 focus-visible:ring-focus/50 ${
+                                narrowRail ? "justify-center px-0 py-2" : "gap-2.5 px-2.5 py-2"
                               } ${
                                 isActive
-                                  ? "text-primary bg-surface-tertiary"
+                                  ? "text-primary bg-brand-solid/10 dark:bg-brand-solid/15"
                                   : "text-secondary dark:text-primary/75 hover:text-primary hover:bg-state-hover"
                               }`}
                             >
                               <Icon
-                                className={`h-4 w-4 shrink-0 transition-colors duration-100 ${
+                                className={`h-4 w-4 shrink-0 motion-safe:transition-transform duration-150 ${item.expanded ? "rotate-90" : item.expanded === false ? "rtl:rotate-180" : ""} ${
                                   isActive
                                     ? "text-brand-solid"
                                     : "text-secondary/70 dark:text-primary/55 group-hover:text-primary/80"
                                 }`}
                               />
-                              {!isCompact && (
+                              {!narrowRail && (
                                 <>
                                   <span
                                     className={`flex-1 truncate leading-tight ${isActive ? "font-medium" : "font-normal"}`}
@@ -270,7 +276,7 @@ export default function SidebarModal<T extends string>({
                                   )}
                                 </>
                               )}
-                              {isCompact && item.badgeVariant === "dot" && (
+                              {narrowRail && item.badgeVariant === "dot" && (
                                 <span className="absolute top-1.5 end-1.5 h-1.5 w-1.5 rounded-full bg-brand-solid" />
                               )}
                             </button>
@@ -285,12 +291,12 @@ export default function SidebarModal<T extends string>({
                 {version && (
                   <div
                     className={`border-t border-default/70 dark:border-default ${
-                      isCompact ? "flex justify-center py-2.5" : "px-3 py-2.5"
+                      narrowRail ? "flex justify-center py-2.5" : "px-3 py-2.5"
                     }`}
                   >
                     <div className="flex items-center gap-1.5">
                       <div className="h-1 w-1 rounded-full bg-green-solid/60" />
-                      {!isCompact && (
+                      {!narrowRail && (
                         <span
                           dir="ltr"
                           className="text-xs text-secondary/70 tabular-nums tracking-wide"
@@ -304,7 +310,7 @@ export default function SidebarModal<T extends string>({
               </div>
 
               {/* Main Content */}
-              <div className="flex-1 overflow-y-auto bg-surface-primary">
+              <div className="min-w-0 flex-1 overflow-y-auto bg-surface-primary">
                 <SettingsLayoutProvider value={layoutValue}>
                   {/* The close button (and compact notice badge) float over this column's top corner
                       (top-4, 26px tall); pt-[22px] centres a text-xs heading (line-height 1.15) on that row. */}

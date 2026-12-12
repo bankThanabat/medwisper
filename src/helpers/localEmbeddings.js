@@ -1,5 +1,6 @@
 const fs = require("fs");
 const os = require("os");
+const { homeCachePath } = require("./homeCache");
 const path = require("path");
 const debugLogger = require("./debugLogger");
 const onnxWorkerClient = require("./onnxWorkerClient");
@@ -15,13 +16,7 @@ class LocalEmbeddings {
   }
 
   _resolveModelDir() {
-    const cacheDir = path.join(
-      os.homedir(),
-      ".cache",
-      "openwhispr",
-      "embedding-models",
-      MODEL_SUBDIR
-    );
+    const cacheDir = homeCachePath(os.homedir(), "embedding-models", MODEL_SUBDIR);
 
     if (process.resourcesPath) {
       const bundled = path.join(process.resourcesPath, "bin", MODEL_SUBDIR);

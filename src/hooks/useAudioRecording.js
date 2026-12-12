@@ -426,19 +426,12 @@ export const useAudioRecording = (toast, options = {}) => {
           audioManagerRef.current.beginToneStyleCapture();
         }
 
-        // Retry STT config fetch if it wasn't loaded on mount (e.g. auth wasn't ready),
-        // and refresh a copy older than its TTL so a server-side rollout change
-        // reaches a long-running app. Await it only when it can change the start
-        // decision (no config yet, signed-in OpenWhispr-cloud streaming); for
-        // local STT or a signed-out session the fetch stalls on auth resolution
-        // and would delay the mic open (#1673). A stale-but-present copy is
-        // refreshed in the background and this recording keeps the old decision.
-        if (audioManagerRef.current.isSttConfigStale()) {
-          const hadConfig = Boolean(audioManagerRef.current.sttConfig);
-          const configFetch = loadSttConfig(audioManagerRef.current);
-          if (!hadConfig && needsSttConfigBeforeStart(getSettings())) {
-            await configFetch;
-          }
+        // Only hosted dictation uses the account's streaming configuration.
+        // Retry an initial miss, but refresh an expired copy in the background.
+        if (needsSttConfigBeforeStart(getSettings()) && manager.isSttConfigStale()) {
+          const hadConfig = Boolean(manager.sttConfig);
+          const configFetch = loadSttConfig(manager);
+          if (!hadConfig) await configFetch;
         }
         if (!current()) return false;
 
@@ -1503,6 +1496,7 @@ export const useAudioRecording = (toast, options = {}) => {
       DICTATION_INFERENCE_SCOPES
     );
     const loadAndWarmSttConfig = (warmOptions) => {
+      if (!needsSttConfigBeforeStart(getSettings())) return;
       const manager = audioManagerRef.current;
       loadSttConfig(manager).then((installed) => {
         // A warm redials the stream, so it is skipped while a dictation runs or

@@ -29,7 +29,7 @@ function fixture(fn) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hyprland-config-test-"));
   const config = {
     path: path.join(dir, "hyprland.lua"),
-    bindsPath: path.join(dir, "openwhispr-binds.lua"),
+    bindsPath: path.join(dir, "medwisper-binds.lua"),
     format: "lua",
   };
   try {

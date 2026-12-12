@@ -830,7 +830,7 @@ export function useKeyboardHandoff(
         ? `?source=keyboard-intent&hostBundle=${encodeURIComponent(hostBundle)}`
         : '?source=keyboard-intent';
       handleUrl(
-        `openwhispr://${KEYBOARD_DICTATION_ROUTE}${params}${agent ? '&intent=agent-recording' : ''}`,
+        `medwisper://${KEYBOARD_DICTATION_ROUTE}${params}${agent ? '&intent=agent-recording' : ''}`,
       );
     };
 

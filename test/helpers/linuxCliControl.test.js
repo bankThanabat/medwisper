@@ -127,7 +127,7 @@ test("linux-launcher.js bash wrapper intercepts control flags via dbus-send with
   });
   assert.equal(ok.status, 0);
   assert.equal(fs.existsSync(electronLog), false, "Electron binary must not spawn on fast-path");
-  assert.match(fs.readFileSync(dbusLog, "utf8"), /com\.openwhispr\.App\.Toggle\b/);
+  assert.match(fs.readFileSync(dbusLog, "utf8"), /com\.medwisper\.App\.Toggle\b/);
 
   // AppImage AppRun and NixOS wrappers prepend --no-sandbox before user flags.
   fs.unlinkSync(dbusLog);
@@ -141,7 +141,7 @@ test("linux-launcher.js bash wrapper intercepts control flags via dbus-send with
   );
   assert.equal(appImageFastPath.status, 0);
   assert.equal(fs.existsSync(electronLog), false);
-  assert.match(fs.readFileSync(dbusLog, "utf8"), /com\.openwhispr\.App\.StartDictation\b/);
+  assert.match(fs.readFileSync(dbusLog, "utf8"), /com\.medwisper\.App\.StartDictation\b/);
 
   // Distros without dbus-send or gdbus (e.g. minimal Fedora/NixOS) fall back to busctl.
   const busctlDir = path.join(dir, "busctl-only");
@@ -157,14 +157,14 @@ test("linux-launcher.js bash wrapper intercepts control flags via dbus-send with
     encoding: "utf8",
   });
   assert.equal(busctlRes.status, 0);
-  assert.match(fs.readFileSync(busctlLog, "utf8"), /com\.openwhispr\.App CancelDictation\b/);
+  assert.match(fs.readFileSync(busctlLog, "utf8"), /com\.medwisper\.App CancelDictation\b/);
 
   const notRunning = spawnSync("/bin/bash", [launcherPath, "--stop-dictation"], {
     env: { ...env, FAIL_DBUS: "1", PATH: `${binDir}:/nonexistent` },
     encoding: "utf8",
   });
   assert.equal(notRunning.status, 1);
-  assert.match(notRunning.stderr, /OpenWhispr is not running/);
+  assert.match(notRunning.stderr, /Medwisper is not running/);
   assert.equal(fs.existsSync(electronLog), false);
 });
 

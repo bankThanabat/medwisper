@@ -4,7 +4,7 @@ import AVFoundation
 import UIKit
 import os.log
 
-private let log = Logger(subsystem: "com.gizmolabs.openwhispr", category: "PipTutorial")
+private let log = Logger(subsystem: "com.medwisper.app", category: "PipTutorial")
 
 // Outcomes `start` resolves with. Anything but `started` means no overlay is showing;
 // JS reports the unexpected ones so a silent failure shows up in Sentry.

@@ -1,5 +1,5 @@
-const PRODUCTION_BUNDLE_ID = 'com.gizmolabs.openwhispr';
-const DEVELOPMENT_BUNDLE_ID = 'com.gizmolabs.openwhispr.dev';
+const PRODUCTION_BUNDLE_ID = 'com.medwisper.app';
+const DEVELOPMENT_BUNDLE_ID = 'com.medwisper.app.dev';
 
 function firstNonEmpty(...values) {
   return values.find((value) => typeof value === 'string' && value.trim().length > 0)?.trim();
@@ -40,11 +40,11 @@ function resolveOpenWhisprEnvironment() {
   );
   const scheme = firstNonEmpty(
     process.env.OPENWHISPR_SCHEME,
-    isDevelopment ? 'openwhispr-dev' : 'openwhispr',
+    isDevelopment ? 'medwisper-dev' : 'medwisper',
   );
   const displayName = firstNonEmpty(
     process.env.OPENWHISPR_DISPLAY_NAME,
-    isDevelopment ? 'OpenWhispr Dev' : 'OpenWhispr',
+    isDevelopment ? 'Medwisper Dev' : 'Medwisper',
   );
   const keyboardDisplayName = firstNonEmpty(
     process.env.OPENWHISPR_KEYBOARD_DISPLAY_NAME,

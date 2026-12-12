@@ -22,6 +22,7 @@ export const AGENT_LLM_TABS = new Set<LlmTab>(["dictationAgent", "chatIntelligen
 
 // Record guarantees compile-time exhaustiveness whenever SettingsSectionType grows.
 const SECTION_SET: Record<SettingsSectionType, true> = {
+  dictation: true,
   account: true,
   general: true,
   toneStyle: true,
@@ -169,7 +170,7 @@ export function createSettingsNavigationStore(
       const current = get();
       if (!request && current.section !== null) return;
       if (request) onNamedNavigation?.();
-      set(prepare(current, request || "account", subTab));
+      set(prepare(current, request || "dictation", subTab));
       get().persistCurrentTab();
     },
     setSettingsOpen: (open) => {

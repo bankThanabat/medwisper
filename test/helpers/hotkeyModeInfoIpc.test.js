@@ -150,7 +150,7 @@ for (const [desktop, backend] of Object.entries(DESKTOP_BACKENDS)) {
 }
 
 // GNOME holds only through its GlobalShortcuts portal, which has nothing to do
-// with OpenWhispr's own key listener.
+// with Medwisper's own key listener.
 test("GNOME without the shortcuts portal names the portal, not the key listener", async () => {
   const info = await hotkeyModeInfo({
     useGnome: true,
@@ -190,7 +190,7 @@ test("Windows without its key listener reports Hold unavailable", async () => {
   );
 
   assert.equal(info.supportsPushToTalk, false);
-  assert.equal(info.pushToTalkUnavailableReason, "OpenWhispr's key listener isn't available.");
+  assert.equal(info.pushToTalkUnavailableReason, "Medwisper's key listener isn't available.");
   assert.equal(info.linuxInputAccessDenied, false);
 });
 

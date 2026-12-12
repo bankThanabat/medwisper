@@ -363,7 +363,7 @@ test("a failed import that can't be restored deletes its claimed plaintext", asy
 
 test("enterprise audio deep links carry references only and never credentials or arbitrary endpoints", () => {
   const url =
-    "openwhispr://enterprise-audio-test?workspaceId=11111111-2222-4333-8444-555555555555&provider=openai-compatible";
+    "medwisper://enterprise-audio-test?workspaceId=11111111-2222-4333-8444-555555555555&provider=openai-compatible";
   assert.deepEqual(parseEnterpriseAudioDeepLink(url), {
     workspaceId: "11111111-2222-4333-8444-555555555555",
     provider: "openai-compatible",
@@ -373,7 +373,8 @@ test("enterprise audio deep links carry references only and never credentials or
     url + "&endpoint=https://evil.test",
     url + "&provider=azure",
     url + "#secret",
-    url.replace("openwhispr:", "https:"),
+    url.replace("medwisper:", "https:"),
+    url.replace("medwisper:", "openwhispr:"),
     url.replace("openai-compatible", "bedrock"),
   ])
     assert.equal(parseEnterpriseAudioDeepLink(invalid), null);

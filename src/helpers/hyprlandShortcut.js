@@ -60,11 +60,11 @@ const VALID_HOTKEY_PATTERN =
   /^((CommandOrControl|CmdOrCtrl|Control|Ctrl|Alt|Option|Shift|Super|Meta|Win|Command|Cmd)(\+(CommandOrControl|CmdOrCtrl|Control|Ctrl|Alt|Option|Shift|Super|Meta|Win|Command|Cmd))*(\+)?)?(F([1-9]|1[0-9]|2[0-4])|[A-Za-z0-9]|Space|Escape|Tab|Backspace|Delete|Insert|Home|End|PageUp|PageDown|ArrowUp|ArrowLeft|ArrowDown|ArrowRight|Enter|PrintScreen|ScrollLock|Pause|Backquote|`|,|\.|\/|-|=|;|'|\[|\]|\\|<|Plus)?$/i;
 
 const BINDS_FILENAMES = {
-  conf: "openwhispr-binds.conf",
-  lua: "openwhispr-binds.lua",
+  conf: "medwisper-binds.conf",
+  lua: "medwisper-binds.lua",
 };
 const MANAGED_HEADER_TEXT = [
-  "OpenWhispr keybinds (managed automatically)",
+  "Medwisper keybinds (managed automatically)",
   "If you delete this file, also remove the matching load line from your Hyprland config.",
 ];
 const MANAGED_HEADER_VARIANTS = new Set([

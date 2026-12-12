@@ -286,12 +286,19 @@ export async function authContextFetch(
   input: RequestInfo | URL,
   init?: RequestInit
 ): Promise<Response> {
-  await assertAuthRequestCurrent(init);
+  const state = await assertAuthRequestCurrent(init);
+  const getSession = isGetSessionRequest((init ?? {}) as AuthRequest);
+  // Desktop requests omit cookies. With no saved token there is no session to
+  // look up, so local setup can start without contacting the account server.
+  if (getSession && !state.token) {
+    init?.signal?.throwIfAborted();
+    return Response.json(null);
+  }
   let response: Response | undefined;
   try {
     response = await globalThis.fetch(input, { ...init, credentials: "omit" });
     // Fetch resolves at headers; a broken session body must fence the lease too.
-    if (isGetSessionRequest((init ?? {}) as AuthRequest)) {
+    if (getSession) {
       const body = await response.clone().text();
       if (response.ok) {
         if (!isSessionAnswer(body)) {
@@ -320,7 +327,7 @@ export async function authContextFetch(
     await assertAuthRequestCurrent(init);
     // Better Auth cancels a session request whenever it starts another one: a
     // cancelled request says nothing about the server.
-    if (isGetSessionRequest((init ?? {}) as AuthRequest) && !init?.signal?.aborted) {
+    if (getSession && !init?.signal?.aborted) {
       if (response?.status === 401) {
         await handleAuthRequestError({ request: init as AuthRequest, response });
       } else {

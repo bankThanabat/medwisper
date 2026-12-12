@@ -7,35 +7,60 @@ import {
   migrateLegacyOnboardingStep,
   parseOnboardingSession,
   type OnboardingAuthPath,
+  type OnboardingEntry,
   type OnboardingSession,
   type OnboardingSetupMode,
   type OnboardingStepId,
 } from "./flow";
 
-function readInitialSession(): OnboardingSession {
-  if (typeof window === "undefined") return createOnboardingSession();
+function readInitialSession(entry: OnboardingEntry): OnboardingSession {
+  if (typeof window === "undefined") return createOnboardingSession(entry);
 
   const stored = parseOnboardingSession(localStorage.getItem(ONBOARDING_SESSION_KEY));
-  if (stored) return stored;
-
-  const session = createOnboardingSession();
-  session.currentStepId = migrateLegacyOnboardingStep(
-    localStorage.getItem(LEGACY_ONBOARDING_STEP_KEY)
-  );
-  if (localStorage.getItem("authenticationSkipped") === "true") {
-    session.authPath = "guest";
-  } else if (session.currentStepId !== "auth") {
-    // A legacy save mid-flow means the auth step was already behind the user.
-    // Left null, getOnboardingRoute returns ["auth"] and the reconcile clamp
-    // overwrites the migrated step before anything can restore it — the one
-    // group the legacy map exists for would always restart from scratch.
-    session.authPath = "account";
+  if (stored) {
+    if (entry === "auth") return stored;
+    // Upgrade an unfinished welcome screen before the first render. Neither
+    // a reload nor Back should expose the old account form to a guest.
+    if (stored.currentStepId === "auth") return createOnboardingSession();
+    // Older guest routes went straight from permissions to the shortcut.
+    // Offer languages once without losing a confirmed key or a download.
+    const missedLanguages =
+      (stored.currentStepId === "dictation-hotkey" || stored.currentStepId === "setup-choice") &&
+      !stored.history.includes("languages") &&
+      localStorage.getItem("spokenLanguages") === null;
+    return {
+      ...stored,
+      authPath: "guest",
+      currentStepId: missedLanguages ? "languages" : stored.currentStepId,
+      history: stored.history.filter((step) =>
+        missedLanguages ? step === "permissions" : step !== "auth"
+      ),
+      setupMode: stored.setupMode === "cloud" ? null : stored.setupMode,
+    };
   }
+
+  const session = createOnboardingSession(entry);
+  const legacy = migrateLegacyOnboardingStep(localStorage.getItem(LEGACY_ONBOARDING_STEP_KEY));
+  if (legacy === "auth") return session;
+  session.currentStepId = legacy;
+  session.authPath =
+    entry === "guest" || localStorage.getItem("authenticationSkipped") === "true"
+      ? "guest"
+      : "account";
   return session;
 }
 
-export function useOnboardingSession() {
-  const [session, setSession] = useState<OnboardingSession>(readInitialSession);
+export function useOnboardingSession({
+  localOnly,
+  isSignedIn,
+  requireSignIn,
+}: {
+  localOnly: boolean;
+  isSignedIn: boolean;
+  requireSignIn: boolean;
+}) {
+  const entry = localOnly || (!isSignedIn && !requireSignIn) ? "guest" : "auth";
+  const [session, setSession] = useState<OnboardingSession>(() => readInitialSession(entry));
 
   useEffect(() => {
     localStorage.setItem(ONBOARDING_SESSION_KEY, JSON.stringify(session));

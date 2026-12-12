@@ -1,3 +1,5 @@
+export const DEFAULT_AGENT_NAME = "Medwisper";
+
 function findStoredWord(words, word) {
   const needle = word.toLowerCase();
   return words.find((w) => typeof w === "string" && w.trim().toLowerCase() === needle);

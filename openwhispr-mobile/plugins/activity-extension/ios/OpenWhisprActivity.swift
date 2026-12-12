@@ -130,7 +130,7 @@ struct RecordingLockScreenView: View {
     HStack(spacing: 12) {
       BrandBadge(size: 40)
       VStack(alignment: .leading, spacing: 2) {
-        Text("OpenWhispr")
+        Text("Medwisper")
           .font(.system(size: 15, weight: .semibold))
           .foregroundColor(.white)
         if state.phase == .recording {
@@ -250,7 +250,7 @@ struct RecordingLiveActivity: Widget {
         HStack(spacing: 10) {
           BrandBadge(size: 34)
           VStack(alignment: .leading, spacing: 1) {
-            Text("OpenWhispr")
+            Text("Medwisper")
               .font(.system(size: 14, weight: .semibold))
               .foregroundColor(.white)
               .lineLimit(1)

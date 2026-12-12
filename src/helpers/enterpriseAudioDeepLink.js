@@ -1,4 +1,5 @@
-function parseEnterpriseAudioDeepLink(value, protocol = "openwhispr") {
+const { PRODUCTION_PROTOCOL } = require("./desktopProtocol");
+function parseEnterpriseAudioDeepLink(value, protocol = PRODUCTION_PROTOCOL) {
   try {
     const url = new URL(value);
     if (

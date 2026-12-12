@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const Module = require("node:module");
 
 process.env.NODE_ENV = "test";
+process.env.MEDWISPER_ENABLE_AUTO_UPDATE = "1";
 
 const updaterModulePath = require.resolve("../../src/updater.js");
 const originalLoad = Module._load;
@@ -87,6 +88,35 @@ afterEach(() => {
   setPlatform(originalPlatform);
   if (originalAppImage === undefined) delete process.env.APPIMAGE;
   else process.env.APPIMAGE = originalAppImage;
+});
+
+test("until Medwisper publishes a release, the updater reads no feed and reports no update", async (t) => {
+  delete process.env.MEDWISPER_ENABLE_AUTO_UPDATE;
+  t.after(() => {
+    process.env.MEDWISPER_ENABLE_AUTO_UPDATE = "1";
+  });
+  t.mock.timers.enable({ apis: ["setTimeout", "setInterval"] });
+  const autoUpdater = makeAutoUpdater();
+  let feedSet = false;
+  autoUpdater.setFeedURL = () => {
+    feedSet = true;
+  };
+  const manager = createUpdateManager(autoUpdater);
+  manager.setAutoUpdatesEnabled(true);
+
+  manager.checkForUpdatesOnStartup();
+  t.mock.timers.tick(PERIODIC_INTERVAL_MS);
+  const check = await manager.checkForUpdates();
+  const download = await manager.downloadUpdate();
+  const install = await manager.installUpdate();
+
+  assert.equal(feedSet, false);
+  assert.equal(autoUpdater.calls, 0);
+  assert.equal(autoUpdater.downloads, 0);
+  assert.deepEqual(check, { updateAvailable: false, message: "Updates are not available yet" });
+  assert.deepEqual(download, { success: false, message: "Updates are not available yet" });
+  assert.deepEqual(install, { success: false, message: "Updates are not available yet" });
+  manager.cleanup();
 });
 
 test("startup and periodic checks run whether or not automatic updates are on", async (t) => {

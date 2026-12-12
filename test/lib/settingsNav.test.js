@@ -19,16 +19,17 @@ test("signed out shows no workspace group", async () => {
 
   assert.deepEqual(ids(nav, "workspace"), []);
   assert.deepEqual(ids(nav), [
+    "dictation",
+    "privacyData",
     "account",
+    "help",
     "general",
     "toneStyle",
     "hotkeys",
     "plansBilling",
     "speechToText",
     "llms",
-    "privacyData",
     "system",
-    "help",
   ]);
 });
 
@@ -82,7 +83,10 @@ test("admin sees Developer last in the workspace group", async () => {
   assert.deepEqual(
     nav.map((entry) => entry.group),
     [
-      "account",
+      "everyday",
+      "everyday",
+      "everyday",
+      "everyday",
       "account",
       "account",
       "account",
@@ -93,8 +97,6 @@ test("admin sees Developer last in the workspace group", async () => {
       "workspace",
       "aiModels",
       "aiModels",
-      "system",
-      "system",
       "system",
     ]
   );
@@ -127,7 +129,6 @@ test("Tone & Style sits right after Preferences", async () => {
 
   assert.equal(nav[nav.indexOf("general") + 1], "toneStyle");
   assert.deepEqual(ids(buildSettingsNav(SIGNED_IN_MEMBER), "account"), [
-    "account",
     "general",
     "toneStyle",
     "hotkeys",
@@ -199,7 +200,7 @@ test("legacy AI aliases still resolve", async () => {
   assert.equal(resolveSettingsSection("transcription", nav), "speechToText");
   assert.equal(resolveSettingsSection("permissions", nav), "privacyData");
   assert.equal(resolveSettingsSection("plansBilling", nav), "plansBilling");
-  assert.equal(resolveSettingsSection(undefined, nav), "account");
+  assert.equal(resolveSettingsSection(undefined, nav), "dictation");
   assert.equal(resolveSettingsSection("noSuchSection", nav), "account");
   assert.equal(LEGACY_SUB_TAB.agentMode, "chatIntelligence");
 });
@@ -236,7 +237,7 @@ test("a workspace billing target resolves to the plansBilling section", async ()
   );
 });
 
-test("Get help is the last system page for everyone, and old support links land on it", async () => {
+test("everyday settings stay focused on dictation for everyone, including support links", async () => {
   const { buildSettingsNav, resolveSettingsSection } = await load();
 
   for (const input of [
@@ -244,7 +245,7 @@ test("Get help is the last system page for everyone, and old support links land 
     SIGNED_IN_MEMBER,
   ]) {
     const nav = buildSettingsNav(input);
-    assert.equal(nav.at(-1).id, "help");
+    assert.deepEqual(ids(nav, "everyday"), ["dictation", "privacyData", "account", "help"]);
     for (const requested of ["help", "support", "feedback"]) {
       assert.equal(resolveSettingsSection(requested, nav), "help");
     }

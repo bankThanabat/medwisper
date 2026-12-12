@@ -90,7 +90,7 @@ test("parseCosmicShortcutsRon parses pretty multi-line RON, comments, raw string
             description: Some(r#"Launch "custom" terminal; modifiers: [Alt], key: "x""#),
         ): Spawn("cosmic-term --class=dev"),
         (modifiers: [Super], key: Some(")")): Spawn("paren-tool"),
-        (modifiers: [Super, Ctrl]): Spawn("dbus-send --session --type=method_call --dest=com.openwhispr.App /com/openwhispr/App com.openwhispr.App.Toggle"),
+        (modifiers: [Super, Ctrl]): Spawn("dbus-send --session --type=method_call --dest=com.medwisper.App /com/medwisper/App com.medwisper.App.Toggle"),
     }
   `;
 
@@ -171,15 +171,15 @@ test("registerKeybinding preserves user entries, checks system defaults unless D
     const reparsed = parseCosmicShortcutsRon(written);
     assert.equal(reparsed.valid, true);
     assert.deepEqual(reparsed.directives, ["#![enable(implicit_some)]"]);
-    // All 3 user entries (Disable tombstone + my-script + user open-whispr CLI shortcut) and both OpenWhispr slots are present.
+    // All 3 user entries (Disable tombstone + my-script + user open-whispr CLI shortcut) and both Medwisper slots are present.
     assert.equal(reparsed.entries.length, 5);
     assert.match(written, /#!\[enable\(implicit_some\)\]/);
     assert.match(written, /my-script/);
     assert.match(written, /open-whispr --start-dictation/);
     assert.match(written, /Disable/);
-    assert.match(written, /com\.openwhispr\.App\.Toggle\b/);
-    assert.match(written, /busctl --user --expect-reply=no call com\.openwhispr\.App/);
-    assert.match(written, /com\.openwhispr\.App\.ToggleVoiceAgent\b/);
+    assert.match(written, /com\.medwisper\.App\.Toggle\b/);
+    assert.match(written, /busctl --user --expect-reply=no call com\.medwisper\.App/);
+    assert.match(written, /com\.medwisper\.App\.ToggleVoiceAgent\b/);
 
     // Unregister dictation and voiceAgent -> only the user's original 3 entries remain.
     assert.equal(await manager.unregisterKeybinding("dictation"), true);

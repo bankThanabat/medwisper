@@ -15,6 +15,7 @@ const managed = (mode) => ({ success: true, managed: true, policy: { updates: { 
 
 beforeEach((t) => {
   process.env.NODE_ENV = "test";
+  process.env.MEDWISPER_ENABLE_AUTO_UPDATE = "1";
   Object.defineProperty(process, "platform", { value: "darwin", configurable: true });
   t.mock.method(console, "log", () => {});
   t.mock.method(console, "error", () => {});

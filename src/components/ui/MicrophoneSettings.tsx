@@ -22,6 +22,7 @@ interface AudioDevice {
 }
 
 interface MicrophoneSettingsProps {
+  deviceOnly?: boolean;
   microphoneSelectionMode: "system" | "built-in" | "specific";
   selectedMicDeviceId: string;
   selectedMicDeviceLabel: string;
@@ -32,6 +33,7 @@ interface MicrophoneSettingsProps {
 }
 
 export const MicrophoneSettings: React.FC<MicrophoneSettingsProps> = ({
+  deviceOnly = false,
   microphoneSelectionMode,
   selectedMicDeviceId,
   selectedMicDeviceLabel,
@@ -238,24 +240,26 @@ export const MicrophoneSettings: React.FC<MicrophoneSettingsProps> = ({
         </div>
       )}
 
-      <SettingsRow
-        label={t("microphoneSettings.warmHold.label")}
-        description={t("microphoneSettings.warmHold.description")}
-      >
-        <select
-          className={`${SELECT_CLASS} w-40`}
-          aria-label={t("microphoneSettings.warmHold.label")}
-          value={micWarmHoldSeconds}
-          onChange={(event) => onMicWarmHoldSecondsChange(Number(event.target.value))}
+      {!deviceOnly && (
+        <SettingsRow
+          label={t("microphoneSettings.warmHold.label")}
+          description={t("microphoneSettings.warmHold.description")}
         >
-          {MIC_WARM_HOLD_CHOICES.map((seconds) => (
-            <option key={seconds} value={seconds}>
-              {t(`microphoneSettings.warmHold.options.${seconds}`)}
-            </option>
-          ))}
-        </select>
-      </SettingsRow>
-      {micWarmHoldSeconds > 0 && (
+          <select
+            className={`${SELECT_CLASS} w-40`}
+            aria-label={t("microphoneSettings.warmHold.label")}
+            value={micWarmHoldSeconds}
+            onChange={(event) => onMicWarmHoldSecondsChange(Number(event.target.value))}
+          >
+            {MIC_WARM_HOLD_CHOICES.map((seconds) => (
+              <option key={seconds} value={seconds}>
+                {t(`microphoneSettings.warmHold.options.${seconds}`)}
+              </option>
+            ))}
+          </select>
+        </SettingsRow>
+      )}
+      {!deviceOnly && micWarmHoldSeconds > 0 && (
         <p className="text-xs text-secondary">{t("microphoneSettings.warmHold.privacyNote")}</p>
       )}
     </div>

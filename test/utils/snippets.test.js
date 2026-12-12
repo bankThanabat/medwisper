@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const {
   expandSnippets,
   findSnippetTriggerRanges,
+  preservesSnippetExpansions,
   getDictionaryHintWords,
   getDictionaryHintTiers,
   getEffectiveDictionaryWords,
@@ -145,6 +146,50 @@ test("snippet dates follow the UI language, taking the system region only for th
   assert.equal(snippetLocale("zh-CN", "zh-TW"), "zh-CN");
   assert.equal(snippetLocale(null, "en-GB"), "en-GB");
   assert.equal(snippetLocale(null, ""), "en");
+});
+
+test("one Thai word inserts the saved headings once and keeps line breaks", () => {
+  const trigger = "แบบซักประวัติ";
+  const replacement =
+    "อาการสำคัญ:\nประวัติการเจ็บป่วยปัจจุบัน:\nประวัติโรคประจำตัว:\nประวัติแพ้ยา:";
+  const snippets = [{ trigger, replacement }];
+  assert.equal(expandSnippets(trigger, snippets), replacement);
+  assert.deepEqual(findSnippetTriggerRanges(trigger, snippets), [
+    { start: 0, end: trigger.length },
+  ]);
+  assert.equal(preservesSnippetExpansions(trigger, "ประวัติ", snippets), false);
+});
+
+test("Thai triggers respect punctuation in a mixed Thai and English note", () => {
+  const snippets = [
+    { trigger: "ซีบีซี", replacement: "CBC" },
+    { trigger: "อีเคจี", replacement: "EKG" },
+  ];
+  const note = "follow-up (ซีบีซี), อีเคจี วันนี้";
+  assert.equal(expandSnippets(note, snippets), "follow-up (CBC), EKG วันนี้");
+  const ranges = findSnippetTriggerRanges(note, snippets);
+  assert.deepEqual(
+    ranges.map(({ start, end }) => note.slice(start, end)),
+    ["ซีบีซี", "อีเคจี"]
+  );
+  assert.equal(preservesSnippetExpansions(note, "Follow-up ซีบีซี อีเคจี วันนี้.", snippets), true);
+  assert.equal(preservesSnippetExpansions(note, "อีเคจี ซีบีซี", snippets), false);
+});
+
+test("a Thai template trigger inside a longer word stays literal", () => {
+  const snippets = [{ trigger: "แบบซักประวัติ", replacement: "อาการสำคัญ:\nประวัติแพ้ยา:" }];
+  for (const text of [
+    "ขอแก้ไขแบบซักประวัติเดิม",
+    "แบบซักประวัติเดิม",
+    "แก้แบบซักประวัติ",
+    "แบบซักประวัติOPD",
+    "OPDแบบซักประวัติ",
+    "แบบซักประวัต",
+  ]) {
+    assert.equal(expandSnippets(text, snippets), text);
+    assert.deepEqual(findSnippetTriggerRanges(text, snippets), []);
+    assert.equal(preservesSnippetExpansions(text, "แบบซักประวัติ", snippets), false);
+  }
 });
 
 test("expands a trigger containing Turkish capital İ", () => {

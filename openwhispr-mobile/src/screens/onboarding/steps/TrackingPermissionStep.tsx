@@ -143,9 +143,9 @@ export function TrackingPermissionStep({
 
   return (
     <OnboardingShell
-      title="Help OpenWhispr grow"
+      title="Help Medwisper grow"
       titleAccent="grow"
-      subtitle="Allowing tracking helps us see which ads lead to installs and subscriptions, so we can invest more in improving OpenWhispr."
+      subtitle="Allowing tracking helps us see which ads lead to installs and subscriptions, so we can invest more in improving Medwisper."
       ctaLabel="Continue"
       ctaLoading={requesting}
       onCta={handleContinue}

@@ -80,7 +80,12 @@ async function createRouterHarness(t, initialStorage = {}) {
       "/components/OnboardingFlow.tsx": `
         import { useOnboardingSession } from "/components/onboarding/useOnboardingSession.ts";
         export default function OnboardingFlow() {
-          const { session } = useOnboardingSession();
+          const { auth, policy } = globalThis.__appRouterOnboardingTest;
+          const { session } = useOnboardingSession({
+            localOnly: policy.localOnly,
+            isSignedIn: auth.isSignedIn,
+            requireSignIn: policy.requireSignIn,
+          });
           return "onboarding:" + session.currentStepId;
         }
       `,
@@ -133,6 +138,77 @@ test("the control panel requests note-file recovery once device policy is ready"
   await render();
   await render();
   assert.deepEqual(noteFilesRequests, [[true, "/tmp/note-exports", { startup: true }]]);
+});
+
+for (const localOnly of [false, true]) {
+  test(`first launch opens permissions with no login history (localOnly=${localOnly})`, async (t) => {
+    const { container, storage, flow, render, policy } = await createRouterHarness(t);
+    Object.assign(policy, { requireSignIn: false, localOnly });
+    await render();
+    const session = flow.parseOnboardingSession(storage.getItem(flow.ONBOARDING_SESSION_KEY));
+    assert.equal(container.textContent, "onboarding:permissions");
+    assert.equal(session.authPath, "guest");
+    assert.deepEqual(session.history, []);
+    assert.equal(storage.getItem("onboardingCompleted"), null);
+  });
+}
+
+test("an unfinished login upgrades to local setup without keeping the email draft", async (t) => {
+  const { container, storage, flow, render, policy } = await createRouterHarness(t);
+  policy.requireSignIn = false;
+  const session = flow.createOnboardingSession("auth");
+  session.resume.auth.email = "example@example.test";
+  storage.setItem(flow.ONBOARDING_SESSION_KEY, JSON.stringify(session));
+  await render();
+  assert.equal(container.textContent, "onboarding:permissions");
+  assert.deepEqual(
+    flow.parseOnboardingSession(storage.getItem(flow.ONBOARDING_SESSION_KEY)),
+    flow.createOnboardingSession()
+  );
+});
+
+test("a guest who missed languages keeps the registered shortcut and cannot go back to login", async (t) => {
+  const { storage, flow, render, policy } = await createRouterHarness(t);
+  policy.requireSignIn = false;
+  const session = flow.createOnboardingSession();
+  session.currentStepId = "setup-choice";
+  session.history = ["auth", "permissions", "dictation-hotkey"];
+  session.resume.dictationHotkeyConfirmed = true;
+  storage.setItem(flow.ONBOARDING_SESSION_KEY, JSON.stringify(session));
+  await render();
+  const resumed = flow.parseOnboardingSession(storage.getItem(flow.ONBOARDING_SESSION_KEY));
+  assert.equal(resumed.currentStepId, "languages");
+  assert.deepEqual(resumed.history, ["permissions"]);
+  assert.equal(resumed.resume.dictationHotkeyConfirmed, true);
+});
+
+test("a guest download survives a restart without putting login in Back history", async (t) => {
+  const { storage, flow, render, policy } = await createRouterHarness(t);
+  policy.requireSignIn = false;
+  storage.setItem(
+    flow.ONBOARDING_SESSION_KEY,
+    JSON.stringify({
+      ...flow.createOnboardingSession(),
+      currentStepId: "local-setup",
+      setupMode: "local",
+      history: ["auth", "permissions", "dictation-hotkey", "setup-choice"],
+    })
+  );
+  await render();
+  const resumed = flow.parseOnboardingSession(storage.getItem(flow.ONBOARDING_SESSION_KEY));
+  assert.equal(resumed.currentStepId, "local-setup");
+  assert.deepEqual(resumed.history, ["permissions", "dictation-hotkey", "setup-choice"]);
+});
+
+test("a completed guest returns to the control panel without login", async (t) => {
+  const { container, policy, render } = await createRouterHarness(t, {
+    onboardingCompleted: "true",
+    authenticationSkipped: "true",
+    skipAuth: "true",
+  });
+  policy.requireSignIn = false;
+  await render();
+  assert.equal(container.textContent, "control-panel");
 });
 
 test("required first sign-in preserves onboarding across the OAuth reload", async (t) => {

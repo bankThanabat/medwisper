@@ -2,9 +2,8 @@ import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "./lib/utils";
 import { useUiLocale } from "../hooks/useUiLocale";
-import { Button } from "./ui/button";
 import { PAGE_CONTENT_WIDTH_CLASS } from "./ui/pageWidth";
-import { Loader2, Sparkles, X, Trash2, Archive } from "./icons";
+import { Loader2, Trash2, Archive } from "./icons";
 import TranscriptionItem from "./ui/TranscriptionItem";
 import ThemedEmptyIllustration from "./ui/ThemedEmptyIllustration";
 import DictationHotkeyHint from "./ui/DictationHotkeyHint";
@@ -18,18 +17,11 @@ import UpcomingMeetings from "./UpcomingMeetings";
 import { useSettingsStore } from "../stores/settingsStore";
 import { effectiveLocalHistoryEnabled } from "../stores/policyRules";
 import { usePolicyStore } from "../stores/policyStore";
-import { useToneStylePrompt } from "../hooks/useToneStylePrompt";
-import ToneStyleBanner from "./toneStyle/ToneStyleBanner";
-import ToneStyleSetupDialog from "./toneStyle/ToneStyleSetupDialog";
-import { turnOnDictationCleanup } from "./toneStyle/dictationCleanup";
 
 interface HistoryViewProps {
   history: TranscriptionItemType[];
   isLoading: boolean;
   hotkey: string;
-  aiCTADismissed: boolean;
-  setAiCTADismissed: (dismissed: boolean) => void;
-  useCleanupModel: boolean;
   copyToClipboard: (text: string) => void;
   deleteTranscription: (id: number) => void;
   clearAllTranscriptions: () => void;
@@ -46,9 +38,6 @@ function HistoryView({
   history,
   isLoading,
   hotkey,
-  aiCTADismissed,
-  setAiCTADismissed,
-  useCleanupModel,
   copyToClipboard,
   deleteTranscription,
   clearAllTranscriptions,
@@ -67,7 +56,6 @@ function HistoryView({
     effectiveLocalHistoryEnabled(policyState, personalDataRetentionEnabled)
   );
   const { events, isLoading: eventsLoading, isConnected } = useUpcomingEvents();
-  const toneStylePrompt = useToneStylePrompt();
   const firstName = userName?.trim().split(/\s+/)[0];
   const hasHistory = history.length > 0;
 
@@ -124,56 +112,6 @@ function HistoryView({
           t(hasHistory ? "controlPanel.history.welcomeBack" : "controlPanel.history.welcome")
         )}
       </h2>
-      {toneStylePrompt.showBanner && (
-        <ToneStyleBanner
-          cleanupEnabled={useCleanupModel}
-          onStart={() => {
-            if (!useCleanupModel) turnOnDictationCleanup();
-            toneStylePrompt.setDialogOpen(true);
-          }}
-          onDismiss={toneStylePrompt.dismissBanner}
-        />
-      )}
-      <ToneStyleSetupDialog
-        open={toneStylePrompt.dialogOpen}
-        onOpenChange={toneStylePrompt.setDialogOpen}
-        onOpenSettings={onOpenSettings}
-      />
-      {/* The Tone & Style banner offers to turn cleanup on itself. */}
-      {!useCleanupModel && !aiCTADismissed && !toneStylePrompt.showBanner && (
-        <div className="mb-3 relative rounded-lg border border-brand-solid/20 bg-brand-solid/5 dark:bg-brand-solid/10 p-3">
-          <button
-            onClick={() => {
-              localStorage.setItem("aiCTADismissed", "true");
-              setAiCTADismissed(true);
-            }}
-            aria-label={t("common.close")}
-            className="absolute top-2 end-2 p-1 rounded-sm text-secondary hover:text-primary hover:bg-state-hover transition-colors"
-          >
-            <X size={14} />
-          </button>
-          <div className="flex items-start gap-3 pe-6">
-            <div className="shrink-0 w-8 h-8 rounded-md bg-brand-solid/10 dark:bg-brand-solid/20 flex items-center justify-center">
-              <Sparkles size={16} className="text-brand-solid" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium text-primary mb-0.5">
-                {t("controlPanel.aiCta.title")}
-              </p>
-              <p className="text-xs text-secondary mb-2">{t("controlPanel.aiCta.description")}</p>
-              <Button
-                variant="default"
-                size="sm"
-                className="h-7 text-xs"
-                onClick={() => onOpenSettings("intelligence")}
-              >
-                {t("controlPanel.aiCta.enable")}
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
-
       <div className="flex gap-8">
         <div className="min-w-0 flex-1">
           {!dataRetentionEnabled && (
@@ -248,14 +186,18 @@ function HistoryView({
 
         {/* With history, drop the day cards by one date row (pt-2 + text-sm line + pb-2.5) so
             the first one lines up with the first transcription. */}
-        <div className={cn("hidden w-80 shrink-0 md:block", history.length > 0 && "pt-[2.375rem]")}>
-          <UpcomingMeetings
-            events={events}
-            isLoading={eventsLoading}
-            isConnected={isConnected}
-            onConnectCalendar={onOpenIntegrations}
-          />
-        </div>
+        {isConnected && (
+          <div
+            className={cn("hidden w-80 shrink-0 md:block", history.length > 0 && "pt-[2.375rem]")}
+          >
+            <UpcomingMeetings
+              events={events}
+              isLoading={eventsLoading}
+              isConnected={isConnected}
+              onConnectCalendar={onOpenIntegrations}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

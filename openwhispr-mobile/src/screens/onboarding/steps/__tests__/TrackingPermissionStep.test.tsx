@@ -111,11 +111,11 @@ describe('TrackingPermissionStep', () => {
     expect(mockGoNext).not.toHaveBeenCalled();
   });
 
-  it('omits the decorative OpenWhispr logo from the education content', async () => {
+  it('omits the decorative Medwisper logo from the education content', async () => {
     const { findByRole, queryByLabelText } = render(<TrackingPermissionStep />);
 
     expect(await findByRole('header')).toBeTruthy();
-    expect(queryByLabelText('OpenWhispr advertising measurement')).toBeNull();
+    expect(queryByLabelText('Medwisper advertising measurement')).toBeNull();
   });
 
   it.each(['authorized', 'denied'] as const)(

@@ -68,6 +68,7 @@ import { clearInsightsCache } from "../lib/insightsCache";
 import { usePermissions } from "../hooks/usePermissions";
 import { useSystemAudioPermission } from "../hooks/useSystemAudioPermission";
 import SystemUpdates from "./settings/SystemUpdates";
+import DictationSettings from "./settings/DictationSettings";
 import HotkeysSection from "./settings/HotkeysSection";
 import { getCachedPlatform } from "../utils/platform";
 import {
@@ -873,6 +874,7 @@ export default function SettingsPage({
   const registryVersion = useRegistryVersion();
   const navigationSection = useStore(navigation, (state) => state.section ?? "general");
   const activeSection = shownSection ?? navigationSection;
+  const openVocabulary = useStore(navigation, (state) => state.openVocabulary);
   // Stable children still isolate hidden panels from unrelated page renders.
   const speechPanels = useMemo(
     () => ({
@@ -1035,8 +1037,8 @@ export default function SettingsPage({
   const [retiredLocalModels, setRetiredLocalModels] = useState<Array<{ name: string }>>([]);
   const [cachePathHint, setCachePathHint] = useState(
     typeof navigator !== "undefined" && /Windows/i.test(navigator.userAgent)
-      ? "%USERPROFILE%\\.cache\\openwhispr"
-      : "~/.cache/openwhispr"
+      ? "%USERPROFILE%\\.cache\\medwisper"
+      : "~/.cache/medwisper"
   );
   useEffect(() => {
     if (activeSection !== "system") return;
@@ -2863,7 +2865,7 @@ export default function SettingsPage({
                           }),
                           desc: t("settingsPage.general.waylandPaste.guide.group.step2Desc", {
                             defaultValue:
-                              "Group changes only take effect after a new login session. Log out of your desktop and log back in, then reopen OpenWhispr.",
+                              "Group changes only take effect after a new login session. Log out of your desktop and log back in, then reopen Medwisper.",
                           }),
                         },
                       ],
@@ -3143,6 +3145,26 @@ EOF`,
           </div>
         );
 
+      case "dictation":
+        return (
+          <DictationSettings
+            onOpenDictionary={
+              openVocabulary
+                ? () => {
+                    navigation.getState().setSettingsOpen(false);
+                    openVocabulary("dictionary");
+                  }
+                : undefined
+            }
+          >
+            <HotkeysSection
+              active
+              dictationOnly
+              linuxPttAvailable={linuxPttAvailable}
+              showAlertDialog={showAlertDialog}
+            />
+          </DictationSettings>
+        );
       case "hotkeys":
       case "speechToText":
       case "llms":

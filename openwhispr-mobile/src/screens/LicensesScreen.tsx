@@ -86,7 +86,7 @@ export default function LicensesScreen() {
       contentContainerStyle={[readableColumn, { padding: 16, paddingBottom: 32 }]}
     >
       <Text className="mb-4 px-1 text-sm text-secondaryLabel">
-        OpenWhispr's on-device intelligence is built on these open models, libraries and language
+        Medwisper's on-device intelligence is built on these open models, libraries and language
         datasets.
       </Text>
 

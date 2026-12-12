@@ -126,7 +126,7 @@ test("SettingsHost routes opens and releases its main-process listeners", async 
     assert.equal(prevented, true);
     await flush();
   });
-  assert.equal(globalThis.__settingsModalProps.navigation.getState().section, "account");
+  assert.equal(globalThis.__settingsModalProps.navigation.getState().section, "dictation");
 
   await React.act(async () => globalThis.__settingsModalProps.onOpenChange(false));
   await React.act(async () => {
@@ -255,7 +255,7 @@ test("SettingsHost routes opens and releases its main-process listeners", async 
     await flush();
   });
   assert.equal(readyLog.filter((entry) => entry.value).length, 1);
-  assert.equal(stores.at(-1).getState().section, "account");
+  assert.equal(stores.at(-1).getState().section, "dictation");
   assert.deepEqual(
     acknowledgements.map((item) => item.requestId),
     [2, 3, 4, 5, 6, 7, 10]

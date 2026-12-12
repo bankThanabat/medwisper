@@ -11,7 +11,7 @@ const { describe, it, beforeEach, afterEach, mock } = require("node:test");
 describe("WhisperManager.getVadModelPath (#1208)", () => {
   const VAD_FILE = "ggml-silero-v5.1.2.bin";
   const originalPlatform = Object.getOwnPropertyDescriptor(process, "platform");
-  const originalResourcesPath = process.resourcesPath;
+  const originalResourcesPath = Object.getOwnPropertyDescriptor(process, "resourcesPath");
   const originalEnv = { ...process.env };
   const originalLoad = Module._load;
   const modelDirUtilsPath = require.resolve("../../src/helpers/modelDirUtils");
@@ -20,7 +20,7 @@ describe("WhisperManager.getVadModelPath (#1208)", () => {
   let cacheRoot;
 
   // A fresh modelDirUtils with a temp home, so getCacheRoot's one-time migration
-  // never moves the real ~/.cache/openwhispr.
+  // never moves the real ~/.cache/medwisper.
   function managerOn(platform) {
     Module._load = function loadWithElectronStub(request, parent, isMain) {
       if (request === "electron" && parent?.filename === modelDirUtilsPath) {
@@ -44,7 +44,11 @@ describe("WhisperManager.getVadModelPath (#1208)", () => {
     const dir = path.join(installDir, "resources", "bin", "whisper-vad");
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, VAD_FILE), "silero-weights");
-    process.resourcesPath = path.join(installDir, "resources");
+    // Electron defines resourcesPath as read-only, while Node leaves it unset.
+    Object.defineProperty(process, "resourcesPath", {
+      configurable: true,
+      value: path.join(installDir, "resources"),
+    });
     return path.join(dir, VAD_FILE);
   }
 
@@ -59,7 +63,7 @@ describe("WhisperManager.getVadModelPath (#1208)", () => {
     Module._load = originalLoad;
     Object.defineProperty(process, "platform", originalPlatform);
     if (originalResourcesPath === undefined) delete process.resourcesPath;
-    else process.resourcesPath = originalResourcesPath;
+    else Object.defineProperty(process, "resourcesPath", originalResourcesPath);
     process.env = { ...originalEnv };
     delete require.cache[modelDirUtilsPath];
     delete require.cache[whisperPath];
@@ -67,7 +71,7 @@ describe("WhisperManager.getVadModelPath (#1208)", () => {
   });
 
   it("copies the model into the cache root when the install path is not ASCII", () => {
-    installBundledVad(path.join(tempRoot, "Users", "Rémi", "Programs", "OpenWhispr"));
+    installBundledVad(path.join(tempRoot, "Users", "Rémi", "Programs", "Medwisper"));
 
     const vadPath = vadModelPathOn("win32");
 
@@ -76,7 +80,7 @@ describe("WhisperManager.getVadModelPath (#1208)", () => {
   });
 
   it("runs without VAD rather than pass the crashing path when the copy fails", () => {
-    installBundledVad(path.join(tempRoot, "Users", "Rémi", "Programs", "OpenWhispr"));
+    installBundledVad(path.join(tempRoot, "Users", "Rémi", "Programs", "Medwisper"));
     fs.mkdirSync(cacheRoot, { recursive: true });
     fs.writeFileSync(path.join(cacheRoot, "whisper-vad"), "not a directory");
 
@@ -84,7 +88,7 @@ describe("WhisperManager.getVadModelPath (#1208)", () => {
   });
 
   it("keeps the bundled model when a path whose only problem is a space can't be copied", () => {
-    const bundled = installBundledVad(path.join(tempRoot, "Program Files", "OpenWhispr"));
+    const bundled = installBundledVad(path.join(tempRoot, "Program Files", "Medwisper"));
     fs.mkdirSync(cacheRoot, { recursive: true });
     fs.writeFileSync(path.join(cacheRoot, "whisper-vad"), "not a directory");
 
@@ -92,7 +96,7 @@ describe("WhisperManager.getVadModelPath (#1208)", () => {
   });
 
   it("retries a failed copy on the next request", () => {
-    installBundledVad(path.join(tempRoot, "Users", "Rémi", "Programs", "OpenWhispr"));
+    installBundledVad(path.join(tempRoot, "Users", "Rémi", "Programs", "Medwisper"));
     const blocker = path.join(cacheRoot, "whisper-vad");
     fs.mkdirSync(cacheRoot, { recursive: true });
     fs.writeFileSync(blocker, "not a directory");
@@ -104,7 +108,7 @@ describe("WhisperManager.getVadModelPath (#1208)", () => {
   });
 
   it("never leaves a partial copy under the final name", () => {
-    installBundledVad(path.join(tempRoot, "Users", "Rémi", "Programs", "OpenWhispr"));
+    installBundledVad(path.join(tempRoot, "Users", "Rémi", "Programs", "Medwisper"));
     mock.method(fs, "renameSync", () => {
       throw new Error("EBUSY");
     });
@@ -114,7 +118,7 @@ describe("WhisperManager.getVadModelPath (#1208)", () => {
   });
 
   it("replaces a copy whose bytes differ from the bundled model", () => {
-    installBundledVad(path.join(tempRoot, "Program Files", "OpenWhispr"));
+    installBundledVad(path.join(tempRoot, "Program Files", "Medwisper"));
     const copyPath = path.join(cacheRoot, "whisper-vad", VAD_FILE);
     fs.mkdirSync(path.dirname(copyPath), { recursive: true });
     fs.writeFileSync(copyPath, "planted-weight");
@@ -124,7 +128,7 @@ describe("WhisperManager.getVadModelPath (#1208)", () => {
   });
 
   it("reuses an identical copy without writing it again", () => {
-    installBundledVad(path.join(tempRoot, "Users", "Rémi", "Programs", "OpenWhispr"));
+    installBundledVad(path.join(tempRoot, "Users", "Rémi", "Programs", "Medwisper"));
     const copyPath = path.join(cacheRoot, "whisper-vad", VAD_FILE);
     fs.mkdirSync(path.dirname(copyPath), { recursive: true });
     fs.writeFileSync(copyPath, "silero-weights");
@@ -138,14 +142,14 @@ describe("WhisperManager.getVadModelPath (#1208)", () => {
   });
 
   it("keeps the bundled model for an ASCII install path", () => {
-    const bundled = installBundledVad(path.join(tempRoot, "Programs", "OpenWhispr"));
+    const bundled = installBundledVad(path.join(tempRoot, "Programs", "Medwisper"));
 
     assert.equal(vadModelPathOn("win32"), bundled);
     assert.equal(fs.existsSync(path.join(cacheRoot, "whisper-vad")), false);
   });
 
   it("keeps the bundled model outside Windows", () => {
-    const bundled = installBundledVad(path.join(tempRoot, "Users", "Rémi", "OpenWhispr"));
+    const bundled = installBundledVad(path.join(tempRoot, "Users", "Rémi", "Medwisper"));
 
     assert.equal(vadModelPathOn("darwin"), bundled);
   });

@@ -4,6 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const http = require("http");
 const os = require("os");
+const { homeCachePath } = require("./homeCache");
 const debugLogger = require("./debugLogger");
 const {
   findAvailablePort,
@@ -35,10 +36,8 @@ const MAX_RESTARTS_PER_SESSION = 3;
 // verifies the old process is really gone before spawning its replacement.
 const RESTART_EXIT_WAIT_MS = 2000;
 
-const STORAGE_DIR = path.join(
+const STORAGE_DIR = homeCachePath(
   os.homedir(),
-  ".cache",
-  "openwhispr",
   process.env.NODE_ENV === "development" ? "qdrant-data-dev" : "qdrant-data"
 );
 

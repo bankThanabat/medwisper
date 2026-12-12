@@ -251,7 +251,7 @@ export default function AuthScreen({
             {/* Brand lockup, top-left */}
             <View style={styles.brandRow}>
               <OpenWhisprMark size={32} color="#FFFFFF" />
-              <Text style={styles.brandWord}>OpenWhispr</Text>
+              <Text style={styles.brandWord}>Medwisper</Text>
             </View>
             {onClose ? (
               <Pressable

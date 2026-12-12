@@ -14,8 +14,8 @@ import type { LocalSetupHandOff } from "./useLocalSetupDownloads";
 /**
  * The step's plan, or null while it can't be built yet. A policy still loading
  * or errored fails closed and would offer no rows at all, so it waits for one
- * that has resolved. A guest has no stored languages: the computer's own
- * language stands in. The organisation's first required speech model replaces
+ * that has resolved. Use the chosen languages even without an account.
+ * The organisation's first required speech model replaces
  * the step's own dictation pick.
  */
 export function planLocalSetup(input: {
@@ -27,14 +27,19 @@ export function planLocalSetup(input: {
 }): LocalSetupPlan | null {
   const { profile, policy } = input;
   if (!profile || policy.status === "loading" || policy.status === "error") return null;
-  return buildLocalSetupPlan({
+  const plan = buildLocalSetupPlan({
     profile,
-    spokenLanguages: input.guest ? [] : input.spokenLanguages,
+    spokenLanguages: input.spokenLanguages,
     policy,
     requiredSpeechModelId: input.requiredModelIds.find(
       (id) => getParakeetModelInfo(id) || getWhisperModelInfo(id)
     ),
   });
+  // A first dictation needs only the speech download. Leave optional text
+  // rewriting and the assistant off unless the doctor chooses them.
+  return input.guest
+    ? { ...plan, cloudAllowed: false, startingSwitches: { cleanup: false, assistant: false } }
+    : plan;
 }
 
 /**

@@ -3,13 +3,20 @@ const test = require("node:test");
 
 const load = () => import("../../src/components/onboarding/languageOptions.ts");
 
-test("onboarding languages use the reference priority without auto-detect", async () => {
-  const { getOnboardingLanguageOptions } = await load();
+test("Thai and English are first, and Thai is searchable in its own script", async () => {
+  const {
+    DEFAULT_DICTATION_LANGUAGES,
+    getOnboardingLanguageOptions,
+    getOnboardingLanguageNativeLabel,
+  } = await load();
   const options = getOnboardingLanguageOptions("", []);
 
+  assert.deepEqual(DEFAULT_DICTATION_LANGUAGES, ["th", "en-US"]);
+  assert.equal(getOnboardingLanguageNativeLabel(options[0]), "ไทย");
+  assert.equal(getOnboardingLanguageOptions("ไทย", [])[0].code, "th");
   assert.deepEqual(
     options.slice(0, 5).map(({ code }) => code),
-    ["en-US", "zh-CN", "es", "ar", "af"]
+    ["th", "en-US", "zh-CN", "es", "ar"]
   );
   assert.equal(
     options.some(({ code }) => code === "auto"),

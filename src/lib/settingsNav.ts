@@ -6,6 +6,7 @@ import {
 } from "../helpers/settingsTargets.js";
 
 export type SettingsSectionType =
+  | "dictation"
   | "account"
   | "general"
   | "toneStyle"
@@ -21,7 +22,7 @@ export type SettingsSectionType =
   | "system"
   | "help";
 
-export type SettingsNavGroup = "account" | "workspace" | "aiModels" | "system";
+export type SettingsNavGroup = "everyday" | "account" | "workspace" | "aiModels" | "system";
 
 export interface SettingsNavEntry {
   id: SettingsSectionType;
@@ -106,7 +107,10 @@ export function buildSettingsNav({
       ];
 
   return [
-    { id: "account", group: "account" },
+    { id: "dictation", group: "everyday" },
+    { id: "privacyData", group: "everyday" },
+    { id: "account", group: "everyday" },
+    { id: "help", group: "everyday" },
     { id: "general", group: "account" },
     { id: "toneStyle", group: "account" },
     { id: "hotkeys", group: "account" },
@@ -114,9 +118,7 @@ export function buildSettingsNav({
     ...workspace,
     { id: "speechToText", group: "aiModels" },
     { id: "llms", group: "aiModels" },
-    { id: "privacyData", group: "system" },
     { id: "system", group: "system" },
-    { id: "help", group: "system" },
   ];
 }
 
@@ -132,7 +134,7 @@ export function resolveSettingsSection(
   requested: string | undefined,
   available: SettingsNavEntry[]
 ): SettingsSectionType {
-  if (!requested) return "account";
+  if (!requested) return "dictation";
   if (isPlansBillingTarget(requested)) {
     return available.some((entry) => entry.id === "plansBilling") ? "plansBilling" : "account";
   }

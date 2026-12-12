@@ -28,7 +28,7 @@ enum HotkeyFeedback {
       DispatchQueue.main.async {
         let generation = generations.next()
         let content = UNMutableNotificationContent()
-        content.title = "OpenWhispr"
+        content.title = "Medwisper"
         content.body = banner.body
         content.threadIdentifier = bannerId
         content.interruptionLevel = .active

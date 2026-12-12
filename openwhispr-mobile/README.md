@@ -1,8 +1,8 @@
-# OpenWhispr Mobile
+# Medwisper Mobile
 
-Native iOS and Android companion app for [OpenWhispr](https://openwhispr.com). Fast on-device or cloud transcription, AI-powered cleanup, notes, and a system-wide dictation keyboard.
+Medwisper Mobile is the iOS and Android companion to [Medwisper](../README.md). It supports dictation, notes, and an iOS keyboard. OpenWhispr operates the optional account and cloud services.
 
-The mobile app lives in the main [`OpenWhispr/openwhispr`](https://github.com/OpenWhispr/openwhispr) repository under `openwhispr-mobile/`. It currently remains self-contained, with its own dependencies, lockfile, CI checks, and release process. Run all mobile commands from this directory.
+The Expo app lives in `openwhispr-mobile/`. It has its own dependency lockfile and build configuration. See the [release checklist](../docs/medwisper-identity-todo.md) for the remaining app registrations.
 
 ## Highlights
 
@@ -34,9 +34,9 @@ Expo SDK 58 · React 19 · expo-router (NativeTabs) · NativeWind · Zustand · 
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-fork>/openwhispr.git
-cd openwhispr/openwhispr-mobile
-npm install
+git clone https://github.com/bankThanabat/medwisper.git
+cd medwisper/openwhispr-mobile
+npm ci
 cp .env.example .env.local
 ```
 

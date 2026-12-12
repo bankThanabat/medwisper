@@ -34,7 +34,10 @@ function normalizeProvider(provider: NoteRecordingProvider): NoteRecordingProvid
   return { ...provider, models: [] };
 }
 
-export async function fetchProviders(): Promise<NoteRecordingConfigResult | null> {
+export async function fetchProviders(isSignedIn = true): Promise<NoteRecordingConfigResult | null> {
+  // A local session has no hosted recording settings, even if a previous
+  // account still has a request in progress.
+  if (!isSignedIn) return null;
   if (inFlight) return inFlight;
   if (!window.electronAPI?.getNoteRecordingConfig) return null;
 

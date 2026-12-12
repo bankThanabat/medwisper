@@ -53,7 +53,7 @@ module.exports = function withHotkeyDictation(config) {
   config = withDangerousMod(config, [
     'ios',
     async (cfg) => {
-      const projectName = cfg.modRequest.projectName ?? 'OpenWhispr';
+      const projectName = cfg.modRequest.projectName ?? 'Medwisper';
       for (const fileName of sourceFiles()) {
         fs.copyFileSync(
           path.join(SOURCE_DIR, fileName),
@@ -66,7 +66,7 @@ module.exports = function withHotkeyDictation(config) {
 
   config = withXcodeProject(config, (cfg) => {
     const xcodeProject = cfg.modResults;
-    const projectName = cfg.modRequest.projectName ?? 'OpenWhispr';
+    const projectName = cfg.modRequest.projectName ?? 'Medwisper';
     const groupKey = findMainGroupKey(xcodeProject, projectName);
     const targetUuid = findMainTargetUuid(xcodeProject, projectName);
     if (!groupKey || !targetUuid) {

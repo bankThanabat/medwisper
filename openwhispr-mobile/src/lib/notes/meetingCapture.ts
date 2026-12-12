@@ -224,14 +224,14 @@ const formatElapsedMinutes = (seconds: number): string =>
   `${Math.max(1, Math.ceil(seconds / 60))} min`;
 
 export function partialCaptureMessage(coverage: CaptureCoverage): string {
-  return `OpenWhispr recorded ${formatRecordedMinutes(coverage.recordedSeconds)} of this ${formatElapsedMinutes(coverage.elapsedSeconds)} meeting. The rest was missed while the microphone or the connection was interrupted.`;
+  return `Medwisper recorded ${formatRecordedMinutes(coverage.recordedSeconds)} of this ${formatElapsedMinutes(coverage.elapsedSeconds)} meeting. The rest was missed while the microphone or the connection was interrupted.`;
 }
 
 export const OWED_CAPTURE_TITLE = "Part of this meeting isn't transcribed yet";
 
 /** For a meeting whose recording still holds audio the transcript is waiting for. */
 export function owedCaptureMessage(coverage: CaptureCoverage): string {
-  return `OpenWhispr has transcribed ${formatRecordedMinutes(coverage.recordedSeconds)} of this ${formatElapsedMinutes(coverage.elapsedSeconds)} meeting so far. Audio still saved on this device is transcribed the next time OpenWhispr is open with a connection.`;
+  return `Medwisper has transcribed ${formatRecordedMinutes(coverage.recordedSeconds)} of this ${formatElapsedMinutes(coverage.elapsedSeconds)} meeting so far. Audio still saved on this device is transcribed the next time Medwisper is open with a connection.`;
 }
 
 const MIC_MISSED_SENTENCE = 'The rest was missed while the microphone was interrupted.';
@@ -282,18 +282,18 @@ export function meetingCaptureAlert(
   if (!lacking.isPartial) return null;
   const sentences = kept.isPartial
     ? [
-        `OpenWhispr recorded ${formatRecordedMinutes(kept.recordedSeconds)} of this ${formatElapsedMinutes(kept.elapsedSeconds)} meeting.`,
+        `Medwisper recorded ${formatRecordedMinutes(kept.recordedSeconds)} of this ${formatElapsedMinutes(kept.elapsedSeconds)} meeting.`,
         MIC_MISSED_SENTENCE,
       ]
-    : [`OpenWhispr recorded this ${formatElapsedMinutes(kept.elapsedSeconds)} meeting.`];
+    : [`Medwisper recorded this ${formatElapsedMinutes(kept.elapsedSeconds)} meeting.`];
   if (unsavedMs > 0) {
     sentences.push(
-      `OpenWhispr could not transcribe ${formatRecordedMinutes(Math.floor(unsavedMs / 1000))} of the recording.`,
+      `Medwisper could not transcribe ${formatRecordedMinutes(Math.floor(unsavedMs / 1000))} of the recording.`,
     );
   }
   if (input.owedMs > 0) {
     sentences.push(
-      `The transcript is still missing ${formatRecordedMinutes(Math.floor(input.owedMs / 1000))} of the recording, which is transcribed from audio saved on this device the next time OpenWhispr is open with a connection.`,
+      `The transcript is still missing ${formatRecordedMinutes(Math.floor(input.owedMs / 1000))} of the recording, which is transcribed from audio saved on this device the next time Medwisper is open with a connection.`,
     );
   }
   return {

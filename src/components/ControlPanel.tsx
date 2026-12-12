@@ -140,7 +140,6 @@ import { syncService } from "../services/SyncService.js";
 import logger from "../utils/logger";
 import AcceptInvitationModal from "./AcceptInvitationModal";
 import JoinYourTeamModal from "./JoinYourTeamModal";
-import { GpuAccelerationBanner } from "./GpuAccelerationBanner";
 import { useModalGate } from "../stores/modalGateStore";
 import { useInvitationNotesEntry } from "../hooks/useInvitationNotesEntry";
 import {
@@ -180,9 +179,6 @@ export default function ControlPanel({
   useModalGate("postMigrationPending", !postMigrationChecked);
   const [limitData, setLimitData] = useState<{ wordsUsed: number; limit: number } | null>(null);
   const hasShownUpgradePrompt = useRef(false);
-  const [aiCTADismissed, setAiCTADismissed] = useState(
-    () => localStorage.getItem("aiCTADismissed") === "true"
-  );
   const [showReferrals, setShowReferrals] = useState(false);
   const [invitationToken, setInvitationToken] = useState<string | null>(null);
   const [showSearch, setShowSearch] = useState(false);
@@ -670,12 +666,12 @@ export default function ControlPanel({
     return () => cleanup?.();
   }, [openSettings, toast, t]);
 
-  // The config is refused while the org has meetings off, so it's fetched again
-  // whenever they become allowed.
+  // Only a signed-in account has a hosted recording configuration. Refresh it
+  // if the organization turns meetings back on.
   const meetingAllowedByPolicy = usePolicyStore((state) => isAudioFeatureAllowed(state, "meeting"));
   useEffect(() => {
-    if (meetingAllowedByPolicy) fetchStreamingProviders();
-  }, [meetingAllowedByPolicy]);
+    if (meetingAllowedByPolicy) void fetchStreamingProviders(isSignedIn);
+  }, [isSignedIn, meetingAllowedByPolicy]);
 
   const handleMeetingRecordingRequestHandled = useCallback(
     () => setMeetingRecordingRequest(null),
@@ -1529,18 +1525,11 @@ export default function ControlPanel({
                   </div>
                 </div>
               )}
-              <GpuAccelerationBanner
-                navigation={settingsNavigation}
-                visible={activeView === "home"}
-              />
               {activeView === "home" && (
                 <HistoryView
                   history={history}
                   isLoading={isLoading}
                   hotkey={hotkey}
-                  aiCTADismissed={aiCTADismissed}
-                  setAiCTADismissed={setAiCTADismissed}
-                  useCleanupModel={useCleanupModel}
                   copyToClipboard={copyToClipboard}
                   deleteTranscription={deleteTranscription}
                   clearAllTranscriptions={clearAllTranscriptions}

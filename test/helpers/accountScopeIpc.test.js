@@ -1093,9 +1093,11 @@ function scopedDatabase(activeAccountId) {
 function createUpdater() {
   const previousEnvironment = process.env.NODE_ENV;
   const previousAppImage = process.env.APPIMAGE;
+  const previousUpdateFlag = process.env.MEDWISPER_ENABLE_AUTO_UPDATE;
   try {
     process.env.NODE_ENV = "development";
-    if (process.platform === "linux") process.env.APPIMAGE = "/tmp/OpenWhispr.AppImage";
+    process.env.MEDWISPER_ENABLE_AUTO_UPDATE = "1";
+    if (process.platform === "linux") process.env.APPIMAGE = "/tmp/Medwisper.AppImage";
     const UpdateManager = require("../../src/updater");
     return new UpdateManager({ getPolicy: (options) => fakeThis.getUpdatePolicy(options) });
   } finally {
@@ -1103,6 +1105,8 @@ function createUpdater() {
     else process.env.NODE_ENV = previousEnvironment;
     if (previousAppImage === undefined) delete process.env.APPIMAGE;
     else process.env.APPIMAGE = previousAppImage;
+    if (previousUpdateFlag === undefined) delete process.env.MEDWISPER_ENABLE_AUTO_UPDATE;
+    else process.env.MEDWISPER_ENABLE_AUTO_UPDATE = previousUpdateFlag;
   }
 }
 

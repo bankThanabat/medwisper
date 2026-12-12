@@ -276,7 +276,7 @@ const FINAL_NATIVE_FAILURES: Record<string, string> = {
   PROVIDER_AUDIO_UNAVAILABLE: 'The recorded audio is unavailable. Record again.',
   PROVIDER_RECOVERY_UNAVAILABLE:
     'The recording could not be saved for recovery. The original audio is retained.',
-  PROVIDER_TRANSPORT_UNAVAILABLE: 'Update OpenWhispr to use your own provider key.',
+  PROVIDER_TRANSPORT_UNAVAILABLE: 'Update Medwisper to use your own provider key.',
   PROVIDER_INVALID_RECOVERY_ROUTE:
     'The provider settings for this recording are invalid. Check AI Models, then retry from history.',
   // Not a cancellation: the audio is kept, so the user can retry it.

@@ -13,7 +13,7 @@ const API_URL = process.env.EXPO_PUBLIC_API_URL || 'https://api.openwhispr.com';
 const ANONYMOUS_EMAIL_DOMAIN = 'anon.openwhispr.invalid';
 const COOKIE_STORAGE_KEY = 'openwhispr_cookie';
 const SESSION_DATA_STORAGE_KEY = 'openwhispr_session_data';
-const PRODUCTION_BUNDLE_ID = 'com.gizmolabs.openwhispr';
+const PRODUCTION_BUNDLE_ID = 'com.medwisper.app';
 
 function firstScheme(value: unknown): string | undefined {
   if (Array.isArray(value)) {
@@ -33,12 +33,12 @@ function resolveAuthScheme(): string {
   const nativeBundleId = Application.applicationId;
 
   if (nativeBundleId && nativeBundleId !== PRODUCTION_BUNDLE_ID) {
-    return configuredScheme && configuredScheme !== 'openwhispr'
+    return configuredScheme && configuredScheme !== 'medwisper'
       ? configuredScheme
-      : 'openwhispr-dev';
+      : 'medwisper-dev';
   }
 
-  return configuredScheme || 'openwhispr';
+  return configuredScheme || 'medwisper';
 }
 
 const client = createAuthClient({
